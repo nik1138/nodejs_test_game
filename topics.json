@@ -3,330 +3,660 @@
     "slug": "javascript-fundamentals",
     "label": "JavaScript Fundamentals",
     "group": "JavaScript Core",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+    "labels": {
+      "en": "JavaScript Fundamentals",
+      "fr": "Fondamentaux de JavaScript",
+      "ru": "Основы JavaScript",
+      "zh": "JavaScript 基础"
+    }
   },
   {
     "slug": "promises",
     "label": "Promises",
     "group": "JavaScript Core",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "labels": {
+      "en": "Promises",
+      "fr": "Promesses",
+      "ru": "Промисы",
+      "zh": "Promise"
+    }
   },
   {
     "slug": "async-await",
     "label": "Async/Await",
     "group": "JavaScript Core",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+    "labels": {
+      "en": "Async/Await",
+      "fr": "Async/Await",
+      "ru": "Async/Await",
+      "zh": "Async/Await"
+    }
   },
   {
     "slug": "callbacks",
     "label": "Callbacks",
     "group": "JavaScript Core",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function",
+    "labels": {
+      "en": "Callbacks",
+      "fr": "Callbacks",
+      "ru": "Колбэки",
+      "zh": "回调"
+    }
   },
   {
     "slug": "error-handling",
     "label": "Error Handling",
     "group": "JavaScript Core",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "labels": {
+      "en": "Error Handling",
+      "fr": "Gestion des erreurs",
+      "ru": "Обработка ошибок",
+      "zh": "错误处理"
+    }
   },
   {
     "slug": "debugging",
     "label": "Debugging",
     "group": "JavaScript Core",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger",
+    "labels": {
+      "en": "Debugging",
+      "fr": "Débogage",
+      "ru": "Отладка",
+      "zh": "调试"
+    }
   },
   {
     "slug": "json",
     "label": "JSON",
     "group": "JavaScript Core",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "labels": {
+      "en": "JSON",
+      "fr": "JSON",
+      "ru": "JSON",
+      "zh": "JSON"
+    }
   },
   {
     "slug": "es-modules",
     "label": "ES Modules",
     "group": "Modules & Packages",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+    "labels": {
+      "en": "ES Modules",
+      "fr": "ES Modules",
+      "ru": "Модули ES",
+      "zh": "ES 模块"
+    }
   },
   {
     "slug": "commonjs",
     "label": "CommonJS Modules",
     "group": "Modules & Packages",
-    "docUrl": "https://nodejs.org/api/modules.html"
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "labels": {
+      "en": "CommonJS Modules",
+      "fr": "Modules CommonJS",
+      "ru": "Модули CommonJS",
+      "zh": "CommonJS 模块"
+    }
   },
   {
     "slug": "package-json",
     "label": "package.json",
     "group": "Modules & Packages",
-    "docUrl": "https://nodejs.org/api/packages.html"
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "labels": {
+      "en": "package.json",
+      "fr": "package.json",
+      "ru": "package.json",
+      "zh": "package.json"
+    }
   },
   {
     "slug": "npm",
     "label": "npm",
     "group": "Modules & Packages",
-    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager"
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "labels": {
+      "en": "npm",
+      "fr": "npm",
+      "ru": "npm",
+      "zh": "npm"
+    }
   },
   {
     "slug": "node-modules",
     "label": "Node Modules",
     "group": "Modules & Packages",
-    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules"
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "labels": {
+      "en": "Node Modules",
+      "fr": "Modules Node",
+      "ru": "Модули Node",
+      "zh": "Node 模块"
+    }
   },
   {
     "slug": "globals",
     "label": "Global Objects",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/globals.html"
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "labels": {
+      "en": "Global Objects",
+      "fr": "Objets globaux",
+      "ru": "Глобальные объекты",
+      "zh": "全局对象"
+    }
   },
   {
     "slug": "process",
     "label": "Process Object",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/process.html"
+    "docUrl": "https://nodejs.org/api/process.html",
+    "labels": {
+      "en": "Process Object",
+      "fr": "Objet process",
+      "ru": "Объект process",
+      "zh": "进程对象"
+    }
   },
   {
     "slug": "environment-variables",
     "label": "Environment Variables",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs"
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "labels": {
+      "en": "Environment Variables",
+      "fr": "Variables d'environnement",
+      "ru": "Переменные окружения",
+      "zh": "环境变量"
+    }
   },
   {
     "slug": "console",
     "label": "Console",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/console.html"
+    "docUrl": "https://nodejs.org/api/console.html",
+    "labels": {
+      "en": "Console",
+      "fr": "Console",
+      "ru": "Консоль",
+      "zh": "控制台"
+    }
   },
   {
     "slug": "timers",
     "label": "Timers",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/timers.html"
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "labels": {
+      "en": "Timers",
+      "fr": "Minuteurs",
+      "ru": "Таймеры",
+      "zh": "定时器"
+    }
   },
   {
     "slug": "event-loop",
     "label": "Event Loop",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick"
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "labels": {
+      "en": "Event Loop",
+      "fr": "Boucle d'événements",
+      "ru": "Цикл событий",
+      "zh": "事件循环"
+    }
   },
   {
     "slug": "libuv",
     "label": "libuv",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking"
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "labels": {
+      "en": "libuv",
+      "fr": "libuv",
+      "ru": "libuv",
+      "zh": "libuv"
+    }
   },
   {
     "slug": "events",
     "label": "Events",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/events.html"
+    "docUrl": "https://nodejs.org/api/events.html",
+    "labels": {
+      "en": "Events",
+      "fr": "Événements",
+      "ru": "События",
+      "zh": "事件"
+    }
   },
   {
     "slug": "event-emitter",
     "label": "EventEmitter",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter"
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "labels": {
+      "en": "EventEmitter",
+      "fr": "EventEmitter",
+      "ru": "EventEmitter",
+      "zh": "EventEmitter"
+    }
   },
   {
     "slug": "async-hooks",
     "label": "Async Hooks",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/async_hooks.html"
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "labels": {
+      "en": "Async Hooks",
+      "fr": "Hooks asynchrones",
+      "ru": "Асинхронные хуки",
+      "zh": "异步 Hooks"
+    }
   },
   {
     "slug": "vm",
     "label": "VM (Virtual Machine)",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/vm.html"
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "labels": {
+      "en": "VM (Virtual Machine)",
+      "fr": "VM (machine virtuelle)",
+      "ru": "VM (виртуальная машина)",
+      "zh": "VM（虚拟机）"
+    }
   },
   {
     "slug": "repl",
     "label": "REPL",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/repl.html"
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "labels": {
+      "en": "REPL",
+      "fr": "REPL",
+      "ru": "REPL",
+      "zh": "REPL"
+    }
   },
   {
     "slug": "util",
     "label": "Utilities",
     "group": "Runtime & Core APIs",
-    "docUrl": "https://nodejs.org/api/util.html"
+    "docUrl": "https://nodejs.org/api/util.html",
+    "labels": {
+      "en": "Utilities",
+      "fr": "Utilitaires",
+      "ru": "Утилиты",
+      "zh": "工具函数"
+    }
   },
   {
     "slug": "streams",
     "label": "Streams",
     "group": "Async & Streams",
-    "docUrl": "https://nodejs.org/api/stream.html"
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "labels": {
+      "en": "Streams",
+      "fr": "Flux",
+      "ru": "Потоки",
+      "zh": "流"
+    }
   },
   {
     "slug": "buffers",
     "label": "Buffers",
     "group": "Async & Streams",
-    "docUrl": "https://nodejs.org/api/buffer.html"
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "labels": {
+      "en": "Buffers",
+      "fr": "Tampons",
+      "ru": "Буферы",
+      "zh": "缓冲区"
+    }
   },
   {
     "slug": "fs",
     "label": "Filesystem",
     "group": "Filesystem & Paths",
-    "docUrl": "https://nodejs.org/api/fs.html"
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "labels": {
+      "en": "Filesystem",
+      "fr": "Système de fichiers",
+      "ru": "Файловая система",
+      "zh": "文件系统"
+    }
   },
   {
     "slug": "path",
     "label": "Paths",
     "group": "Filesystem & Paths",
-    "docUrl": "https://nodejs.org/api/path.html"
+    "docUrl": "https://nodejs.org/api/path.html",
+    "labels": {
+      "en": "Paths",
+      "fr": "Chemins",
+      "ru": "Пути",
+      "zh": "路径"
+    }
   },
   {
     "slug": "file-watching",
     "label": "File Watching",
     "group": "Filesystem & Paths",
-    "docUrl": "https://nodejs.org/api/fs.html"
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "labels": {
+      "en": "File Watching",
+      "fr": "Surveillance de fichiers",
+      "ru": "Отслеживание файлов",
+      "zh": "文件监听"
+    }
   },
   {
     "slug": "http",
     "label": "HTTP",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/api/http.html"
+    "docUrl": "https://nodejs.org/api/http.html",
+    "labels": {
+      "en": "HTTP",
+      "fr": "HTTP",
+      "ru": "HTTP",
+      "zh": "HTTP"
+    }
   },
   {
     "slug": "https",
     "label": "HTTPS",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/api/https.html"
+    "docUrl": "https://nodejs.org/api/https.html",
+    "labels": {
+      "en": "HTTPS",
+      "fr": "HTTPS",
+      "ru": "HTTPS",
+      "zh": "HTTPS"
+    }
   },
   {
     "slug": "http2",
     "label": "HTTP/2",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/api/http2.html"
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "labels": {
+      "en": "HTTP/2",
+      "fr": "HTTP/2",
+      "ru": "HTTP/2",
+      "zh": "HTTP/2"
+    }
   },
   {
     "slug": "fetch",
     "label": "Fetch API",
     "group": "Network & Web",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+    "labels": {
+      "en": "Fetch API",
+      "fr": "Fetch API",
+      "ru": "Fetch API",
+      "zh": "Fetch API"
+    }
   },
   {
     "slug": "dns",
     "label": "DNS",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/api/dns.html"
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "labels": {
+      "en": "DNS",
+      "fr": "DNS",
+      "ru": "DNS",
+      "zh": "DNS"
+    }
   },
   {
     "slug": "net",
     "label": "Net (TCP Sockets)",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/api/net.html"
+    "docUrl": "https://nodejs.org/api/net.html",
+    "labels": {
+      "en": "Net (TCP Sockets)",
+      "fr": "Net (sockets TCP)",
+      "ru": "Net (TCP-сокеты)",
+      "zh": "Net（TCP 套接字）"
+    }
   },
   {
     "slug": "tls",
     "label": "TLS/SSL",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/api/tls.html"
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "labels": {
+      "en": "TLS/SSL",
+      "fr": "TLS/SSL",
+      "ru": "TLS/SSL",
+      "zh": "TLS/SSL"
+    }
   },
   {
     "slug": "url",
     "label": "URL",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/api/url.html"
+    "docUrl": "https://nodejs.org/api/url.html",
+    "labels": {
+      "en": "URL",
+      "fr": "URL",
+      "ru": "URL",
+      "zh": "URL"
+    }
   },
   {
     "slug": "querystring",
     "label": "Query Strings",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/api/querystring.html"
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "labels": {
+      "en": "Query Strings",
+      "fr": "Chaînes de requête",
+      "ru": "Строки запроса",
+      "zh": "查询字符串"
+    }
   },
   {
     "slug": "websockets",
     "label": "WebSockets",
     "group": "Network & Web",
-    "docUrl": "https://nodejs.org/learn/getting-started/websocket"
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "labels": {
+      "en": "WebSockets",
+      "fr": "WebSockets",
+      "ru": "WebSockets",
+      "zh": "WebSockets"
+    }
   },
   {
     "slug": "crypto",
     "label": "Cryptography",
     "group": "Data & Crypto",
-    "docUrl": "https://nodejs.org/api/crypto.html"
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "labels": {
+      "en": "Cryptography",
+      "fr": "Cryptographie",
+      "ru": "Криптография",
+      "zh": "密码学"
+    }
   },
   {
     "slug": "encoding",
     "label": "Character Encoding",
     "group": "Data & Crypto",
-    "docUrl": "https://developer.mozilla.org/en-US/docs/Glossary/Character_encoding"
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Glossary/Character_encoding",
+    "labels": {
+      "en": "Character Encoding",
+      "fr": "Encodage des caractères",
+      "ru": "Кодировка символов",
+      "zh": "字符编码"
+    }
   },
   {
     "slug": "assert",
     "label": "Assertions",
     "group": "Data & Crypto",
-    "docUrl": "https://nodejs.org/api/assert.html"
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "labels": {
+      "en": "Assertions",
+      "fr": "Assertions",
+      "ru": "Утверждения",
+      "zh": "断言"
+    }
   },
   {
     "slug": "os",
     "label": "Operating System",
     "group": "Data & Crypto",
-    "docUrl": "https://nodejs.org/api/os.html"
+    "docUrl": "https://nodejs.org/api/os.html",
+    "labels": {
+      "en": "Operating System",
+      "fr": "Système d'exploitation",
+      "ru": "Операционная система",
+      "zh": "操作系统"
+    }
   },
   {
     "slug": "readline",
     "label": "Readline",
     "group": "Data & Crypto",
-    "docUrl": "https://nodejs.org/api/readline.html"
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "labels": {
+      "en": "Readline",
+      "fr": "Readline",
+      "ru": "Readline",
+      "zh": "Readline"
+    }
   },
   {
     "slug": "tty",
     "label": "TTY",
     "group": "Data & Crypto",
-    "docUrl": "https://nodejs.org/api/tty.html"
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "labels": {
+      "en": "TTY",
+      "fr": "TTY",
+      "ru": "TTY",
+      "zh": "TTY"
+    }
   },
   {
     "slug": "child-process",
     "label": "Child Processes",
     "group": "Processes & Workers",
-    "docUrl": "https://nodejs.org/api/child_process.html"
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "labels": {
+      "en": "Child Processes",
+      "fr": "Processus enfants",
+      "ru": "Дочерние процессы",
+      "zh": "子进程"
+    }
   },
   {
     "slug": "worker-threads",
     "label": "Worker Threads",
     "group": "Processes & Workers",
-    "docUrl": "https://nodejs.org/api/worker_threads.html"
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "labels": {
+      "en": "Worker Threads",
+      "fr": "Threads de worker",
+      "ru": "Рабочие потоки",
+      "zh": "工作线程"
+    }
   },
   {
     "slug": "cluster",
     "label": "Cluster",
     "group": "Processes & Workers",
-    "docUrl": "https://nodejs.org/api/cluster.html"
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "labels": {
+      "en": "Cluster",
+      "fr": "Cluster",
+      "ru": "Кластер",
+      "zh": "集群"
+    }
   },
   {
     "slug": "testing",
     "label": "Testing",
     "group": "Tooling & Operations",
-    "docUrl": "https://nodejs.org/api/test.html"
+    "docUrl": "https://nodejs.org/api/test.html",
+    "labels": {
+      "en": "Testing",
+      "fr": "Tests",
+      "ru": "Тестирование",
+      "zh": "测试"
+    }
   },
   {
     "slug": "logging",
     "label": "Logging",
     "group": "Tooling & Operations",
-    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs"
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "labels": {
+      "en": "Logging",
+      "fr": "Journalisation",
+      "ru": "Логирование",
+      "zh": "日志记录"
+    }
   },
   {
     "slug": "security",
     "label": "Security",
     "group": "Tooling & Operations",
-    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices"
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "labels": {
+      "en": "Security",
+      "fr": "Sécurité",
+      "ru": "Безопасность",
+      "zh": "安全"
+    }
   },
   {
     "slug": "deployment",
     "label": "Deployment",
     "group": "Tooling & Operations",
-    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production"
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "labels": {
+      "en": "Deployment",
+      "fr": "Déploiement",
+      "ru": "Деплой",
+      "zh": "部署"
+    }
   },
   {
     "slug": "memory-management",
     "label": "Memory Management",
     "group": "Tooling & Operations",
-    "docUrl": "https://nodejs.org/learn/diagnostics/memory"
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "labels": {
+      "en": "Memory Management",
+      "fr": "Gestion de la mémoire",
+      "ru": "Управление памятью",
+      "zh": "内存管理"
+    }
   },
   {
     "slug": "performance",
     "label": "Performance",
     "group": "Tooling & Operations",
-    "docUrl": "https://nodejs.org/api/perf_hooks.html"
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "labels": {
+      "en": "Performance",
+      "fr": "Performance",
+      "ru": "Производительность",
+      "zh": "性能"
+    }
   }
 ]

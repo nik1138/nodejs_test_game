@@ -1,0 +1,332 @@
+[
+  {
+    "slug": "javascript-fundamentals",
+    "label": "JavaScript Fundamentals",
+    "group": "JavaScript Core",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction"
+  },
+  {
+    "slug": "promises",
+    "label": "Promises",
+    "group": "JavaScript Core",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+  },
+  {
+    "slug": "async-await",
+    "label": "Async/Await",
+    "group": "JavaScript Core",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+  },
+  {
+    "slug": "callbacks",
+    "label": "Callbacks",
+    "group": "JavaScript Core",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+  },
+  {
+    "slug": "error-handling",
+    "label": "Error Handling",
+    "group": "JavaScript Core",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+  },
+  {
+    "slug": "debugging",
+    "label": "Debugging",
+    "group": "JavaScript Core",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger"
+  },
+  {
+    "slug": "json",
+    "label": "JSON",
+    "group": "JavaScript Core",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+  },
+  {
+    "slug": "es-modules",
+    "label": "ES Modules",
+    "group": "Modules & Packages",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+  },
+  {
+    "slug": "commonjs",
+    "label": "CommonJS Modules",
+    "group": "Modules & Packages",
+    "docUrl": "https://nodejs.org/api/modules.html"
+  },
+  {
+    "slug": "package-json",
+    "label": "package.json",
+    "group": "Modules & Packages",
+    "docUrl": "https://nodejs.org/api/packages.html"
+  },
+  {
+    "slug": "npm",
+    "label": "npm",
+    "group": "Modules & Packages",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager"
+  },
+  {
+    "slug": "node-modules",
+    "label": "Node Modules",
+    "group": "Modules & Packages",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules"
+  },
+  {
+    "slug": "globals",
+    "label": "Global Objects",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/globals.html"
+  },
+  {
+    "slug": "process",
+    "label": "Process Object",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/process.html"
+  },
+  {
+    "slug": "environment-variables",
+    "label": "Environment Variables",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs"
+  },
+  {
+    "slug": "console",
+    "label": "Console",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/console.html"
+  },
+  {
+    "slug": "timers",
+    "label": "Timers",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/timers.html"
+  },
+  {
+    "slug": "event-loop",
+    "label": "Event Loop",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick"
+  },
+  {
+    "slug": "libuv",
+    "label": "libuv",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking"
+  },
+  {
+    "slug": "events",
+    "label": "Events",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/events.html"
+  },
+  {
+    "slug": "event-emitter",
+    "label": "EventEmitter",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter"
+  },
+  {
+    "slug": "async-hooks",
+    "label": "Async Hooks",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/async_hooks.html"
+  },
+  {
+    "slug": "vm",
+    "label": "VM (Virtual Machine)",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/vm.html"
+  },
+  {
+    "slug": "repl",
+    "label": "REPL",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/repl.html"
+  },
+  {
+    "slug": "util",
+    "label": "Utilities",
+    "group": "Runtime & Core APIs",
+    "docUrl": "https://nodejs.org/api/util.html"
+  },
+  {
+    "slug": "streams",
+    "label": "Streams",
+    "group": "Async & Streams",
+    "docUrl": "https://nodejs.org/api/stream.html"
+  },
+  {
+    "slug": "buffers",
+    "label": "Buffers",
+    "group": "Async & Streams",
+    "docUrl": "https://nodejs.org/api/buffer.html"
+  },
+  {
+    "slug": "fs",
+    "label": "Filesystem",
+    "group": "Filesystem & Paths",
+    "docUrl": "https://nodejs.org/api/fs.html"
+  },
+  {
+    "slug": "path",
+    "label": "Paths",
+    "group": "Filesystem & Paths",
+    "docUrl": "https://nodejs.org/api/path.html"
+  },
+  {
+    "slug": "file-watching",
+    "label": "File Watching",
+    "group": "Filesystem & Paths",
+    "docUrl": "https://nodejs.org/api/fs.html"
+  },
+  {
+    "slug": "http",
+    "label": "HTTP",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/api/http.html"
+  },
+  {
+    "slug": "https",
+    "label": "HTTPS",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/api/https.html"
+  },
+  {
+    "slug": "http2",
+    "label": "HTTP/2",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/api/http2.html"
+  },
+  {
+    "slug": "fetch",
+    "label": "Fetch API",
+    "group": "Network & Web",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+  },
+  {
+    "slug": "dns",
+    "label": "DNS",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/api/dns.html"
+  },
+  {
+    "slug": "net",
+    "label": "Net (TCP Sockets)",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/api/net.html"
+  },
+  {
+    "slug": "tls",
+    "label": "TLS/SSL",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/api/tls.html"
+  },
+  {
+    "slug": "url",
+    "label": "URL",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/api/url.html"
+  },
+  {
+    "slug": "querystring",
+    "label": "Query Strings",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/api/querystring.html"
+  },
+  {
+    "slug": "websockets",
+    "label": "WebSockets",
+    "group": "Network & Web",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket"
+  },
+  {
+    "slug": "crypto",
+    "label": "Cryptography",
+    "group": "Data & Crypto",
+    "docUrl": "https://nodejs.org/api/crypto.html"
+  },
+  {
+    "slug": "encoding",
+    "label": "Character Encoding",
+    "group": "Data & Crypto",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Glossary/Character_encoding"
+  },
+  {
+    "slug": "assert",
+    "label": "Assertions",
+    "group": "Data & Crypto",
+    "docUrl": "https://nodejs.org/api/assert.html"
+  },
+  {
+    "slug": "os",
+    "label": "Operating System",
+    "group": "Data & Crypto",
+    "docUrl": "https://nodejs.org/api/os.html"
+  },
+  {
+    "slug": "readline",
+    "label": "Readline",
+    "group": "Data & Crypto",
+    "docUrl": "https://nodejs.org/api/readline.html"
+  },
+  {
+    "slug": "tty",
+    "label": "TTY",
+    "group": "Data & Crypto",
+    "docUrl": "https://nodejs.org/api/tty.html"
+  },
+  {
+    "slug": "child-process",
+    "label": "Child Processes",
+    "group": "Processes & Workers",
+    "docUrl": "https://nodejs.org/api/child_process.html"
+  },
+  {
+    "slug": "worker-threads",
+    "label": "Worker Threads",
+    "group": "Processes & Workers",
+    "docUrl": "https://nodejs.org/api/worker_threads.html"
+  },
+  {
+    "slug": "cluster",
+    "label": "Cluster",
+    "group": "Processes & Workers",
+    "docUrl": "https://nodejs.org/api/cluster.html"
+  },
+  {
+    "slug": "testing",
+    "label": "Testing",
+    "group": "Tooling & Operations",
+    "docUrl": "https://nodejs.org/api/test.html"
+  },
+  {
+    "slug": "logging",
+    "label": "Logging",
+    "group": "Tooling & Operations",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs"
+  },
+  {
+    "slug": "security",
+    "label": "Security",
+    "group": "Tooling & Operations",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices"
+  },
+  {
+    "slug": "deployment",
+    "label": "Deployment",
+    "group": "Tooling & Operations",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production"
+  },
+  {
+    "slug": "memory-management",
+    "label": "Memory Management",
+    "group": "Tooling & Operations",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory"
+  },
+  {
+    "slug": "performance",
+    "label": "Performance",
+    "group": "Tooling & Operations",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html"
+  }
+]

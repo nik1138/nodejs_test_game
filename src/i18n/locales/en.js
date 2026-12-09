@@ -53,6 +53,7 @@ export const en = {
     'Choose any topics. No topic checkboxes checked means all topics; combine topics with Mixed / Theoretical / Practical.',
   allTopics: 'All topics',
   noQuestionsForFilter: 'No questions match this type + topic combination. Try another filter.',
+  loadingQuestions: 'Loading questions…',
   timerSeconds: '⏱️ {seconds}s',
   secondsShort: '{seconds}s',
 

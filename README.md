@@ -1,15 +1,13 @@
 # ⚡ Node.js Test Game
 
-A fast IT quiz game about Node.js, built with React + Vite. This build is
-English only and ships 30 starter questions; a standalone 500-question bank
-with topics is available separately.
+A fast IT quiz game about Node.js, built with React + Vite. Ships 500
+questions in English, Français, 中文 and Русский.
 
-- ❓ 30 starter questions, shuffled order and answers every run, each with a
-  short explanation and a documentation link shown after answering. A
-  standalone 500-question bank with topic metadata is available separately.
-- 🎯 **Question types:** *Mixed interview*, *Theoretical* (18 conceptual /
-  interview questions, ids 1-18) and *Practical* (12 code-reading,
-  output-prediction and application questions, ids 19-30).
+- ❓ 500 questions, shuffled order and answers every run, each with a
+  short explanation and a documentation link shown after answering.
+- 🎯 **Question types:** *Mixed interview*, *Theoretical* (conceptual /
+  interview questions) and *Practical* (code-reading, output-prediction
+  and application questions).
 - 🏷️ **Topic filters:** pick any topics from `topics.json` and combine them with
   a question type. A question is kept when it has any of the selected topics;
   selecting no topic means all topics. The filter panel starts collapsed and
@@ -35,8 +33,9 @@ with topics is available separately.
   `[A]`/`[B]`/`[C]`/`[D]`, a blue accent and dark/light themes; the shared
   spacing, type and layout tokens defined in `src/styles.css` are used, while
   the palette and corner radius are this game's own identity.
-- 🇬🇧 English only — the i18n registry is kept small and reusable so another
-  language can be added later without touching components.
+- 🌍 4 languages — English, Français, 中文, Русский — switchable in the
+  header with SVG flags; the choice is remembered and the UI + all questions
+  are fully translated.
 - 📱 **Responsive + accessible:** semantic landmarks, headings, forms, lists,
   live regions, skip navigation, focus management, keyboard shortcuts, touch
   targets, reduced-motion and small-screen layouts; light/dark contrast checks.
@@ -94,23 +93,23 @@ base path (`base: './'`), so the build can be served from any sub-path.
 
 ## Languages (i18n)
 
-Supported: `en` English only. The language is auto-detected from the browser
-on first visit and the choice is kept in `localStorage`; the header language
-picker shows the single registered option. The registry is intentionally
-reusable:
+Supported: `en` English, `fr` Français, `zh` 中文 (Simplified), `ru` Русский.
+The language is auto-detected from the browser on first visit, remembered in
+`localStorage`, and switchable from the header. Switching language mid-game
+returns to the start screen so a round never mixes languages.
 
 ```
 src/i18n/
 ├── index.js            # registry: SUPPORTED_LANGUAGES, detectLanguage(),
-│                       # getUI(), getQuestions(), format("{key}", params)
-├── locales/            # UI strings: en.js
-└── questions/          # questions: en.js (30 starter questions)
+│                       # getUI(), loadQuestions(), format("{key}", params)
+├── locales/            # UI strings: en.js fr.js zh.js ru.js
+└── questions/          # questions: en.js fr.js zh.js ru.js (500 each)
 ```
 
-**Add a language later:** copy `locales/en.js` → `locales/<code>.js` and
+**Add a language:** copy `locales/en.js` → `locales/<code>.js` and
 `questions/en.js` → `questions/<code>.js`, translate both, then register the
 code in `src/i18n/index.js` (`SUPPORTED_LANGUAGES`, `uiByLanguage`,
-`questionsByLanguage`). Keep the same keys, ids, option order and
+`questionLoaders`). Keep the same keys, ids, option order and
 `correctIndex` as `en.js`. No component changes needed.
 
 ## Planned siblings

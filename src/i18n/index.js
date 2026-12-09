@@ -1,18 +1,31 @@
 import { en as enUI } from './locales/en.js';
-import { questions as enQuestions } from './questions/en.js';
-import { QUESTION_TYPE_BY_ID, questionTopicSlugs } from '../data/questionTypes.js';
+import { fr as frUI } from './locales/fr.js';
+import { ru as ruUI } from './locales/ru.js';
+import { zh as zhUI } from './locales/zh.js';
+import { questionType, questionTopicSlugs } from '../data/questionTypes.js';
 
-// To add a language: create locales/<code>.js + questions/<code>.js
-// (same question ids/options order/correctIndex as en.js), then register
-// the language here. The rest of the app picks it up automatically.
+// Question banks live in questions/<code>.js and are loaded on demand so each
+// language is its own chunk. UI strings stay statically imported: they are
+// tiny and needed synchronously to render the first paint.
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English', flag: '🇬🇧' },
+  { code: 'fr', label: 'Français', flag: '🇫🇷' },
+  { code: 'zh', label: '中文', flag: '🇨🇳' },
+  { code: 'ru', label: 'Русский', flag: '🇷🇺' },
 ];
 
 export const DEFAULT_LANGUAGE = 'en';
 
-const uiByLanguage = { en: enUI };
-const questionsByLanguage = { en: enQuestions };
+const uiByLanguage = { en: enUI, fr: frUI, ru: ruUI, zh: zhUI };
+
+const questionLoaders = {
+  en: () => import('./questions/en.js'),
+  fr: () => import('./questions/fr.js'),
+  ru: () => import('./questions/ru.js'),
+  zh: () => import('./questions/zh.js'),
+};
+
+const questionsCache = new Map(); // language -> Promise<question[]>
 
 export function isSupportedLanguage(code) {
   return SUPPORTED_LANGUAGES.some((lang) => lang.code === code);
@@ -22,22 +35,30 @@ export function getUI(language) {
   return uiByLanguage[language] ?? enUI;
 }
 
-export function getQuestions(language) {
-  const sourceLanguage = questionsByLanguage[language] ? language : DEFAULT_LANGUAGE;
-  const sourceQuestions = questionsByLanguage[sourceLanguage];
+function mapQuestions(sourceQuestions) {
   return sourceQuestions.map((question) => ({
     ...question,
-    type: QUESTION_TYPE_BY_ID[question.id] ?? 'theoretical',
+    type: questionType(question),
     topics: questionTopicSlugs(question),
     docUrl: question.docUrl ?? '',
   }));
 }
 
-// Same async contract as the JavaScript game: the App loads its bank through
-// this promise, so a language with a lazy or remote bank can be added later
-// without changing the component.
-export async function loadQuestions(language) {
-  return getQuestions(language);
+// Async, cached per language. Resolves to the mapped question list.
+export function loadQuestions(language) {
+  const sourceLanguage = questionLoaders[language] ? language : DEFAULT_LANGUAGE;
+  const cached = questionsCache.get(sourceLanguage);
+  if (cached) return cached;
+
+  const pending = questionLoaders[sourceLanguage]()
+    .then((module) => mapQuestions(module.questions))
+    .catch((error) => {
+      questionsCache.delete(sourceLanguage);
+      throw error;
+    });
+
+  questionsCache.set(sourceLanguage, pending);
+  return pending;
 }
 
 // Pick a language: explicit stored choice first, then the browser language
@@ -58,8 +79,8 @@ export function format(template, params = {}) {
   );
 }
 
-// Plural form index for a count. English needs two forms, Russian three,
-// Chinese a single one.
+// Plural form index for a count. English and French need two forms,
+// Russian three, Chinese a single one.
 export function pluralIndex(language, count) {
   if (language === 'zh') return 0;
   if (language === 'ru') {

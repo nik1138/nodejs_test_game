@@ -697,6 +697,42 @@ textarea:focus-visible,
     width: 100%;
   }
 
+  /* Phones: wrap controls tidily; GitHub icon stays compact at the right. */
+  .header-controls {
+    flex-wrap: wrap;
+  }
+
+  .more-games-link {
+    flex: 1 1 auto;
+  }
+
+  .github-link {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  /* Compact controls: theme icon-only, picker flag-only. */
+  button.theme-toggle[aria-pressed] {
+    font-size: 0;
+    gap: 0;
+  }
+
+  button.theme-toggle[aria-pressed='true']::before {
+    content: '☀️';
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  button.theme-toggle[aria-pressed='false']::before {
+    content: '🌙';
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .language-picker-label {
+    display: none;
+  }
+
   .control-group,
   .language-select,
   .theme-toggle {

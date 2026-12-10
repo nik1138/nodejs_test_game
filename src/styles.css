@@ -105,6 +105,10 @@ body {
   margin-right: 8px;
 }
 
+.more-games-link {
+  text-decoration: none;
+}
+
 .theme-toggle {
   border: 1px solid var(--border);
   background: var(--card);

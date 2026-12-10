@@ -708,7 +708,39 @@ textarea:focus-visible,
 
   .github-link {
     flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
     margin-left: auto;
+    padding: 7px;
+    justify-content: center;
+  }
+
+  .header-controls {
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .more-games-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .menu-toggle {
+    flex: 0 0 auto;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .menu-toggle > span {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  button.theme-toggle[aria-pressed] {
+    flex: 0 0 44px;
+    width: 44px;
+    justify-content: center;
   }
 
   /* Compact controls: theme icon-only, picker flag-only. */
@@ -1634,3 +1666,11 @@ h3 {
     min-height: var(--touch-target);
   }
 }
+
+/* Phones: keep the logo mark, drop the wordmark. */
+@media (max-width: 640px) {
+  .brand-name {
+    display: none;
+  }
+}
+

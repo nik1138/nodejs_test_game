@@ -2170,7 +2170,7 @@ export const questions = [
       "Создаёт новые таймеры для каждого промиса."
     ],
     "correctIndex": 1,
-    "explanation": "Promise.race принимает первое завершение среди svých входов. Если самое раннее завершение — отклонение, возвращённый промис отклоняется.",
+    "explanation": "Promise.race принимает первое завершение среди своих входов. Если самое раннее завершение — отклонение, возвращённый промис отклоняется.",
     "docUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
     "topics": [
       "promises",
@@ -3093,13 +3093,13 @@ export const questions = [
     "type": "theoretical",
     "question": "На HTTP ServerResponse в чём разница между statusCode и statusMessage?",
     "options": [
-      "statusCode — это числовой код, а statusMessage — его текстовая причина.",
+      "statusCode — это числовой код, а statusMessage — его фраза состояния (reason phrase, например, Not Found).",
       "statusCode — это объект заголовков, а statusMessage — тело.",
       "statusMessage используется только для клиентских запросов.",
       "Это синонимы с одинаковыми значениями."
     ],
     "correctIndex": 0,
-    "explanation": "statusCode хранит числовой HTTP-статус, например 404. statusMessage хранит понятную человеку фразу причины, например Not Found.",
+    "explanation": "statusCode хранит числовой HTTP-статус, например 404. statusMessage хранит понятную человеку фразу состояния (reason phrase), например Not Found.",
     "docUrl": "https://nodejs.org/api/http.html",
     "topics": [
       "http"
@@ -5627,7 +5627,7 @@ export const questions = [
     "options": [
       "undefined",
       "x",
-      "",
+      "TypeError",
       "cb"
     ],
     "correctIndex": 1,

@@ -5627,7 +5627,7 @@ export const questions = [
     "options": [
       "undefined",
       "x",
-      "",
+      "TypeError",
       "cb"
     ],
     "correctIndex": 1,

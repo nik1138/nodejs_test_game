@@ -3093,13 +3093,13 @@ export const questions = [
     "type": "theoretical",
     "question": "Sur un HTTP ServerResponse, quelle est la différence entre statusCode et statusMessage ?",
     "options": [
-      "statusCode est le code numérique, tandis que statusMessage est son expression de motif.",
+      "statusCode est le code numérique, tandis que statusMessage est son message de statut.",
       "statusCode est un objet d'en-têtes, tandis que statusMessage est le corps.",
       "statusMessage n'est utilisé que pour les requêtes client.",
       "Ce sont des alias de valeurs identiques."
     ],
     "correctIndex": 0,
-    "explanation": "statusCode contient le statut HTTP numérique tel que 404. statusMessage contient l'expression de motif lisible par l'humain telle que Not Found.",
+    "explanation": "statusCode contient le statut HTTP numérique tel que 404. statusMessage contient le message de statut lisible par l'humain tel que Not Found.",
     "docUrl": "https://nodejs.org/api/http.html",
     "topics": [
       "http"
@@ -5627,7 +5627,7 @@ export const questions = [
     "options": [
       "undefined",
       "x",
-      "",
+      "TypeError",
       "cb"
     ],
     "correctIndex": 1,

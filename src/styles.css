@@ -109,6 +109,18 @@ body {
   text-decoration: none;
 }
 
+.github-link {
+  text-decoration: none;
+}
+
+.github-link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+
 .theme-toggle {
   border: 1px solid var(--border);
   background: var(--card);

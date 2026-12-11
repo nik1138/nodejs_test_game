@@ -1,4 +1,6 @@
-// Node.js questions (ru), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> ru), identical otherwise.
 export const questions = [
   {
     "id": 31,
@@ -1802,15 +1804,15 @@ export const questions = [
   {
     "id": 135,
     "type": "theoretical",
-    "question": "Что возвращает async-функция при достижении оператора return?",
+    "question": "Что возвращает async-функция, если она выбрасывает исключение вместо того, чтобы вернуть значение?",
     "options": [
-      "Промис, разрешённый возвращённым значением.",
-      "Необработанное возвращаемое значение без обёртки.",
-      "Всегда undefined.",
-      "Функцию-колбэк, запланированную setTimeout."
+      "Исключение синхронно распространяется к вызывающему коду",
+      "Промис, отклонённый с выброшенным значением",
+      "undefined, а ошибка игнорируется",
+      "Отклонённый промис только если функция также использовала await"
     ],
-    "correctIndex": 0,
-    "explanation": "Async-функция всегда возвращает промис. Возвращённое значение становится значением исполнения (fulfillment), а выброшенная ошибка становится отклонением.",
+    "correctIndex": 1,
+    "explanation": "Async-функция всегда возвращает промис. Выброс исключения внутри неё не распространяется синхронно: возвращаемый промис отклоняется с выброшенным значением, и вызывающий код обрабатывает его через await в try/catch или через .catch().",
     "docUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/async_function",
     "topics": [
       "async-await",
@@ -4389,7 +4391,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconsole.log(typeof require);",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconsole.log(typeof require);\n```",
     "options": [
       "undefined",
       "function",
@@ -4407,7 +4409,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconsole.log(typeof module, typeof exports);",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconsole.log(typeof module, typeof exports);\n```",
     "options": [
       "object object",
       "undefined undefined",
@@ -4425,7 +4427,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log(globalThis === global);",
+    "question": "Что это печатает?\n\n```\nconsole.log(globalThis === global);\n```",
     "options": [
       "false",
       "undefined",
@@ -4442,7 +4444,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "Что это печатает?\n\nconst x = 5;\nconsole.log(\"value:\", x, { a: 1 });",
+    "question": "Что это печатает?\n\n```\nconst x = 5;\nconsole.log(\"value:\", x, { a: 1 });\n```",
     "options": [
       "value: 5 { a: 1 }",
       "value: undefined { a: 1 }",
@@ -4460,7 +4462,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "Какой поток получает вывод этого кода?\n\nconsole.error(\"oops\");",
+    "question": "Какой поток получает вывод этого кода?\n\n```\nconsole.error(\"oops\");\n```",
     "options": [
       "stdout",
       "Никакой поток; он возвращает промис",
@@ -4477,7 +4479,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "Скрипт app.js запускается командой node app.js alpha beta. Что это печатает?\n\nconsole.log(process.argv.slice(2).join(\",\"));",
+    "question": "Скрипт app.js запускается командой node app.js alpha beta. Что это печатает?\n\n```\nconsole.log(process.argv.slice(2).join(\",\"));\n```",
     "options": [
       "alpha,beta",
       "node,app.js,alpha,beta",
@@ -4494,7 +4496,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log(process.version.startsWith(\"v\"));",
+    "question": "Что это печатает?\n\n```\nconsole.log(process.version.startsWith(\"v\"));\n```",
     "options": [
       "false",
       "undefined",
@@ -4512,7 +4514,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "Каков порядок вывода?\n\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
+    "question": "Каков порядок вывода?\n\n```\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");\n```",
     "options": [
       "A B C",
       "A C B",
@@ -4530,7 +4532,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "Из главного модуля какое утверждение об этом коде верно?\n\nsetTimeout(() => console.log(\"timeout\"), 0);\nsetImmediate(() => console.log(\"immediate\"));",
+    "question": "Из главного модуля какое утверждение об этом коде верно?\n\n```\nsetTimeout(() => console.log(\"timeout\"), 0);\nsetImmediate(() => console.log(\"immediate\"));\n```",
     "options": [
       "timeout всегда печатается первым",
       "Ни один callback никогда не запускается",
@@ -4548,7 +4550,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "Каков порядок вывода?\n\nprocess.nextTick(() => console.log(\"tick\"));\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");",
+    "question": "Каков порядок вывода?\n\n```\nprocess.nextTick(() => console.log(\"tick\"));\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "sync promise tick",
       "tick promise sync",
@@ -4567,7 +4569,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "Каков порядок вывода?\n\nconsole.log(\"A\");\nnew Promise((resolve) => { console.log(\"B\"); resolve(); }).then(() => console.log(\"C\"));\nconsole.log(\"D\");",
+    "question": "Каков порядок вывода?\n\n```\nconsole.log(\"A\");\nnew Promise((resolve) => { console.log(\"B\"); resolve(); }).then(() => console.log(\"C\"));\nconsole.log(\"D\");\n```",
     "options": [
       "A B C D",
       "A D B C",
@@ -4585,7 +4587,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "Что это печатает?\n\nPromise.all([\n  Promise.reject(new Error(\"bad\")),\n  Promise.resolve(1)\n]).catch((e) => console.log(e.message));",
+    "question": "Что это печатает?\n\n```\nPromise.all([\n  Promise.reject(new Error(\"bad\")),\n  Promise.resolve(1)\n]).catch((e) => console.log(e.message));\n```",
     "options": [
       "bad",
       "1",
@@ -4603,7 +4605,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "Что это печатает?\n\nPromise.allSettled([\n  Promise.resolve(1),\n  Promise.reject(\"x\")\n]).then((r) => console.log(r.map((v) => v.status).join(\",\")));",
+    "question": "Что это печатает?\n\n```\nPromise.allSettled([\n  Promise.resolve(1),\n  Promise.reject(\"x\")\n]).then((r) => console.log(r.map((v) => v.status).join(\",\")));\n```",
     "options": [
       "rejected",
       "fulfilled",
@@ -4620,7 +4622,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "Что это печатает?\n\nPromise.race([\n  new Promise((r) => setTimeout(() => r(\"slow\"), 50)),\n  Promise.resolve(\"fast\")\n]).then((v) => console.log(v));",
+    "question": "Что это печатает?\n\n```\nPromise.race([\n  new Promise((r) => setTimeout(() => r(\"slow\"), 50)),\n  Promise.resolve(\"fast\")\n]).then((v) => console.log(v));\n```",
     "options": [
       "slow",
       "undefined",
@@ -4638,7 +4640,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "Что это печатает?\n\nasync function f() { return 42; }\nconsole.log(f() instanceof Promise);\nf().then((v) => console.log(v));",
+    "question": "Что это печатает?\n\n```\nasync function f() { return 42; }\nconsole.log(f() instanceof Promise);\nf().then((v) => console.log(v));\n```",
     "options": [
       "true then 42",
       "42 then true",
@@ -4656,7 +4658,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "Каков порядок вывода?\n\nasync function f() {\n  console.log(\"A\");\n  await null;\n  console.log(\"B\");\n}\nf();\nconsole.log(\"C\");",
+    "question": "Каков порядок вывода?\n\n```\nasync function f() {\n  console.log(\"A\");\n  await null;\n  console.log(\"B\");\n}\nf();\nconsole.log(\"C\");\n```",
     "options": [
       "A B C",
       "C A B",
@@ -4674,7 +4676,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "Каков порядок вывода?\n\nasync function a() { console.log(\"a1\"); await Promise.resolve(); console.log(\"a2\"); }\nasync function b() { console.log(\"b\"); }\na();\nb();",
+    "question": "Каков порядок вывода?\n\n```\nasync function a() { console.log(\"a1\"); await Promise.resolve(); console.log(\"a2\"); }\nasync function b() { console.log(\"b\"); }\na();\nb();\n```",
     "options": [
       "a1 a2 b",
       "b a1 a2",
@@ -4692,7 +4694,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "Что это печатает?\n\nasync function f() { throw new Error(\"boom\"); }\nf().catch((e) => console.log(e.message));",
+    "question": "Что это печатает?\n\n```\nasync function f() { throw new Error(\"boom\"); }\nf().catch((e) => console.log(e.message));\n```",
     "options": [
       "Uncaught Error: boom",
       "undefined",
@@ -4710,7 +4712,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "Каков порядок вывода?\n\ntry {\n  throw new Error(\"stop\");\n} catch (err) {\n  console.log(err.message);\n} finally {\n  console.log(\"done\");\n}",
+    "question": "Каков порядок вывода?\n\n```\ntry {\n  throw new Error(\"stop\");\n} catch (err) {\n  console.log(err.message);\n} finally {\n  console.log(\"done\");\n}\n```",
     "options": [
       "stop then done",
       "done then stop",
@@ -4728,7 +4730,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "Что происходит при запуске этого скрипта?\n\ntry {\n  setTimeout(() => { throw new Error(\"late\"); }, 0);\n} catch (err) {\n  console.log(\"caught\");\n}",
+    "question": "Что происходит при запуске этого скрипта?\n\n```\ntry {\n  setTimeout(() => { throw new Error(\"late\"); }, 0);\n} catch (err) {\n  console.log(\"caught\");\n}\n```",
     "options": [
       "Он печатает caught",
       "Он ничего не печатает и завершается чисто",
@@ -4746,7 +4748,7 @@ export const questions = [
   {
     "id": 301,
     "type": "practical",
-    "question": "Что это печатает?\n\nfunction load(cb) { cb(new Error(\"fail\")); }\nload((err, data) => console.log(err ? err.message : data));",
+    "question": "Что это печатает?\n\n```\nfunction load(cb) { cb(new Error(\"fail\")); }\nload((err, data) => console.log(err ? err.message : data));\n```",
     "options": [
       "undefined",
       "fail",
@@ -4764,7 +4766,7 @@ export const questions = [
   {
     "id": 302,
     "type": "practical",
-    "question": "Что это печатает?\n\nconst r = [1, 2, 3].forEach((n) => n * 2);\nconsole.log(r);",
+    "question": "Что это печатает?\n\n```\nconst r = [1, 2, 3].forEach((n) => n * 2);\nconsole.log(r);\n```",
     "options": [
       "[ 2, 4, 6 ]",
       "[ 1, 2, 3 ]",
@@ -4782,7 +4784,7 @@ export const questions = [
   {
     "id": 303,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log([1, 2, 3].map((n) => n * 2));",
+    "question": "Что это печатает?\n\n```\nconsole.log([1, 2, 3].map((n) => n * 2));\n```",
     "options": [
       "[ 2, 4, 6 ]",
       "[ 1, 2, 3 ]",
@@ -4800,7 +4802,7 @@ export const questions = [
   {
     "id": 304,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log([0, 1, false, 2, \"\", 3].filter(Boolean));",
+    "question": "Что это печатает?\n\n```\nconsole.log([0, 1, false, 2, \"\", 3].filter(Boolean));\n```",
     "options": [
       "[ 0, 1, false, 2, 3 ]",
       "[ 1, 2, 3 ]",
@@ -4818,7 +4820,7 @@ export const questions = [
   {
     "id": 305,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log([1, 2, 3].reduce((sum, n) => sum + n, 10));",
+    "question": "Что это печатает?\n\n```\nconsole.log([1, 2, 3].reduce((sum, n) => sum + n, 10));\n```",
     "options": [
       "6",
       "16",
@@ -4836,7 +4838,7 @@ export const questions = [
   {
     "id": 306,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log(f());\nfunction f() { return \"ok\"; }",
+    "question": "Что это печатает?\n\n```\nconsole.log(f());\nfunction f() { return \"ok\"; }\n```",
     "options": [
       "ok",
       "undefined",
@@ -4853,7 +4855,7 @@ export const questions = [
   {
     "id": 307,
     "type": "practical",
-    "question": "Что происходит при запуске этого скрипта?\n\nconsole.log(typeof x);\nlet x = 1;",
+    "question": "Что происходит при запуске этого скрипта?\n\n```\nconsole.log(typeof x);\nlet x = 1;\n```",
     "options": [
       "undefined",
       "number",
@@ -4871,7 +4873,7 @@ export const questions = [
   {
     "id": 308,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log(x);\nvar x = 1;",
+    "question": "Что это печатает?\n\n```\nconsole.log(x);\nvar x = 1;\n```",
     "options": [
       "1",
       "undefined",
@@ -4888,7 +4890,7 @@ export const questions = [
   {
     "id": 309,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log(\"5\" == 5, \"5\" === 5);",
+    "question": "Что это печатает?\n\n```\nconsole.log(\"5\" == 5, \"5\" === 5);\n```",
     "options": [
       "false false",
       "true true",
@@ -4905,7 +4907,7 @@ export const questions = [
   {
     "id": 310,
     "type": "practical",
-    "question": "При запуске с NODE_ENV=test что это печатает?\n\nconsole.log(process.env.NODE_ENV ?? \"unset\");",
+    "question": "При запуске с NODE_ENV=test что это печатает?\n\n```\nconsole.log(process.env.NODE_ENV ?? \"unset\");\n```",
     "options": [
       "unset",
       "undefined",
@@ -4923,7 +4925,7 @@ export const questions = [
   {
     "id": 311,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log(JSON.stringify({ a: 1, b: undefined, c: () => 2 }));",
+    "question": "Что это печатает?\n\n```\nconsole.log(JSON.stringify({ a: 1, b: undefined, c: () => 2 }));\n```",
     "options": [
       "{\"a\":1}",
       "{\"a\":1,\"b\":null}",
@@ -4941,7 +4943,7 @@ export const questions = [
   {
     "id": 312,
     "type": "practical",
-    "question": "Что это печатает?\n\ntry { JSON.parse(\"{bad}\"); } catch (e) { console.log(e.name); }",
+    "question": "Что это печатает?\n\n```\ntry { JSON.parse(\"{bad}\"); } catch (e) { console.log(e.name); }\n```",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -4959,7 +4961,7 @@ export const questions = [
   {
     "id": 313,
     "type": "practical",
-    "question": "Что это печатает?\n\nconst b = Buffer.from([0xC3, 0xA9]);\nconsole.log(b.length, b.toString(\"utf8\").length);",
+    "question": "Что это печатает?\n\n```\nconst b = Buffer.from([0xC3, 0xA9]);\nconsole.log(b.length, b.toString(\"utf8\").length);\n```",
     "options": [
       "2 2",
       "1 1",
@@ -4977,7 +4979,7 @@ export const questions = [
   {
     "id": 314,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.log(Buffer.concat([Buffer.from(\"a\"), Buffer.from(\"b\")]).toString());",
+    "question": "Что это печатает?\n\n```\nconsole.log(Buffer.concat([Buffer.from(\"a\"), Buffer.from(\"b\")]).toString());\n```",
     "options": [
       "a b",
       "97,98",
@@ -4994,7 +4996,7 @@ export const questions = [
   {
     "id": 315,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst path = require(\"path\");\nconsole.log(path.basename(\"/a/b/c.txt\"));",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst path = require(\"path\");\nconsole.log(path.basename(\"/a/b/c.txt\"));\n```",
     "options": [
       "/a/b/c.txt",
       "c.txt",
@@ -5012,7 +5014,7 @@ export const questions = [
   {
     "id": 316,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst path = require(\"path\");\nconsole.log(path.posix.join(\"/a\", \"b\", \"..\", \"c\"));",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst path = require(\"path\");\nconsole.log(path.posix.join(\"/a\", \"b\", \"..\", \"c\"));\n```",
     "options": [
       "/a/b/../c",
       "/a/b/c",
@@ -5029,7 +5031,7 @@ export const questions = [
   {
     "id": 317,
     "type": "practical",
-    "question": "Что это печатает?\n\nconst u = new URL(\"https://example.com/p?q=1\");\nconsole.log(u.hostname, u.searchParams.get(\"q\"));",
+    "question": "Что это печатает?\n\n```\nconst u = new URL(\"https://example.com/p?q=1\");\nconsole.log(u.hostname, u.searchParams.get(\"q\"));\n```",
     "options": [
       "example.com 1",
       "example.com/p ?q=1",
@@ -5047,7 +5049,7 @@ export const questions = [
   {
     "id": 318,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst qs = require(\"querystring\");\nconsole.log(qs.parse(\"a=1&b=2\").b);",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst qs = require(\"querystring\");\nconsole.log(qs.parse(\"a=1&b=2\").b);\n```",
     "options": [
       "undefined",
       "1",
@@ -5064,7 +5066,7 @@ export const questions = [
   {
     "id": 319,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst { EventEmitter } = require(\"events\");\nconst e = new EventEmitter();\ne.once(\"go\", () => console.log(\"first\"));\ne.on(\"go\", () => console.log(\"always\"));\ne.emit(\"go\"); e.emit(\"go\");",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst { EventEmitter } = require(\"events\");\nconst e = new EventEmitter();\ne.once(\"go\", () => console.log(\"first\"));\ne.on(\"go\", () => console.log(\"always\"));\ne.emit(\"go\"); e.emit(\"go\");\n```",
     "options": [
       "first always, then always",
       "always, then always",
@@ -5082,7 +5084,7 @@ export const questions = [
   {
     "id": 320,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst { EventEmitter } = require(\"events\");\nconst e = new EventEmitter();\ne.on(\"x\", () => {});\nconsole.log(e.emit(\"x\"));",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst { EventEmitter } = require(\"events\");\nconst e = new EventEmitter();\ne.on(\"x\", () => {});\nconsole.log(e.emit(\"x\"));\n```",
     "options": [
       "false",
       "true",
@@ -5100,7 +5102,7 @@ export const questions = [
   {
     "id": 321,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst os = require(\"os\");\nconsole.log(os.platform().length > 0, typeof os.freemem());",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst os = require(\"os\");\nconsole.log(os.platform().length > 0, typeof os.freemem());\n```",
     "options": [
       "false string",
       "true string",
@@ -5117,7 +5119,7 @@ export const questions = [
   {
     "id": 322,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst util = require(\"util\");\nconsole.log(util.format(\"%s:%d\", \"a\", 5));",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst util = require(\"util\");\nconsole.log(util.format(\"%s:%d\", \"a\", 5));\n```",
     "options": [
       "%s:%d",
       "a:5",
@@ -5134,7 +5136,7 @@ export const questions = [
   {
     "id": 323,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst assert = require(\"assert\");\ntry { assert.strictEqual(\"1\", 1); console.log(\"ok\"); }\ncatch (e) { console.log(e.code); }",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst assert = require(\"assert\");\ntry { assert.strictEqual(\"1\", 1); console.log(\"ok\"); }\ncatch (e) { console.log(e.code); }\n```",
     "options": [
       "ok",
       "ERR_ASSERTION",
@@ -5152,7 +5154,7 @@ export const questions = [
   {
     "id": 324,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst crypto = require(\"crypto\");\nconsole.log(crypto.createHash(\"sha256\").update(\"abc\").digest(\"hex\").length);",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst crypto = require(\"crypto\");\nconsole.log(crypto.createHash(\"sha256\").update(\"abc\").digest(\"hex\").length);\n```",
     "options": [
       "32",
       "40",
@@ -5169,7 +5171,7 @@ export const questions = [
   {
     "id": 325,
     "type": "practical",
-    "question": "Что это печатает в модуле CommonJS?\n\nconst fs = require(\"fs\");\nconst data = fs.readFileSync(__filename, \"utf8\");\nconsole.log(typeof data);",
+    "question": "Что это печатает в модуле CommonJS?\n\n```\nconst fs = require(\"fs\");\nconst data = fs.readFileSync(__filename, \"utf8\");\nconsole.log(typeof data);\n```",
     "options": [
       "object",
       "string",
@@ -5187,7 +5189,7 @@ export const questions = [
   {
     "id": 326,
     "type": "practical",
-    "question": "Что это печатает?\n\nconst id = setTimeout(() => console.log(\"never\"), 10);\nclearTimeout(id);\nconsole.log(\"done\");",
+    "question": "Что это печатает?\n\n```\nconst id = setTimeout(() => console.log(\"never\"), 10);\nclearTimeout(id);\nconsole.log(\"done\");\n```",
     "options": [
       "never then done",
       "done then never",
@@ -5204,7 +5206,7 @@ export const questions = [
   {
     "id": 327,
     "type": "practical",
-    "question": "Что это печатает?\n\nlet n = 0;\nconst id = setInterval(() => {\n  console.log(++n);\n  if (n === 2) clearInterval(id);\n}, 1);",
+    "question": "Что это печатает?\n\n```\nlet n = 0;\nconst id = setInterval(() => {\n  console.log(++n);\n  if (n === 2) clearInterval(id);\n}, 1);\n```",
     "options": [
       "1 only",
       "1 then 2",
@@ -5222,7 +5224,7 @@ export const questions = [
   {
     "id": 328,
     "type": "practical",
-    "question": "Каков порядок вывода?\n\nsetImmediate(() => console.log(\"immediate\"));\nprocess.nextTick(() => console.log(\"tick\"));\nconsole.log(\"sync\");",
+    "question": "Каков порядок вывода?\n\n```\nsetImmediate(() => console.log(\"immediate\"));\nprocess.nextTick(() => console.log(\"tick\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "sync immediate tick",
       "tick sync immediate",
@@ -5241,7 +5243,7 @@ export const questions = [
   {
     "id": 329,
     "type": "practical",
-    "question": "Какой код выхода даёт этот скрипт?\n\nprocess.exitCode = 3;\nconsole.log(\"bye\");",
+    "question": "Какой код выхода даёт этот скрипт?\n\n```\nprocess.exitCode = 3;\nconsole.log(\"bye\");\n```",
     "options": [
       "3",
       "0",
@@ -5258,7 +5260,7 @@ export const questions = [
   {
     "id": 330,
     "type": "practical",
-    "question": "Что это печатает?\n\nconsole.count(\"x\");\nconsole.count(\"x\");",
+    "question": "Что это печатает?\n\n```\nconsole.count(\"x\");\nconsole.count(\"x\");\n```",
     "options": [
       "x: 1 then x: 2",
       "x: 1 then x: 1",
@@ -5275,7 +5277,7 @@ export const questions = [
   {
     "id": 331,
     "type": "practical",
-    "question": "Что печатается?\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"x.txt\", \"Hi\");\nconsole.log(fs.readFileSync(\"x.txt\", \"utf8\"));",
+    "question": "Что печатается?\n\n```\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"x.txt\", \"Hi\");\nconsole.log(fs.readFileSync(\"x.txt\", \"utf8\"));\n```",
     "options": [
       "Hi",
       "x.txt",
@@ -5293,7 +5295,7 @@ export const questions = [
   {
     "id": 332,
     "type": "practical",
-    "question": "Что печатается?\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"a.txt\", \"12345\");\nconst s = fs.statSync(\"a.txt\");\nconsole.log(s.isFile(), s.size);",
+    "question": "Что печатается?\n\n```\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"a.txt\", \"12345\");\nconst s = fs.statSync(\"a.txt\");\nconsole.log(s.isFile(), s.size);\n```",
     "options": [
       "false 5",
       "true 5",
@@ -5310,7 +5312,7 @@ export const questions = [
   {
     "id": 333,
     "type": "practical",
-    "question": "Что печатается?\nconst fs = require(\"node:fs\");\nfs.mkdirSync(\"sub\", { recursive: true });\nfs.writeFileSync(\"sub/a.txt\", \"x\");\nconsole.log(fs.readdirSync(\"sub\").includes(\"a.txt\"));",
+    "question": "Что печатается?\n\n```\nconst fs = require(\"node:fs\");\nfs.mkdirSync(\"sub\", { recursive: true });\nfs.writeFileSync(\"sub/a.txt\", \"x\");\nconsole.log(fs.readdirSync(\"sub\").includes(\"a.txt\"));\n```",
     "options": [
       "false",
       "undefined",
@@ -5327,7 +5329,7 @@ export const questions = [
   {
     "id": 334,
     "type": "practical",
-    "question": "Что печатается?\nconst path = require(\"node:path\");\nconsole.log(path.posix.join(\"/a\", \"b/\", \"../c\", \"d.txt\"));",
+    "question": "Что печатается?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.join(\"/a\", \"b/\", \"../c\", \"d.txt\"));\n```",
     "options": [
       "/a/b/c/d.txt",
       "/a/b/../c/d.txt",
@@ -5344,7 +5346,7 @@ export const questions = [
   {
     "id": 335,
     "type": "practical",
-    "question": "Что будет выведено?\nconst path = require(\"node:path\");\nconst p = \"/data/report.tar.gz\";\nconsole.log(path.posix.basename(p, \".gz\"), path.posix.extname(p));",
+    "question": "Что будет выведено?\n\n```\nconst path = require(\"node:path\");\nconst p = \"/data/report.tar.gz\";\nconsole.log(path.posix.basename(p, \".gz\"), path.posix.extname(p));\n```",
     "options": [
       "report.tar .gz",
       "report.gz .tar",
@@ -5361,7 +5363,7 @@ export const questions = [
   {
     "id": 336,
     "type": "practical",
-    "question": "Что будет выведено?\nconst path = require(\"node:path\");\nconsole.log(path.posix.resolve(\"/a/b\", \"../c\", \"./d\"));",
+    "question": "Что будет выведено?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.resolve(\"/a/b\", \"../c\", \"./d\"));\n```",
     "options": [
       "/a/b/c/d",
       "/a/c/d",
@@ -5378,7 +5380,7 @@ export const questions = [
   {
     "id": 337,
     "type": "practical",
-    "question": "Что будет выведено после изменения файла?\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"poll.txt\", \"a\");\nfs.watchFile(\"poll.txt\", { interval: 50 }, (curr, prev) => {\n  console.log(curr.size > prev.size);\n  fs.unwatchFile(\"poll.txt\");\n});\nsetTimeout(() => fs.writeFileSync(\"poll.txt\", \"ab\"), 20);",
+    "question": "Что будет выведено после изменения файла?\n\n```\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"poll.txt\", \"a\");\nfs.watchFile(\"poll.txt\", { interval: 50 }, (curr, prev) => {\n  console.log(curr.size > prev.size);\n  fs.unwatchFile(\"poll.txt\");\n});\nsetTimeout(() => fs.writeFileSync(\"poll.txt\", \"ab\"), 20);\n```",
     "options": [
       "false",
       "undefined",
@@ -5396,7 +5398,7 @@ export const questions = [
   {
     "id": 338,
     "type": "practical",
-    "question": "Что будет выведено?\nconst b = Buffer.from(\"A\", \"utf8\");\nconsole.log(b.length, b.toString(\"hex\"), b[0]);",
+    "question": "Что будет выведено?\n\n```\nconst b = Buffer.from(\"A\", \"utf8\");\nconsole.log(b.length, b.toString(\"hex\"), b[0]);\n```",
     "options": [
       "1 41 41",
       "1 65 41",
@@ -5414,7 +5416,7 @@ export const questions = [
   {
     "id": 339,
     "type": "practical",
-    "question": "Что будет выведено?\nconst b = Buffer.alloc(3, 7);\nconsole.log(b.length, b.toString(\"hex\"));",
+    "question": "Что будет выведено?\n\n```\nconst b = Buffer.alloc(3, 7);\nconsole.log(b.length, b.toString(\"hex\"));\n```",
     "options": [
       "3 070707",
       "3 000000",
@@ -5431,7 +5433,7 @@ export const questions = [
   {
     "id": 340,
     "type": "practical",
-    "question": "Что будет выведено?\nconst a = Buffer.from([1, 2]);\nconst b = Buffer.from([3]);\nconsole.log(Buffer.concat([a, b]).toString(\"hex\"));",
+    "question": "Что будет выведено?\n\n```\nconst a = Buffer.from([1, 2]);\nconst b = Buffer.from([3]);\nconsole.log(Buffer.concat([a, b]).toString(\"hex\"));\n```",
     "options": [
       "0102",
       "010203",
@@ -5448,7 +5450,7 @@ export const questions = [
   {
     "id": 341,
     "type": "practical",
-    "question": "Что будет выведено?\nconst b = Buffer.from(\"abcd\");\nconst s = b.subarray(1, 3);\ns[0] = 90;\nconsole.log(b.toString(\"hex\"), s.toString());",
+    "question": "Что будет выведено?\n\n```\nconst b = Buffer.from(\"abcd\");\nconst s = b.subarray(1, 3);\ns[0] = 90;\nconsole.log(b.toString(\"hex\"), s.toString());\n```",
     "options": [
       "61626364 Zc",
       "615a6364 Zd",
@@ -5465,7 +5467,7 @@ export const questions = [
   {
     "id": 342,
     "type": "practical",
-    "question": "Что будет выведено?\nconst b = Buffer.from(\"Tg==\", \"base64\");\nconsole.log(b.toString(), b.length);",
+    "question": "Что будет выведено?\n\n```\nconst b = Buffer.from(\"Tg==\", \"base64\");\nconsole.log(b.toString(), b.length);\n```",
     "options": [
       "N 1",
       "Tg== 4",
@@ -5483,7 +5485,7 @@ export const questions = [
   {
     "id": 343,
     "type": "practical",
-    "question": "Что будет выведено?\nconsole.log(Buffer.from(\"a\").compare(Buffer.from(\"b\")));",
+    "question": "Что будет выведено?\n\n```\nconsole.log(Buffer.from(\"a\").compare(Buffer.from(\"b\")));\n```",
     "options": [
       "0",
       "-1",
@@ -5500,7 +5502,7 @@ export const questions = [
   {
     "id": 344,
     "type": "practical",
-    "question": "Что будет выведено?\nconst b = Buffer.from(\"abcabc\");\nconsole.log(b.indexOf(\"bc\"), b.lastIndexOf(\"bc\"));",
+    "question": "Что будет выведено?\n\n```\nconst b = Buffer.from(\"abcabc\");\nconsole.log(b.indexOf(\"bc\"), b.lastIndexOf(\"bc\"));\n```",
     "options": [
       "1 1",
       "0 4",
@@ -5517,7 +5519,7 @@ export const questions = [
   {
     "id": 345,
     "type": "practical",
-    "question": "Что будет выведено?\nconst b = Buffer.alloc(4);\nconst n = b.write(\"ABC\", 1, \"utf8\");\nconsole.log(n, b.toString(\"hex\"));",
+    "question": "Что будет выведено?\n\n```\nconst b = Buffer.alloc(4);\nconst n = b.write(\"ABC\", 1, \"utf8\");\nconsole.log(n, b.toString(\"hex\"));\n```",
     "options": [
       "3 41424300",
       "4 01414243",
@@ -5535,7 +5537,7 @@ export const questions = [
   {
     "id": 346,
     "type": "practical",
-    "question": "Что будет выведено?\nconst s = String.fromCharCode(233);\nconst e = new TextEncoder();\nconsole.log(e.encode(s).length);",
+    "question": "Что будет выведено?\n\n```\nconst s = String.fromCharCode(233);\nconst e = new TextEncoder();\nconsole.log(e.encode(s).length);\n```",
     "options": [
       "2",
       "1",
@@ -5553,7 +5555,7 @@ export const questions = [
   {
     "id": 347,
     "type": "practical",
-    "question": "Что будет выведено?\nconsole.log(btoa(\"hi\"), atob(\"aGk=\"));",
+    "question": "Что будет выведено?\n\n```\nconsole.log(btoa(\"hi\"), atob(\"aGk=\"));\n```",
     "options": [
       "aGk= aGk=",
       "aGk= hi",
@@ -5570,7 +5572,7 @@ export const questions = [
   {
     "id": 348,
     "type": "practical",
-    "question": "Что будет выведено?\nconst b = Buffer.from(String.fromCharCode(233), \"utf8\");\nconsole.log(b.length, b.toString(\"hex\"));",
+    "question": "Что будет выведено?\n\n```\nconst b = Buffer.from(String.fromCharCode(233), \"utf8\");\nconsole.log(b.length, b.toString(\"hex\"));\n```",
     "options": [
       "1 e9",
       "1 c3a9",
@@ -5588,7 +5590,7 @@ export const questions = [
   {
     "id": 349,
     "type": "practical",
-    "question": "Что будет выведено?\nconst d = new TextDecoder();\nconsole.log(d.decode(new Uint8Array([0xc3, 0xa9])).length);",
+    "question": "Что будет выведено?\n\n```\nconst d = new TextDecoder();\nconsole.log(d.decode(new Uint8Array([0xc3, 0xa9])).length);\n```",
     "options": [
       "0",
       "2",
@@ -5606,7 +5608,7 @@ export const questions = [
   {
     "id": 350,
     "type": "practical",
-    "question": "Что будет выведено после завершения потока?\nconst { Readable } = require(\"node:stream\");\nconst s = Readable.from([\"a\", \"b\"]);\nlet out = \"\";\ns.on(\"data\", c => out += c);\ns.on(\"end\", () => console.log(out));",
+    "question": "Что будет выведено после завершения потока?\n\n```\nconst { Readable } = require(\"node:stream\");\nconst s = Readable.from([\"a\", \"b\"]);\nlet out = \"\";\ns.on(\"data\", c => out += c);\ns.on(\"end\", () => console.log(out));\n```",
     "options": [
       "ab",
       "a",
@@ -5623,7 +5625,7 @@ export const questions = [
   {
     "id": 351,
     "type": "practical",
-    "question": "Что будет выведено?\nconst { Writable } = require(\"node:stream\");\nlet out = \"\";\nconst w = new Writable({ write(c, e, cb) { out += c; cb(); } });\nw.end(\"x\");\nw.on(\"finish\", () => console.log(out));",
+    "question": "Что будет выведено?\n\n```\nconst { Writable } = require(\"node:stream\");\nlet out = \"\";\nconst w = new Writable({ write(c, e, cb) { out += c; cb(); } });\nw.end(\"x\");\nw.on(\"finish\", () => console.log(out));\n```",
     "options": [
       "undefined",
       "x",
@@ -5640,7 +5642,7 @@ export const questions = [
   {
     "id": 352,
     "type": "practical",
-    "question": "Что будет выведено?\nconst { Readable, Transform } = require(\"node:stream\");\nconst up = new Transform({ transform(c, e, cb) { cb(null, c.toString().toUpperCase()); } });\nReadable.from([\"hi\"]).pipe(up).on(\"data\", c => console.log(c.toString()));",
+    "question": "Что будет выведено?\n\n```\nconst { Readable, Transform } = require(\"node:stream\");\nconst up = new Transform({ transform(c, e, cb) { cb(null, c.toString().toUpperCase()); } });\nReadable.from([\"hi\"]).pipe(up).on(\"data\", c => console.log(c.toString()));\n```",
     "options": [
       "hi",
       "Hi",
@@ -5657,7 +5659,7 @@ export const questions = [
   {
     "id": 353,
     "type": "practical",
-    "question": "Что будет выведено?\nconst o = { a: 1, b: undefined, c: () => 2 };\nconsole.log(JSON.stringify(o));",
+    "question": "Что будет выведено?\n\n```\nconst o = { a: 1, b: undefined, c: () => 2 };\nconsole.log(JSON.stringify(o));\n```",
     "options": [
       "{\"a\":1}",
       "{\"a\":1,\"b\":null}",
@@ -5674,7 +5676,7 @@ export const questions = [
   {
     "id": 354,
     "type": "practical",
-    "question": "Что будет выведено?\nconst o = { a: 1, b: 2 };\nconsole.log(JSON.stringify(o, [\"b\"]));",
+    "question": "Что будет выведено?\n\n```\nconst o = { a: 1, b: 2 };\nconsole.log(JSON.stringify(o, [\"b\"]));\n```",
     "options": [
       "{\"a\":1,\"b\":2}",
       "{\"b\":2}",
@@ -5691,7 +5693,7 @@ export const questions = [
   {
     "id": 355,
     "type": "practical",
-    "question": "Что будет выведено?\nconst j = JSON.stringify({ n: 2, m: 3 });\nconsole.log(JSON.parse(j, (k, v) => k === \"n\" ? v * 10 : v).n);",
+    "question": "Что будет выведено?\n\n```\nconst j = JSON.stringify({ n: 2, m: 3 });\nconsole.log(JSON.parse(j, (k, v) => k === \"n\" ? v * 10 : v).n);\n```",
     "options": [
       "2",
       "3",
@@ -5708,7 +5710,7 @@ export const questions = [
   {
     "id": 356,
     "type": "practical",
-    "question": "Что будет выведено?\nconst o = { b: 1, a: 2 };\nconsole.log(JSON.stringify(o));",
+    "question": "Что будет выведено?\n\n```\nconst o = { b: 1, a: 2 };\nconsole.log(JSON.stringify(o));\n```",
     "options": [
       "{\"a\":2,\"b\":1}",
       "{\"b\":1}",
@@ -5725,7 +5727,7 @@ export const questions = [
   {
     "id": 357,
     "type": "practical",
-    "question": "Что будет выведено?\nconsole.log(JSON.stringify([[1, 2], [3]]));",
+    "question": "Что будет выведено?\n\n```\nconsole.log(JSON.stringify([[1, 2], [3]]));\n```",
     "options": [
       "[[1,2],[3]]",
       "[1,2,3]",
@@ -5742,7 +5744,7 @@ export const questions = [
   {
     "id": 358,
     "type": "practical",
-    "question": "Что происходит?\nconst assert = require(\"node:assert/strict\");\nassert.strictEqual(1, \"1\");\nconsole.log(\"ok\");",
+    "question": "Что происходит?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.strictEqual(1, \"1\");\nconsole.log(\"ok\");\n```",
     "options": [
       "Печатается ok",
       "Выбрасывается AssertionError, поскольку значения не строго равны",
@@ -5759,7 +5761,7 @@ export const questions = [
   {
     "id": 359,
     "type": "practical",
-    "question": "Что происходит?\nconst assert = require(\"node:assert/strict\");\nassert.deepStrictEqual({ a: 1 }, { a: \"1\" });",
+    "question": "Что происходит?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.deepStrictEqual({ a: 1 }, { a: \"1\" });\n```",
     "options": [
       "Проходит, поскольку у обоих объектов есть ключ a",
       "Выбрасывается SyntaxError",
@@ -5776,7 +5778,7 @@ export const questions = [
   {
     "id": 360,
     "type": "practical",
-    "question": "Что будет выведено?\nconst assert = require(\"node:assert/strict\");\nassert.throws(() => JSON.parse(\"nope\"), SyntaxError);\nconsole.log(\"passed\");",
+    "question": "Что будет выведено?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.throws(() => JSON.parse(\"nope\"), SyntaxError);\nconsole.log(\"passed\");\n```",
     "options": [
       "SyntaxError",
       "nope",
@@ -5794,7 +5796,7 @@ export const questions = [
   {
     "id": 361,
     "type": "practical",
-    "question": "Что будет выведено?\nconst assert = require(\"node:assert/strict\");\nassert.match(\"abc123\", /\\d+$/);\nconsole.log(\"yes\");",
+    "question": "Что будет выведено?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.match(\"abc123\", /\\d+$/);\nconsole.log(\"yes\");\n```",
     "options": [
       "yes",
       "abc123",
@@ -5811,7 +5813,7 @@ export const questions = [
   {
     "id": 362,
     "type": "practical",
-    "question": "Что будет выведено?\nconst assert = require(\"node:assert/strict\");\nassert.rejects(Promise.reject(new Error(\"x\")), /x/).then(() => console.log(\"done\"));",
+    "question": "Что будет выведено?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.rejects(Promise.reject(new Error(\"x\")), /x/).then(() => console.log(\"done\"));\n```",
     "options": [
       "x",
       "done",
@@ -5829,7 +5831,7 @@ export const questions = [
   {
     "id": 363,
     "type": "practical",
-    "question": "Что происходит?\nconst assert = require(\"node:assert/strict\");\nassert.ok(0, \"zero\");\nconsole.log(\"end\");",
+    "question": "Что происходит?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.ok(0, \"zero\");\nconsole.log(\"end\");\n```",
     "options": [
       "Печатается end",
       "Печатается zero",
@@ -5846,7 +5848,7 @@ export const questions = [
   {
     "id": 364,
     "type": "practical",
-    "question": "Что будет выведено?\nconsole.log(\"%s %d\", \"n\", 5);",
+    "question": "Что будет выведено?\n\n```\nconsole.log(\"%s %d\", \"n\", 5);\n```",
     "options": [
       "n 5",
       "%s %d",
@@ -5863,7 +5865,7 @@ export const questions = [
   {
     "id": 365,
     "type": "practical",
-    "question": "Что будет выведено?\nprocess.env.NODE_ENV = \"test\";\nconsole.log(process.env.NODE_ENV);",
+    "question": "Что будет выведено?\n\n```\nprocess.env.NODE_ENV = \"test\";\nconsole.log(process.env.NODE_ENV);\n```",
     "options": [
       "undefined",
       "test",
@@ -5881,7 +5883,7 @@ export const questions = [
   {
     "id": 366,
     "type": "practical",
-    "question": "Что будет выведено?\nconsole.log(process.version[0]);",
+    "question": "Что будет выведено?\n\n```\nconsole.log(process.version[0]);\n```",
     "options": [
       "node",
       "v",
@@ -5899,7 +5901,7 @@ export const questions = [
   {
     "id": 367,
     "type": "practical",
-    "question": "Что будет выведено?\nlet x = 0;\nconst t = setTimeout(() => x++, 0);\nclearTimeout(t);\nsetTimeout(() => console.log(x), 10);",
+    "question": "Что будет выведено?\n\n```\nlet x = 0;\nconst t = setTimeout(() => x++, 0);\nclearTimeout(t);\nsetTimeout(() => console.log(x), 10);\n```",
     "options": [
       "1",
       "5",
@@ -5916,7 +5918,7 @@ export const questions = [
   {
     "id": 368,
     "type": "practical",
-    "question": "Что будет выведено?\nconsole.log(\"A\");\nqueueMicrotask(() => console.log(\"B\"));\nprocess.nextTick(() => console.log(\"C\"));",
+    "question": "Что будет выведено?\n\n```\nconsole.log(\"A\");\nqueueMicrotask(() => console.log(\"B\"));\nprocess.nextTick(() => console.log(\"C\"));\n```",
     "options": [
       "A C B",
       "A B C",
@@ -5934,7 +5936,7 @@ export const questions = [
   {
     "id": 369,
     "type": "practical",
-    "question": "Что будет выведено?\nPromise.resolve(1).then(v => v + 1).then(console.log);",
+    "question": "Что будет выведено?\n\n```\nPromise.resolve(1).then(v => v + 1).then(console.log);\n```",
     "options": [
       "1",
       "2",
@@ -5951,7 +5953,7 @@ export const questions = [
   {
     "id": 370,
     "type": "practical",
-    "question": "Что будет выведено?\nasync function f() { return await Promise.resolve(3); }\nf().then(v => console.log(v));",
+    "question": "Что будет выведено?\n\n```\nasync function f() { return await Promise.resolve(3); }\nf().then(v => console.log(v));\n```",
     "options": [
       "undefined",
       "Promise",
@@ -5969,7 +5971,7 @@ export const questions = [
   {
     "id": 371,
     "type": "practical",
-    "question": "Что будет выведено?\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\ne.on(\"go\", v => console.log(v));\ne.emit(\"go\", 7);",
+    "question": "Что будет выведено?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\ne.on(\"go\", v => console.log(v));\ne.emit(\"go\", 7);\n```",
     "options": [
       "undefined",
       "go",
@@ -5987,7 +5989,7 @@ export const questions = [
   {
     "id": 372,
     "type": "practical",
-    "question": "Что будет выведено?\nconst util = require(\"node:util\");\nconsole.log(util.inspect({ a: 1 }));",
+    "question": "Что будет выведено?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.inspect({ a: 1 }));\n```",
     "options": [
       "{ a: 1 }",
       "{ \"a\": 1 }",
@@ -6005,7 +6007,7 @@ export const questions = [
   {
     "id": 373,
     "type": "practical",
-    "question": "Что будет выведено?\nconst os = require(\"node:os\");\nconsole.log(os.totalmem() > 0);",
+    "question": "Что будет выведено?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.totalmem() > 0);\n```",
     "options": [
       "false",
       "true",
@@ -6022,7 +6024,7 @@ export const questions = [
   {
     "id": 374,
     "type": "practical",
-    "question": "Что будет выведено?\nconst crypto = require(\"node:crypto\");\nconsole.log(crypto.createHash(\"sha256\").update(\"a\").digest(\"hex\").length);",
+    "question": "Что будет выведено?\n\n```\nconst crypto = require(\"node:crypto\");\nconsole.log(crypto.createHash(\"sha256\").update(\"a\").digest(\"hex\").length);\n```",
     "options": [
       "16",
       "32",
@@ -6040,7 +6042,7 @@ export const questions = [
   {
     "id": 375,
     "type": "practical",
-    "question": "Что будет выведено?\nconst { URL } = require(\"node:url\");\nconst u = new URL(\"https://example.com/a?x=1\");\nconsole.log(u.pathname, u.searchParams.get(\"x\"));",
+    "question": "Что будет выведено?\n\n```\nconst { URL } = require(\"node:url\");\nconst u = new URL(\"https://example.com/a?x=1\");\nconsole.log(u.pathname, u.searchParams.get(\"x\"));\n```",
     "options": [
       "/a?x=1 1",
       "/a x=1",
@@ -6058,7 +6060,7 @@ export const questions = [
   {
     "id": 376,
     "type": "practical",
-    "question": "Что будет выведено?\nconst qs = require(\"node:querystring\");\nconsole.log(qs.parse(\"a=1&b=2\").b);",
+    "question": "Что будет выведено?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(qs.parse(\"a=1&b=2\").b);\n```",
     "options": [
       "2",
       "null",
@@ -6076,7 +6078,7 @@ export const questions = [
   {
     "id": 377,
     "type": "practical",
-    "question": "Что будет выведено?\nconst readline = require(\"node:readline\");\nconsole.log(typeof readline.createInterface);",
+    "question": "Что будет выведено?\n\n```\nconst readline = require(\"node:readline\");\nconsole.log(typeof readline.createInterface);\n```",
     "options": [
       "object",
       "function",
@@ -6093,7 +6095,7 @@ export const questions = [
   {
     "id": 378,
     "type": "practical",
-    "question": "Что будет выведено?\nconst vm = require(\"node:vm\");\nconsole.log(vm.runInNewContext(\"1 + 2\"));",
+    "question": "Что будет выведено?\n\n```\nconst vm = require(\"node:vm\");\nconsole.log(vm.runInNewContext(\"1 + 2\"));\n```",
     "options": [
       "undefined",
       "1 + 2",
@@ -6110,7 +6112,7 @@ export const questions = [
   {
     "id": 379,
     "type": "practical",
-    "question": "Что будет выведено?\nconst { execFileSync } = require(\"node:child_process\");\nconsole.log(execFileSync(process.execPath, [\"-p\", \"2+3\"], { encoding: \"utf8\" }).trim());",
+    "question": "Что будет выведено?\n\n```\nconst { execFileSync } = require(\"node:child_process\");\nconsole.log(execFileSync(process.execPath, [\"-p\", \"2+3\"], { encoding: \"utf8\" }).trim());\n```",
     "options": [
       "2+3",
       "undefined",
@@ -6128,7 +6130,7 @@ export const questions = [
   {
     "id": 380,
     "type": "practical",
-    "question": "Что будет выведено?\nconst test = require(\"node:test\");\nconsole.log(typeof test);",
+    "question": "Что будет выведено?\n\n```\nconst test = require(\"node:test\");\nconsole.log(typeof test);\n```",
     "options": [
       "function",
       "object",
@@ -6145,7 +6147,7 @@ export const questions = [
   {
     "id": 381,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http from \"node:http\";\nconsole.log(http.STATUS_CODES[404], http.METHODS.includes(\"PATCH\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http from \"node:http\";\nconsole.log(http.STATUS_CODES[404], http.METHODS.includes(\"PATCH\"));\n```",
     "options": [
       "Not Found false",
       "OK true",
@@ -6162,7 +6164,7 @@ export const questions = [
   {
     "id": 382,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http from \"node:http\";\ntry {\n  http.validateHeaderName(\"X Test\");\n} catch (e) {\n  console.log(e.code);\n}",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http from \"node:http\";\ntry {\n  http.validateHeaderName(\"X Test\");\n} catch (e) {\n  console.log(e.code);\n}\n```",
     "options": [
       "ERR_INVALID_HTTP_TOKEN",
       "ERR_INVALID_CHAR",
@@ -6179,7 +6181,7 @@ export const questions = [
   {
     "id": 383,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http from \"node:http\";\ntry {\n  http.validateHeaderValue(\"x-test\", \"a\" + String.fromCharCode(10) + \"b\");\n} catch (e) {\n  console.log(e.code);\n}",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http from \"node:http\";\ntry {\n  http.validateHeaderValue(\"x-test\", \"a\" + String.fromCharCode(10) + \"b\");\n} catch (e) {\n  console.log(e.code);\n}\n```",
     "options": [
       "ERR_INVALID_HTTP_TOKEN",
       "undefined",
@@ -6197,7 +6199,7 @@ export const questions = [
   {
     "id": 384,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport https from \"node:https\";\nconst a = new https.Agent({ keepAlive: true });\nconsole.log(a.options.keepAlive, a.maxSockets);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport https from \"node:https\";\nconst a = new https.Agent({ keepAlive: true });\nconsole.log(a.options.keepAlive, a.maxSockets);\n```",
     "options": [
       "false Infinity",
       "true Infinity",
@@ -6214,7 +6216,7 @@ export const questions = [
   {
     "id": 385,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport https from \"node:https\";\nconsole.log(https.globalAgent.keepAlive, new https.Agent().keepAlive);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport https from \"node:https\";\nconsole.log(https.globalAgent.keepAlive, new https.Agent().keepAlive);\n```",
     "options": [
       "false false",
       "true true",
@@ -6231,7 +6233,7 @@ export const questions = [
   {
     "id": 386,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http2 from \"node:http2\";\nconsole.log(http2.constants.HTTP2_HEADER_STATUS, http2.constants.NGHTTP2_NO_ERROR);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http2 from \"node:http2\";\nconsole.log(http2.constants.HTTP2_HEADER_STATUS, http2.constants.NGHTTP2_NO_ERROR);\n```",
     "options": [
       ":status 0",
       ":status 1",
@@ -6248,7 +6250,7 @@ export const questions = [
   {
     "id": 387,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http2 from \"node:http2\";\nconsole.log(http2.constants.HTTP2_HEADER_METHOD, http2.constants.HTTP2_HEADER_SCHEME);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http2 from \"node:http2\";\nconsole.log(http2.constants.HTTP2_HEADER_METHOD, http2.constants.HTTP2_HEADER_SCHEME);\n```",
     "options": [
       ":scheme :authority",
       ":path :status",
@@ -6265,7 +6267,7 @@ export const questions = [
   {
     "id": 388,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconst r = new Response(\"hi\", { status: 201 });\nconsole.log(r.status, r.ok, await r.text());",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconst r = new Response(\"hi\", { status: 201 });\nconsole.log(r.status, r.ok, await r.text());\n```",
     "options": [
       "200 false hi",
       "201 true hi",
@@ -6282,7 +6284,7 @@ export const questions = [
   {
     "id": 389,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconst h = new Headers({ \"X-Test\": \"a\" });\nh.append(\"x-test\", \"b\");\nconsole.log(h.get(\"X-TEST\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconst h = new Headers({ \"X-Test\": \"a\" });\nh.append(\"x-test\", \"b\");\nconsole.log(h.get(\"X-TEST\"));\n```",
     "options": [
       "a",
       "b",
@@ -6299,7 +6301,7 @@ export const questions = [
   {
     "id": 390,
     "type": "practical",
-    "question": "Какую ошибку выбрасывает этот фрагмент ESM в Node.js 20+?\nconst r = new Request(\"https://example.com\", { body: \"x\" });\nconsole.log(r.method, await r.text());",
+    "question": "Какую ошибку выбрасывает этот фрагмент ESM в Node.js 20+?\n\n```\nconst r = new Request(\"https://example.com\", { body: \"x\" });\nconsole.log(r.method, await r.text());\n```",
     "options": [
       "TypeError: Request with GET/HEAD method cannot have body.",
       "TypeError: Body is unusable.",
@@ -6317,7 +6319,7 @@ export const questions = [
   {
     "id": 391,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconsole.log(new URL(\"https://Example.COM:443/a/../b?q=1#f\").href);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconsole.log(new URL(\"https://Example.COM:443/a/../b?q=1#f\").href);\n```",
     "options": [
       "https://example.com:443/a/../b?q=1#f",
       "https://Example.COM/b?q=1#f",
@@ -6334,7 +6336,7 @@ export const questions = [
   {
     "id": 392,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconst u = new URL(\"https://x.test/p?a=1&a=2\");\nu.searchParams.set(\"a\", \"3\");\nconsole.log(u.search, u.searchParams.get(\"a\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconst u = new URL(\"https://x.test/p?a=1&a=2\");\nu.searchParams.set(\"a\", \"3\");\nconsole.log(u.search, u.searchParams.get(\"a\"));\n```",
     "options": [
       "?a=1&a=2 3",
       "?a=3 3",
@@ -6351,7 +6353,7 @@ export const questions = [
   {
     "id": 393,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport querystring from \"node:querystring\";\nconsole.log(querystring.stringify({ a: \"1 2\", b: [\"x\", \"y\"] }));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport querystring from \"node:querystring\";\nconsole.log(querystring.stringify({ a: \"1 2\", b: [\"x\", \"y\"] }));\n```",
     "options": [
       "a=1+2&b=x&b=y",
       "a=1%202&b=%5Bx%2Cy%5D",
@@ -6368,7 +6370,7 @@ export const questions = [
   {
     "id": 394,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport querystring from \"node:querystring\";\nconsole.log(JSON.stringify(querystring.parse(\"a=1&a=2&b=\")));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport querystring from \"node:querystring\";\nconsole.log(JSON.stringify(querystring.parse(\"a=1&a=2&b=\")));\n```",
     "options": [
       "{\"a\":[\"1\",\"2\"],\"b\":\"\"}",
       "{\"a\":\"1,2\",\"b\":\"\"}",
@@ -6386,7 +6388,7 @@ export const questions = [
   {
     "id": 395,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport dns from \"node:dns\";\nconsole.log(dns.ADDRCONFIG, dns.V4MAPPED, dns.ALL);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport dns from \"node:dns\";\nconsole.log(dns.ADDRCONFIG, dns.V4MAPPED, dns.ALL);\n```",
     "options": [
       "1 2 4",
       "1024 256 2048",
@@ -6403,7 +6405,7 @@ export const questions = [
   {
     "id": 396,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport dns from \"node:dns\";\ndns.setDefaultResultOrder(\"ipv4first\");\nconsole.log(dns.getDefaultResultOrder());",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport dns from \"node:dns\";\ndns.setDefaultResultOrder(\"ipv4first\");\nconsole.log(dns.getDefaultResultOrder());\n```",
     "options": [
       "verbatim",
       "ipv4first",
@@ -6420,7 +6422,7 @@ export const questions = [
   {
     "id": 397,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport net from \"node:net\";\nconsole.log(net.isIP(\"127.0.0.1\"), net.isIP(\"::1\"), net.isIP(\"999.1.1.1\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport net from \"node:net\";\nconsole.log(net.isIP(\"127.0.0.1\"), net.isIP(\"::1\"), net.isIP(\"999.1.1.1\"));\n```",
     "options": [
       "6 4 0",
       "4 0 6",
@@ -6437,7 +6439,7 @@ export const questions = [
   {
     "id": 398,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport net from \"node:net\";\nconsole.log(net.isIPv4(\"10.0.0.1\"), net.isIPv6(\"fe80::1\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport net from \"node:net\";\nconsole.log(net.isIPv4(\"10.0.0.1\"), net.isIPv6(\"fe80::1\"));\n```",
     "options": [
       "true true",
       "false true",
@@ -6454,7 +6456,7 @@ export const questions = [
   {
     "id": 399,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport tls from \"node:tls\";\nconsole.log(tls.DEFAULT_MIN_VERSION, tls.DEFAULT_MAX_VERSION);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport tls from \"node:tls\";\nconsole.log(tls.DEFAULT_MIN_VERSION, tls.DEFAULT_MAX_VERSION);\n```",
     "options": [
       "TLSv1.0 TLSv1.3",
       "TLSv1.2 TLSv1.3",
@@ -6471,7 +6473,7 @@ export const questions = [
   {
     "id": 400,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport tls from \"node:tls\";\nconsole.log(typeof tls.createSecureContext().context);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport tls from \"node:tls\";\nconsole.log(typeof tls.createSecureContext().context);\n```",
     "options": [
       "string",
       "undefined",
@@ -6488,7 +6490,7 @@ export const questions = [
   {
     "id": 401,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport crypto from \"node:crypto\";\nconst key = \"dGhlIHNhbXBsZSBub25jZQ==\";\nconst guid = \"258EAFA5-E914-47DA-95CA-C5AB0DC85B11\";\nconsole.log(crypto.createHash(\"sha1\").update(key + guid).digest(\"base64\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport crypto from \"node:crypto\";\nconst key = \"dGhlIHNhbXBsZSBub25jZQ==\";\nconst guid = \"258EAFA5-E914-47DA-95CA-C5AB0DC85B11\";\nconsole.log(crypto.createHash(\"sha1\").update(key + guid).digest(\"base64\"));\n```",
     "options": [
       "s3pPLMBiTxaQ9kYGzzhZRbK+xO=",
       "s3pPLMBiTxaQ9kYGzzhZRbK+xOo",
@@ -6506,7 +6508,7 @@ export const questions = [
   {
     "id": 402,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http from \"node:http\";\nconsole.log(http.STATUS_CODES[101]);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http from \"node:http\";\nconsole.log(http.STATUS_CODES[101]);\n```",
     "options": [
       "Switching Protocols",
       "Upgrade Required",
@@ -6524,7 +6526,7 @@ export const questions = [
   {
     "id": 403,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport crypto from \"node:crypto\";\nconsole.log(crypto.timingSafeEqual(Buffer.from(\"abc\"), Buffer.from(\"abc\")));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport crypto from \"node:crypto\";\nconsole.log(crypto.timingSafeEqual(Buffer.from(\"abc\"), Buffer.from(\"abc\")));\n```",
     "options": [
       "false",
       "true",
@@ -6543,7 +6545,7 @@ export const questions = [
   {
     "id": 404,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport crypto from \"node:crypto\";\ntry {\n  crypto.timingSafeEqual(Buffer.from(\"a\"), Buffer.from(\"ab\"));\n} catch (e) {\n  console.log(e.code);\n}",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport crypto from \"node:crypto\";\ntry {\n  crypto.timingSafeEqual(Buffer.from(\"a\"), Buffer.from(\"ab\"));\n} catch (e) {\n  console.log(e.code);\n}\n```",
     "options": [
       "ERR_INVALID_ARG_TYPE",
       "ERR_CRYPTO_INVALID_DIGEST",
@@ -6562,7 +6564,7 @@ export const questions = [
   {
     "id": 405,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport crypto from \"node:crypto\";\nconst hex = crypto.createHash(\"sha256\").update(\"node\").digest(\"hex\");\nconsole.log(hex.length, hex.slice(0, 8));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport crypto from \"node:crypto\";\nconst hex = crypto.createHash(\"sha256\").update(\"node\").digest(\"hex\");\nconsole.log(hex.length, hex.slice(0, 8));\n```",
     "options": [
       "32 545ea538",
       "64 545ea539",
@@ -6580,7 +6582,7 @@ export const questions = [
   {
     "id": 406,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport path from \"node:path\";\nconsole.log(path.posix.normalize(\"/srv/../etc/./passwd\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport path from \"node:path\";\nconsole.log(path.posix.normalize(\"/srv/../etc/./passwd\"));\n```",
     "options": [
       "/etc/passwd",
       "/srv/etc/passwd",
@@ -6598,7 +6600,7 @@ export const questions = [
   {
     "id": 407,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport { Readable } from \"node:stream\";\nconsole.log(JSON.stringify(await Readable.from([\"a\", \"b\"]).toArray()));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport { Readable } from \"node:stream\";\nconsole.log(JSON.stringify(await Readable.from([\"a\", \"b\"]).toArray()));\n```",
     "options": [
       "a,b",
       "[\"a\", \"b\"]",
@@ -6616,7 +6618,7 @@ export const questions = [
   {
     "id": 408,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconst b = Buffer.from(\"abc\");\nconsole.log(b.length, b.toString(\"hex\"), b.subarray(1).toString());",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconst b = Buffer.from(\"abc\");\nconsole.log(b.length, b.toString(\"hex\"), b.subarray(1).toString());\n```",
     "options": [
       "3 616263 abc",
       "3 616263 bc",
@@ -6633,7 +6635,7 @@ export const questions = [
   {
     "id": 409,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport path from \"node:path\";\nconsole.log(path.posix.extname(\"/a/b.tar.gz\"), path.posix.basename(\"/a/b.txt\", \".txt\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport path from \"node:path\";\nconsole.log(path.posix.extname(\"/a/b.tar.gz\"), path.posix.basename(\"/a/b.txt\", \".txt\"));\n```",
     "options": [
       ".txt b",
       ".gz b.txt",
@@ -6650,7 +6652,7 @@ export const questions = [
   {
     "id": 410,
     "type": "practical",
-    "question": "Какие строки печатает этот фрагмент ESM в Node.js 20+?\nimport { EventEmitter } from \"node:events\";\nconst e = new EventEmitter();\ne.on(\"x\", () => console.log(\"one\"));\ne.once(\"x\", () => console.log(\"two\"));\ne.emit(\"x\");\ne.emit(\"x\");",
+    "question": "Какие строки печатает этот фрагмент ESM в Node.js 20+?\n\n```\nimport { EventEmitter } from \"node:events\";\nconst e = new EventEmitter();\ne.on(\"x\", () => console.log(\"one\"));\ne.once(\"x\", () => console.log(\"two\"));\ne.emit(\"x\");\ne.emit(\"x\");\n```",
     "options": [
       "сначала one, затем two, затем one",
       "сначала one, затем two, затем two",
@@ -6668,7 +6670,7 @@ export const questions = [
   {
     "id": 411,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconsole.log(typeof process.exitCode, Array.isArray(process.argv));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconsole.log(typeof process.exitCode, Array.isArray(process.argv));\n```",
     "options": [
       "number true",
       "undefined false",
@@ -6685,7 +6687,7 @@ export const questions = [
   {
     "id": 412,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconsole.log(\"%s=%d\", \"count\", 5);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconsole.log(\"%s=%d\", \"count\", 5);\n```",
     "options": [
       "count %d 5",
       "count=5",
@@ -6702,7 +6704,7 @@ export const questions = [
   {
     "id": 413,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nlet x = 0;\nsetTimeout(() => { x += 1; console.log(x); }, 0);\nqueueMicrotask(() => { x += 2; console.log(x); });",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nlet x = 0;\nsetTimeout(() => { x += 1; console.log(x); }, 0);\nqueueMicrotask(() => { x += 2; console.log(x); });\n```",
     "options": [
       "сначала 0, затем 2",
       "сначала 2, затем 2",
@@ -6720,7 +6722,7 @@ export const questions = [
   {
     "id": 414,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport util from \"node:util\";\nconsole.log(util.inspect({ a: 1, b: undefined }, { depth: 0 }));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport util from \"node:util\";\nconsole.log(util.inspect({ a: 1, b: undefined }, { depth: 0 }));\n```",
     "options": [
       "{ a: 1, b: undefined }",
       "{\"a\":1,\"b\":undefined}",
@@ -6738,7 +6740,7 @@ export const questions = [
   {
     "id": 415,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport assert from \"node:assert\";\ntry {\n  assert.strictEqual(1, \"1\");\n} catch (e) {\n  console.log(e.code, e.name);\n}",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport assert from \"node:assert\";\ntry {\n  assert.strictEqual(1, \"1\");\n} catch (e) {\n  console.log(e.code, e.name);\n}\n```",
     "options": [
       "ERR_ASSERTION Error",
       "ERR_ASSERTION AssertionError",
@@ -6756,7 +6758,7 @@ export const questions = [
   {
     "id": 416,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport vm from \"node:vm\";\nconsole.log(vm.runInNewContext(\"1 + 2\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport vm from \"node:vm\";\nconsole.log(vm.runInNewContext(\"1 + 2\"));\n```",
     "options": [
       "undefined",
       "NaN",
@@ -6773,7 +6775,7 @@ export const questions = [
   {
     "id": 417,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconsole.log(JSON.stringify({ a: undefined, b: 1, c: () => 2 }));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconsole.log(JSON.stringify({ a: undefined, b: 1, c: () => 2 }));\n```",
     "options": [
       "{\"b\":1}",
       "{\"a\":null,\"b\":1,\"c\":null}",
@@ -6790,7 +6792,7 @@ export const questions = [
   {
     "id": 418,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconst ps = [Promise.resolve(1), 2];\nconsole.log(await Promise.all(ps));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconst ps = [Promise.resolve(1), 2];\nconsole.log(await Promise.all(ps));\n```",
     "options": [
       "[1, 2]",
       "[ 2, 1 ]",
@@ -6808,7 +6810,7 @@ export const questions = [
   {
     "id": 419,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nasync function f() { throw new Error(\"bad\"); }\ntry {\n  await f();\n} catch (e) {\n  console.log(e.message);\n}",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nasync function f() { throw new Error(\"bad\"); }\ntry {\n  await f();\n} catch (e) {\n  console.log(e.message);\n}\n```",
     "options": [
       "Error: bad",
       "bad",
@@ -6826,7 +6828,7 @@ export const questions = [
   {
     "id": 420,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\ntry {\n  JSON.parse(\"nope\");\n} catch (e) {\n  console.log(e instanceof SyntaxError);\n}",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\ntry {\n  JSON.parse(\"nope\");\n} catch (e) {\n  console.log(e instanceof SyntaxError);\n}\n```",
     "options": [
       "false",
       "TypeError",
@@ -6844,7 +6846,7 @@ export const questions = [
   {
     "id": 421,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconst m = await import(\"node:path\");\nconsole.log(typeof m.posix.join);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconst m = await import(\"node:path\");\nconsole.log(typeof m.posix.join);\n```",
     "options": [
       "function",
       "object",
@@ -6862,7 +6864,7 @@ export const questions = [
   {
     "id": 422,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport { createRequire } from \"node:module\";\nconst require = createRequire(import.meta.url);\nconsole.log(typeof require(\"node:path\").join);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport { createRequire } from \"node:module\";\nconst require = createRequire(import.meta.url);\nconsole.log(typeof require(\"node:path\").join);\n```",
     "options": [
       "object",
       "undefined",
@@ -6880,7 +6882,7 @@ export const questions = [
   {
     "id": 423,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport url from \"node:url\";\nconsole.log(url.domainToASCII(\"b\" + String.fromCharCode(252) + \"cher.example\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport url from \"node:url\";\nconsole.log(url.domainToASCII(\"b\" + String.fromCharCode(252) + \"cher.example\"));\n```",
     "options": [
       "bcher.example",
       "xn--bcher-kva.example",
@@ -6898,7 +6900,7 @@ export const questions = [
   {
     "id": 424,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http from \"node:http\";\nconsole.log(http.globalAgent.keepAlive, new http.Agent().keepAlive);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http from \"node:http\";\nconsole.log(http.globalAgent.keepAlive, new http.Agent().keepAlive);\n```",
     "options": [
       "false false",
       "true true",
@@ -6915,7 +6917,7 @@ export const questions = [
   {
     "id": 425,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconst r = new Response(null, { status: 302, headers: { Location: \"/x\" } });\nconsole.log(r.status, r.headers.get(\"location\"), r.ok);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconst r = new Response(null, { status: 302, headers: { Location: \"/x\" } });\nconsole.log(r.status, r.headers.get(\"location\"), r.ok);\n```",
     "options": [
       "302 /x false",
       "302 /x true",
@@ -6932,7 +6934,7 @@ export const questions = [
   {
     "id": 426,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http2 from \"node:http2\";\nconsole.log(typeof http2.createServer, typeof http2.createSecureServer);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http2 from \"node:http2\";\nconsole.log(typeof http2.createServer, typeof http2.createSecureServer);\n```",
     "options": [
       "function undefined",
       "function function",
@@ -6950,7 +6952,7 @@ export const questions = [
   {
     "id": 427,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport tls from \"node:tls\";\nconsole.log(tls.getCiphers().length > 0, tls.getCiphers().every((c) => typeof c === \"string\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport tls from \"node:tls\";\nconsole.log(tls.getCiphers().length > 0, tls.getCiphers().every((c) => typeof c === \"string\"));\n```",
     "options": [
       "false true",
       "true false",
@@ -6967,7 +6969,7 @@ export const questions = [
   {
     "id": 428,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport querystring from \"node:querystring\";\nconsole.log(querystring.escape(\"<script>&\"));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport querystring from \"node:querystring\";\nconsole.log(querystring.escape(\"<script>&\"));\n```",
     "options": [
       "%3Cscript%3E%26",
       "<script>%26",
@@ -6985,7 +6987,7 @@ export const questions = [
   {
     "id": 429,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nconst h = new Headers({ a: \"1\" });\nconsole.log(JSON.stringify([...h.keys()]));",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nconst h = new Headers({ a: \"1\" });\nconsole.log(JSON.stringify([...h.keys()]));\n```",
     "options": [
       "[]",
       "[\"X-TEST\"]",
@@ -7002,7 +7004,7 @@ export const questions = [
   {
     "id": 430,
     "type": "practical",
-    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\nimport http2 from \"node:http2\";\nconst u = new URL(\"https://x.test:8443/p\");\nconsole.log(http2.constants.HTTP2_HEADER_AUTHORITY, u.host);",
+    "question": "Что выводит этот фрагмент ESM в Node.js 20+?\n\n```\nimport http2 from \"node:http2\";\nconst u = new URL(\"https://x.test:8443/p\");\nconsole.log(http2.constants.HTTP2_HEADER_AUTHORITY, u.host);\n```",
     "options": [
       ":authority x.test",
       ":authority x.test:8443",
@@ -7020,7 +7022,7 @@ export const questions = [
   {
     "id": 431,
     "type": "practical",
-    "question": "Что печатает этот код?\nimport path from \"node:path\";\nconsole.log(path.basename(\"/a/b.txt\"), path.extname(\"b.txt\"));",
+    "question": "Что печатает этот код?\n\n```\nimport path from \"node:path\";\nconsole.log(path.basename(\"/a/b.txt\"), path.extname(\"b.txt\"));\n```",
     "options": [
       "b .txt",
       "b.txt .txt",
@@ -7038,7 +7040,7 @@ export const questions = [
   {
     "id": 432,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst path = require(\"node:path\");\nconsole.log(path === require(\"path\"), typeof path.join);",
+    "question": "Что печатает этот код?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path === require(\"path\"), typeof path.join);\n```",
     "options": [
       "false function",
       "true string",
@@ -7056,7 +7058,7 @@ export const questions = [
   {
     "id": 433,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst p = JSON.parse('{\"name\":\"x\",\"type\":\"module\"}');\nconsole.log(p.type, p.main);",
+    "question": "Что печатает этот код?\n\n```\nconst p = JSON.parse('{\"name\":\"x\",\"type\":\"module\"}');\nconsole.log(p.type, p.main);\n```",
     "options": [
       "module undefined",
       "module commonjs",
@@ -7074,7 +7076,7 @@ export const questions = [
   {
     "id": 434,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst p = JSON.parse('{\"scripts\":{\"test\":\"node --test\",\"start\":\"node app.js\"}}');\nconsole.log(Object.keys(p.scripts).join(\",\"), p.scripts.start);",
+    "question": "Что печатает этот код?\n\n```\nconst p = JSON.parse('{\"scripts\":{\"test\":\"node --test\",\"start\":\"node app.js\"}}');\nconsole.log(Object.keys(p.scripts).join(\",\"), p.scripts.start);\n```",
     "options": [
       "start,test node --test",
       "test node --test",
@@ -7092,7 +7094,7 @@ export const questions = [
   {
     "id": 435,
     "type": "practical",
-    "question": "Что печатает этот код?\nconsole.log(require.resolve(\"node:fs\"), require.resolve(\"path\"));",
+    "question": "Что печатает этот код?\n\n```\nconsole.log(require.resolve(\"node:fs\"), require.resolve(\"path\"));\n```",
     "options": [
       "fs path",
       "node:fs path",
@@ -7110,7 +7112,7 @@ export const questions = [
   {
     "id": 436,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst { execFileSync } = require(\"node:child_process\");\nconsole.log(execFileSync(process.execPath, [\"-p\", \"2+3\"], { encoding: \"utf8\" }).trim());",
+    "question": "Что печатает этот код?\n\n```\nconst { execFileSync } = require(\"node:child_process\");\nconsole.log(execFileSync(process.execPath, [\"-p\", \"2+3\"], { encoding: \"utf8\" }).trim());\n```",
     "options": [
       "5",
       "2+3",
@@ -7127,7 +7129,7 @@ export const questions = [
   {
     "id": 437,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst { spawnSync } = require(\"node:child_process\");\nconst r = spawnSync(process.execPath, [\"-e\", \"process.exit(7)\"], { encoding: \"utf8\" });\nconsole.log(r.status, r.error === undefined);",
+    "question": "Что печатает этот код?\n\n```\nconst { spawnSync } = require(\"node:child_process\");\nconst r = spawnSync(process.execPath, [\"-e\", \"process.exit(7)\"], { encoding: \"utf8\" });\nconsole.log(r.status, r.error === undefined);\n```",
     "options": [
       "7 false",
       "null true",
@@ -7145,7 +7147,7 @@ export const questions = [
   {
     "id": 438,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst { Worker } = require(\"node:worker_threads\");\nconst w = new Worker(\"const { parentPort } = require('node:worker_threads'); parentPort.postMessage(21*2);\", { eval: true });\nw.once('message', m => { console.log(m); w.terminate(); });",
+    "question": "Что печатает этот код?\n\n```\nconst { Worker } = require(\"node:worker_threads\");\nconst w = new Worker(\"const { parentPort } = require('node:worker_threads'); parentPort.postMessage(21*2);\", { eval: true });\nw.once('message', m => { console.log(m); w.terminate(); });\n```",
     "options": [
       "0",
       "null",
@@ -7162,7 +7164,7 @@ export const questions = [
   {
     "id": 439,
     "type": "practical",
-    "question": "Что печатает этот код в главном процессе?\nconst cluster = require(\"node:cluster\");\nconsole.log(cluster.isPrimary, typeof cluster.fork, typeof cluster.setupPrimary);",
+    "question": "Что печатает этот код в главном процессе?\n\n```\nconst cluster = require(\"node:cluster\");\nconsole.log(cluster.isPrimary, typeof cluster.fork, typeof cluster.setupPrimary);\n```",
     "options": [
       "false function function",
       "true function function",
@@ -7179,7 +7181,7 @@ export const questions = [
   {
     "id": 440,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst ah = require(\"node:async_hooks\");\nconst id = ah.executionAsyncId();\nconsole.log(typeof id, id > 0);",
+    "question": "Что печатает этот код?\n\n```\nconst ah = require(\"node:async_hooks\");\nconst id = ah.executionAsyncId();\nconsole.log(typeof id, id > 0);\n```",
     "options": [
       "number true",
       "number false",
@@ -7197,7 +7199,7 @@ export const questions = [
   {
     "id": 441,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst vm = require(\"node:vm\");\nconst ctx = vm.createContext({ x: 2 });\nconsole.log(vm.runInContext(\"x + 40\", ctx), typeof ctx.x);",
+    "question": "Что печатает этот код?\n\n```\nconst vm = require(\"node:vm\");\nconst ctx = vm.createContext({ x: 2 });\nconsole.log(vm.runInContext(\"x + 40\", ctx), typeof ctx.x);\n```",
     "options": [
       "42 string",
       "0 number",
@@ -7214,7 +7216,7 @@ export const questions = [
   {
     "id": 442,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst repl = require(\"node:repl\");\nconsole.log(typeof repl.start, typeof repl.REPLServer);",
+    "question": "Что печатает этот код?\n\n```\nconst repl = require(\"node:repl\");\nconsole.log(typeof repl.start, typeof repl.REPLServer);\n```",
     "options": [
       "object function",
       "function object",
@@ -7231,7 +7233,7 @@ export const questions = [
   {
     "id": 443,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst assert = require(\"node:assert/strict\");\nassert.throws(() => { null.x; }, TypeError);\nconsole.log(\"ok\");",
+    "question": "Что печатает этот код?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.throws(() => { null.x; }, TypeError);\nconsole.log(\"ok\");\n```",
     "options": [
       "ничего",
       "ok",
@@ -7249,7 +7251,7 @@ export const questions = [
   {
     "id": 444,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst base = console.log;\nconsole.log = (...args) => base(\"LOG:\", ...args);\nconsole.log(\"hi\");\nconsole.log = base;",
+    "question": "Что печатает этот код?\n\n```\nconst base = console.log;\nconsole.log = (...args) => base(\"LOG:\", ...args);\nconsole.log(\"hi\");\nconsole.log = base;\n```",
     "options": [
       "LOG: hi",
       "hi",
@@ -7267,7 +7269,7 @@ export const questions = [
   {
     "id": 445,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst a = [1, 2, 3];\nconsole.log(a.map(x => x * 2).join(\"-\"), typeof null);",
+    "question": "Что печатает этот код?\n\n```\nconst a = [1, 2, 3];\nconsole.log(a.map(x => x * 2).join(\"-\"), typeof null);\n```",
     "options": [
       "1-2-3 object",
       "2-4-6 null",
@@ -7284,7 +7286,7 @@ export const questions = [
   {
     "id": 446,
     "type": "practical",
-    "question": "Что печатает этот код?\nPromise.resolve(3).then(x => x + 1).then(console.log);",
+    "question": "Что печатает этот код?\n\n```\nPromise.resolve(3).then(x => x + 1).then(console.log);\n```",
     "options": [
       "3",
       "undefined",
@@ -7301,7 +7303,7 @@ export const questions = [
   {
     "id": 447,
     "type": "practical",
-    "question": "Что печатает этот код?\nasync function f() { return await Promise.resolve(5); }\nf().then(v => console.log(v + 1));",
+    "question": "Что печатает этот код?\n\n```\nasync function f() { return await Promise.resolve(5); }\nf().then(v => console.log(v + 1));\n```",
     "options": [
       "5",
       "6",
@@ -7319,7 +7321,7 @@ export const questions = [
   {
     "id": 448,
     "type": "practical",
-    "question": "Что печатает этот код?\nfunction apply(x, cb) { return cb(x); }\nconsole.log(apply(4, n => n * 3));",
+    "question": "Что печатает этот код?\n\n```\nfunction apply(x, cb) { return cb(x); }\nconsole.log(apply(4, n => n * 3));\n```",
     "options": [
       "12",
       "4",
@@ -7337,7 +7339,7 @@ export const questions = [
   {
     "id": 449,
     "type": "practical",
-    "question": "Что печатает этот код?\ntry { throw new Error(\"bad\"); } catch (e) { console.log(e.name, e.message); }",
+    "question": "Что печатает этот код?\n\n```\ntry { throw new Error(\"bad\"); } catch (e) { console.log(e.name, e.message); }\n```",
     "options": [
       "bad Error",
       "TypeError bad",
@@ -7355,7 +7357,7 @@ export const questions = [
   {
     "id": 450,
     "type": "practical",
-    "question": "Что печатает этот код, когда инспектор не подключён?\nlet x = 1;\ndebugger;\nx += 1;\nconsole.log(x);",
+    "question": "Что печатает этот код, когда инспектор не подключён?\n\n```\nlet x = 1;\ndebugger;\nx += 1;\nconsole.log(x);\n```",
     "options": [
       "1",
       "undefined",
@@ -7373,7 +7375,7 @@ export const questions = [
   {
     "id": 451,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst s = JSON.stringify({ a: 1, b: undefined, c: [null] });\nconsole.log(s);",
+    "question": "Что печатает этот код?\n\n```\nconst s = JSON.stringify({ a: 1, b: undefined, c: [null] });\nconsole.log(s);\n```",
     "options": [
       "{\"a\":1,\"b\":undefined,\"c\":[null]}",
       "{\"a\":1,\"c\":[null]}",
@@ -7391,7 +7393,7 @@ export const questions = [
   {
     "id": 452,
     "type": "practical",
-    "question": "Что печатает этот код?\nconsole.log(typeof globalThis, globalThis === global, typeof Buffer);",
+    "question": "Что печатает этот код?\n\n```\nconsole.log(typeof globalThis, globalThis === global, typeof Buffer);\n```",
     "options": [
       "object true function",
       "object false function",
@@ -7408,7 +7410,7 @@ export const questions = [
   {
     "id": 453,
     "type": "practical",
-    "question": "Что печатает этот код в обычном процессе Node.js?\nconsole.log(process.version.startsWith(\"v\"), typeof process.argv, process.exitCode);",
+    "question": "Что печатает этот код в обычном процессе Node.js?\n\n```\nconsole.log(process.version.startsWith(\"v\"), typeof process.argv, process.exitCode);\n```",
     "options": [
       "false object undefined",
       "true array undefined",
@@ -7425,7 +7427,7 @@ export const questions = [
   {
     "id": 454,
     "type": "practical",
-    "question": "Что печатает этот код?\nprocess.env.QUIZ = \"7\";\nconsole.log(typeof process.env.QUIZ, Number(process.env.QUIZ) + 1);",
+    "question": "Что печатает этот код?\n\n```\nprocess.env.QUIZ = \"7\";\nconsole.log(typeof process.env.QUIZ, Number(process.env.QUIZ) + 1);\n```",
     "options": [
       "number 8",
       "string 7",
@@ -7443,7 +7445,7 @@ export const questions = [
   {
     "id": 455,
     "type": "practical",
-    "question": "Что печатает этот код?\nconsole.log(\"%s=%d\", \"x\", 5);",
+    "question": "Что печатает этот код?\n\n```\nconsole.log(\"%s=%d\", \"x\", 5);\n```",
     "options": [
       "%s=%d",
       "x=5",
@@ -7461,7 +7463,7 @@ export const questions = [
   {
     "id": 456,
     "type": "practical",
-    "question": "Что печатает этот код сразу же?\nlet n = 0;\nconst t = setTimeout(() => n++, 0);\nconsole.log(n, typeof t);",
+    "question": "Что печатает этот код сразу же?\n\n```\nlet n = 0;\nconst t = setTimeout(() => n++, 0);\nconsole.log(n, typeof t);\n```",
     "options": [
       "0 object",
       "1 object",
@@ -7479,7 +7481,7 @@ export const questions = [
   {
     "id": 457,
     "type": "practical",
-    "question": "Каков порядок вывода?\nconsole.log(\"A\");\nqueueMicrotask(() => console.log(\"B\"));\nsetImmediate(() => console.log(\"C\"));\nconsole.log(\"D\");",
+    "question": "Каков порядок вывода?\n\n```\nconsole.log(\"A\");\nqueueMicrotask(() => console.log(\"B\"));\nsetImmediate(() => console.log(\"C\"));\nconsole.log(\"D\");\n```",
     "options": [
       "A B C D",
       "A C B D",
@@ -7497,7 +7499,7 @@ export const questions = [
   {
     "id": 458,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst os = require(\"node:os\");\nconsole.log(typeof os.cpus, os.availableParallelism() > 0);",
+    "question": "Что печатает этот код?\n\n```\nconst os = require(\"node:os\");\nconsole.log(typeof os.cpus, os.availableParallelism() > 0);\n```",
     "options": [
       "object true",
       "function false",
@@ -7515,7 +7517,7 @@ export const questions = [
   {
     "id": 459,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst EventEmitter = require(\"node:events\");\nconst e = new EventEmitter();\ne.on(\"x\", v => console.log(v * 2));\ne.emit(\"x\", 4);",
+    "question": "Что печатает этот код?\n\n```\nconst EventEmitter = require(\"node:events\");\nconst e = new EventEmitter();\ne.on(\"x\", v => console.log(v * 2));\ne.emit(\"x\", 4);\n```",
     "options": [
       "4",
       "8",
@@ -7533,7 +7535,7 @@ export const questions = [
   {
     "id": 460,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst EventEmitter = require(\"node:events\");\nconst e = new EventEmitter();\ne.once(\"go\", () => console.log(\"once\"));\ne.emit(\"go\"); e.emit(\"go\");",
+    "question": "Что печатает этот код?\n\n```\nconst EventEmitter = require(\"node:events\");\nconst e = new EventEmitter();\ne.once(\"go\", () => console.log(\"once\"));\ne.emit(\"go\"); e.emit(\"go\");\n```",
     "options": [
       "once",
       "once once",
@@ -7551,7 +7553,7 @@ export const questions = [
   {
     "id": 461,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst util = require(\"node:util\");\nconsole.log(util.format(\"a:%s n:%d\", \"x\", 3), typeof util.promisify);",
+    "question": "Что печатает этот код?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.format(\"a:%s n:%d\", \"x\", 3), typeof util.promisify);\n```",
     "options": [
       "a:x n:3 object",
       "a:%s n:%d function",
@@ -7569,7 +7571,7 @@ export const questions = [
   {
     "id": 462,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst { Readable } = require(\"node:stream\");\nconst r = Readable.from([\"a\", \"b\"]);\nlet out = \"\";\nr.on(\"data\", c => out += c);\nr.on(\"end\", () => console.log(out));",
+    "question": "Что печатает этот код?\n\n```\nconst { Readable } = require(\"node:stream\");\nconst r = Readable.from([\"a\", \"b\"]);\nlet out = \"\";\nr.on(\"data\", c => out += c);\nr.on(\"end\", () => console.log(out));\n```",
     "options": [
       "a",
       "b",
@@ -7587,7 +7589,7 @@ export const questions = [
   {
     "id": 463,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst b = Buffer.from(\"héllo\");\nconsole.log(b.length, b.toString(\"utf8\"));",
+    "question": "Что печатает этот код?\n\n```\nconst b = Buffer.from(\"héllo\");\nconsole.log(b.length, b.toString(\"utf8\"));\n```",
     "options": [
       "5 héllo",
       "6 héllo",
@@ -7605,7 +7607,7 @@ export const questions = [
   {
     "id": 464,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst fs = require(\"node:fs\");\nconsole.log(typeof fs.readFileSync, typeof fs.promises.readFile);",
+    "question": "Что печатает этот код?\n\n```\nconst fs = require(\"node:fs\");\nconsole.log(typeof fs.readFileSync, typeof fs.promises.readFile);\n```",
     "options": [
       "function function",
       "function object",
@@ -7622,7 +7624,7 @@ export const questions = [
   {
     "id": 465,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst path = require(\"node:path\");\nconsole.log(path.posix.join(\"/a\", \"b\", \"../c\"), path.posix.basename(\"/x/y.txt\"));",
+    "question": "Что печатает этот код?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.join(\"/a\", \"b\", \"../c\"), path.posix.basename(\"/x/y.txt\"));\n```",
     "options": [
       "/a/b/c y.txt",
       "/a/c x.txt",
@@ -7639,7 +7641,7 @@ export const questions = [
   {
     "id": 466,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst fs = require(\"node:fs\");\nconst cb = () => {};\nfs.watchFile(\"x.txt\", cb);\nconsole.log(typeof cb, typeof fs.unwatchFile);\nfs.unwatchFile(\"x.txt\");",
+    "question": "Что печатает этот код?\n\n```\nconst fs = require(\"node:fs\");\nconst cb = () => {};\nfs.watchFile(\"x.txt\", cb);\nconsole.log(typeof cb, typeof fs.unwatchFile);\nfs.unwatchFile(\"x.txt\");\n```",
     "options": [
       "object function",
       "function undefined",
@@ -7657,7 +7659,7 @@ export const questions = [
   {
     "id": 467,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst http = require(\"node:http\");\nconsole.log(http.STATUS_CODES[200], http.STATUS_CODES[404]);",
+    "question": "Что печатает этот код?\n\n```\nconst http = require(\"node:http\");\nconsole.log(http.STATUS_CODES[200], http.STATUS_CODES[404]);\n```",
     "options": [
       "OK 404",
       "OK Not Found",
@@ -7674,7 +7676,7 @@ export const questions = [
   {
     "id": 468,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst https = require(\"node:https\");\nconsole.log(typeof https.createServer, typeof https.request);",
+    "question": "Что печатает этот код?\n\n```\nconst https = require(\"node:https\");\nconsole.log(typeof https.createServer, typeof https.request);\n```",
     "options": [
       "function function",
       "function object",
@@ -7691,7 +7693,7 @@ export const questions = [
   {
     "id": 469,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst http2 = require(\"node:http2\");\nconsole.log(typeof http2.createServer, typeof http2.constants);",
+    "question": "Что печатает этот код?\n\n```\nconst http2 = require(\"node:http2\");\nconsole.log(typeof http2.createServer, typeof http2.constants);\n```",
     "options": [
       "function function",
       "object object",
@@ -7708,7 +7710,7 @@ export const questions = [
   {
     "id": 470,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst u = new URL(\"https://example.com/a?x=1\");\nconsole.log(u.pathname, u.searchParams.get(\"x\"));",
+    "question": "Что печатает этот код?\n\n```\nconst u = new URL(\"https://example.com/a?x=1\");\nconsole.log(u.pathname, u.searchParams.get(\"x\"));\n```",
     "options": [
       "/a?x=1 1",
       "/a null",
@@ -7726,7 +7728,7 @@ export const questions = [
   {
     "id": 471,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst dns = require(\"node:dns\");\nconsole.log(typeof dns.lookup, typeof dns.promises.resolve4);",
+    "question": "Что печатает этот код?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(typeof dns.lookup, typeof dns.promises.resolve4);\n```",
     "options": [
       "function object",
       "function function",
@@ -7743,7 +7745,7 @@ export const questions = [
   {
     "id": 472,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst net = require(\"node:net\");\nconsole.log(typeof net.createServer, typeof net.Socket);",
+    "question": "Что печатает этот код?\n\n```\nconst net = require(\"node:net\");\nconsole.log(typeof net.createServer, typeof net.Socket);\n```",
     "options": [
       "function function",
       "function object",
@@ -7760,7 +7762,7 @@ export const questions = [
   {
     "id": 473,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst tls = require(\"node:tls\");\nconsole.log(typeof tls.createServer, typeof tls.connect);",
+    "question": "Что печатает этот код?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(typeof tls.createServer, typeof tls.connect);\n```",
     "options": [
       "function object",
       "object function",
@@ -7777,7 +7779,7 @@ export const questions = [
   {
     "id": 474,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst { URL } = require(\"node:url\");\nconst u = new URL(\"../b\", \"https://x.test/a/c\");\nconsole.log(u.pathname);",
+    "question": "Что печатает этот код?\n\n```\nconst { URL } = require(\"node:url\");\nconst u = new URL(\"../b\", \"https://x.test/a/c\");\nconsole.log(u.pathname);\n```",
     "options": [
       "/a/b",
       "/a/c/b",
@@ -7794,7 +7796,7 @@ export const questions = [
   {
     "id": 475,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst qs = require(\"node:querystring\");\nconsole.log(qs.stringify({ a: 1, b: \"x y\" }));",
+    "question": "Что печатает этот код?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(qs.stringify({ a: 1, b: \"x y\" }));\n```",
     "options": [
       "a=1&b=x+y",
       "a=1&b=x%20y",
@@ -7811,7 +7813,7 @@ export const questions = [
   {
     "id": 476,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst u = new URL(\"ws://example.com/chat\");\nconsole.log(u.protocol, u.hostname);",
+    "question": "Что печатает этот код?\n\n```\nconst u = new URL(\"ws://example.com/chat\");\nconsole.log(u.protocol, u.hostname);\n```",
     "options": [
       "ws: example.com",
       "ws example.com",
@@ -7829,7 +7831,7 @@ export const questions = [
   {
     "id": 477,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst crypto = require(\"node:crypto\");\nconsole.log(crypto.createHash(\"sha256\").update(\"a\").digest(\"hex\").length);",
+    "question": "Что печатает этот код?\n\n```\nconst crypto = require(\"node:crypto\");\nconsole.log(crypto.createHash(\"sha256\").update(\"a\").digest(\"hex\").length);\n```",
     "options": [
       "32",
       "128",
@@ -7846,7 +7848,7 @@ export const questions = [
   {
     "id": 478,
     "type": "practical",
-    "question": "Что печатает этот код?\nconsole.log(Buffer.from(\"A\").toString(\"base64\"), Buffer.from(\"QQ==\", \"base64\").toString());",
+    "question": "Что печатает этот код?\n\n```\nconsole.log(Buffer.from(\"A\").toString(\"base64\"), Buffer.from(\"QQ==\", \"base64\").toString());\n```",
     "options": [
       "QQ A",
       "QQ== QQ==",
@@ -7864,7 +7866,7 @@ export const questions = [
   {
     "id": 479,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst assert = require(\"node:assert/strict\");\ntry { assert.equal(1, \"1\"); } catch (e) { console.log(e.code); }",
+    "question": "Что печатает этот код?\n\n```\nconst assert = require(\"node:assert/strict\");\ntry { assert.equal(1, \"1\"); } catch (e) { console.log(e.code); }\n```",
     "options": [
       "AssertionError",
       "ERR_ASSERTION",
@@ -7882,7 +7884,7 @@ export const questions = [
   {
     "id": 480,
     "type": "practical",
-    "question": "Что печатает этот код?\nconst { performance } = require(\"node:perf_hooks\");\nconsole.log(typeof performance.now(), typeof performance.mark);",
+    "question": "Что печатает этот код?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nconsole.log(typeof performance.now(), typeof performance.mark);\n```",
     "options": [
       "number function",
       "number number",
@@ -7899,7 +7901,7 @@ export const questions = [
   {
     "id": 481,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { createHash } = require(\"node:crypto\");\nconsole.log(createHash(\"sha256\").update(\"abc\").digest(\"hex\").slice(0, 4));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { createHash } = require(\"node:crypto\");\nconsole.log(createHash(\"sha256\").update(\"abc\").digest(\"hex\").slice(0, 4));\n```",
     "options": [
       "ba78",
       "9001",
@@ -7916,7 +7918,7 @@ export const questions = [
   {
     "id": 482,
     "type": "practical",
-    "question": "Какую длину печатает этот скрипт на Node.js 20+?\nconst { randomUUID } = require(\"node:crypto\");\nconsole.log(randomUUID().length);",
+    "question": "Какую длину печатает этот скрипт на Node.js 20+?\n\n```\nconst { randomUUID } = require(\"node:crypto\");\nconsole.log(randomUUID().length);\n```",
     "options": [
       "32",
       "36",
@@ -7933,7 +7935,7 @@ export const questions = [
   {
     "id": 483,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst os = require(\"node:os\");\nconsole.log(Array.isArray(os.cpus()), typeof os.hostname());",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst os = require(\"node:os\");\nconsole.log(Array.isArray(os.cpus()), typeof os.hostname());\n```",
     "options": [
       "false string",
       "true number",
@@ -7950,7 +7952,7 @@ export const questions = [
   {
     "id": 484,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst os = require(\"node:os\");\nconsole.log(os.homedir() === os.tmpdir(), typeof os.userInfo().username);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.homedir() === os.tmpdir(), typeof os.userInfo().username);\n```",
     "options": [
       "true string",
       "false number",
@@ -7967,7 +7969,7 @@ export const questions = [
   {
     "id": 485,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst readline = require(\"node:readline\");\nconst rl = readline.createInterface({ input: process.stdin });\nconsole.log(typeof rl.question, typeof rl.on);\nrl.close();",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst readline = require(\"node:readline\");\nconst rl = readline.createInterface({ input: process.stdin });\nconsole.log(typeof rl.question, typeof rl.on);\nrl.close();\n```",
     "options": [
       "undefined function",
       "function function",
@@ -7985,7 +7987,7 @@ export const questions = [
   {
     "id": 486,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst readline = require(\"node:readline\");\nconst rl = readline.createInterface({ input: process.stdin });\nlet seen = 0;\nrl.on(\"line\", () => seen++);\nrl.emit(\"line\", \"x\");\nconsole.log(seen);\nrl.close();",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst readline = require(\"node:readline\");\nconst rl = readline.createInterface({ input: process.stdin });\nlet seen = 0;\nrl.on(\"line\", () => seen++);\nrl.emit(\"line\", \"x\");\nconsole.log(seen);\nrl.close();\n```",
     "options": [
       "0",
       "2",
@@ -8003,7 +8005,7 @@ export const questions = [
   {
     "id": 487,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst tty = require(\"node:tty\");\nconsole.log(tty.isatty(99), tty.isatty(-1));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst tty = require(\"node:tty\");\nconsole.log(tty.isatty(99), tty.isatty(-1));\n```",
     "options": [
       "false false",
       "true false",
@@ -8020,7 +8022,7 @@ export const questions = [
   {
     "id": 488,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { performance } = require(\"node:perf_hooks\");\nconst t = performance.now();\nconsole.log(typeof t, performance.now() >= t, typeof performance.timeOrigin);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nconst t = performance.now();\nconsole.log(typeof t, performance.now() >= t, typeof performance.timeOrigin);\n```",
     "options": [
       "string true number",
       "number false number",
@@ -8037,7 +8039,7 @@ export const questions = [
   {
     "id": 489,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { performance } = require(\"node:perf_hooks\");\nperformance.mark(\"a\");\nperformance.mark(\"b\");\nperformance.measure(\"m\", \"a\", \"b\");\nconsole.log(performance.getEntriesByName(\"m\")[0].name, performance.getEntriesByType(\"mark\").length);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nperformance.mark(\"a\");\nperformance.mark(\"b\");\nperformance.measure(\"m\", \"a\", \"b\");\nconsole.log(performance.getEntriesByName(\"m\")[0].name, performance.getEntriesByType(\"mark\").length);\n```",
     "options": [
       "a 2",
       "m 2",
@@ -8054,7 +8056,7 @@ export const questions = [
   {
     "id": 490,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst m = process.memoryUsage();\nconsole.log(Object.keys(m).includes(\"rss\"), m.heapTotal >= m.heapUsed);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst m = process.memoryUsage();\nconsole.log(Object.keys(m).includes(\"rss\"), m.heapTotal >= m.heapUsed);\n```",
     "options": [
       "false true",
       "true false",
@@ -8072,7 +8074,7 @@ export const questions = [
   {
     "id": 491,
     "type": "practical",
-    "question": "Если скрипт запущен обычным node (без флагов), что он печатает на Node.js 20+?\nconsole.log(typeof global.gc, typeof globalThis.gc);",
+    "question": "Если скрипт запущен обычным node (без флагов), что он печатает на Node.js 20+?\n\n```\nconsole.log(typeof global.gc, typeof globalThis.gc);\n```",
     "options": [
       "undefined undefined",
       "function function",
@@ -8090,7 +8092,7 @@ export const questions = [
   {
     "id": 492,
     "type": "practical",
-    "question": "Если NODE_DEBUG не задана, что печатает этот скрипт на Node.js 20+?\nconst util = require(\"node:util\");\nconst debug = util.debuglog(\"MYAPP\");\nconsole.log(typeof debug, debug(\"hello\"));",
+    "question": "Если NODE_DEBUG не задана, что печатает этот скрипт на Node.js 20+?\n\n```\nconst util = require(\"node:util\");\nconst debug = util.debuglog(\"MYAPP\");\nconsole.log(typeof debug, debug(\"hello\"));\n```",
     "options": [
       "object undefined",
       "function string",
@@ -8108,7 +8110,7 @@ export const questions = [
   {
     "id": 493,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst e = {};\nError.captureStackTrace(e);\nconsole.log(e.stack.startsWith(\"Error\"));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst e = {};\nError.captureStackTrace(e);\nconsole.log(e.stack.startsWith(\"Error\"));\n```",
     "options": [
       "false",
       "true",
@@ -8126,7 +8128,7 @@ export const questions = [
   {
     "id": 494,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\ntry {\n  JSON.parse(\"nope\");\n} catch (e) {\n  console.log(e instanceof SyntaxError, e.name);\n}",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\ntry {\n  JSON.parse(\"nope\");\n} catch (e) {\n  console.log(e instanceof SyntaxError, e.name);\n}\n```",
     "options": [
       "false SyntaxError",
       "true TypeError",
@@ -8143,7 +8145,7 @@ export const questions = [
   {
     "id": 495,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+ для err instanceof Error и data === undefined?\nconst fs = require(\"node:fs\");\nfs.readFile(\"/no/such/file/xyz\", (err, data) => {\n  console.log(err instanceof Error, data === undefined);\n});",
+    "question": "Что печатает этот скрипт на Node.js 20+ для err instanceof Error и data === undefined?\n\n```\nconst fs = require(\"node:fs\");\nfs.readFile(\"/no/such/file/xyz\", (err, data) => {\n  console.log(err instanceof Error, data === undefined);\n});\n```",
     "options": [
       "true undefined",
       "false undefined",
@@ -8161,7 +8163,7 @@ export const questions = [
   {
     "id": 496,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { Readable } = require(\"node:stream\");\nconst r = Readable.from([\"a\", \"b\"]);\nlet out = \"\";\nr.on(\"data\", c => out += c);\nr.on(\"end\", () => console.log(out));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { Readable } = require(\"node:stream\");\nconst r = Readable.from([\"a\", \"b\"]);\nlet out = \"\";\nr.on(\"data\", c => out += c);\nr.on(\"end\", () => console.log(out));\n```",
     "options": [
       "a",
       "b",
@@ -8178,7 +8180,7 @@ export const questions = [
   {
     "id": 497,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { Readable, Writable } = require(\"node:stream\");\nconst { pipeline } = require(\"node:stream/promises\");\nconst chunks = [];\nconst w = new Writable({ write(c, e, cb) { chunks.push(c.toString()); cb(); } });\npipeline(Readable.from([\"x\", \"y\"]), w).then(() => console.log(chunks.join(\"\")));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { Readable, Writable } = require(\"node:stream\");\nconst { pipeline } = require(\"node:stream/promises\");\nconst chunks = [];\nconst w = new Writable({ write(c, e, cb) { chunks.push(c.toString()); cb(); } });\npipeline(Readable.from([\"x\", \"y\"]), w).then(() => console.log(chunks.join(\"\")));\n```",
     "options": [
       "x",
       "xy",
@@ -8195,7 +8197,7 @@ export const questions = [
   {
     "id": 498,
     "type": "practical",
-    "question": "Каков точный порядок вывода этого скрипта на Node.js 20+?\nprocess.nextTick(() => console.log(\"tick\"));\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");",
+    "question": "Каков точный порядок вывода этого скрипта на Node.js 20+?\n\n```\nprocess.nextTick(() => console.log(\"tick\"));\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "tick, promise, sync",
       "sync, promise, tick",
@@ -8212,7 +8214,7 @@ export const questions = [
   {
     "id": 499,
     "type": "practical",
-    "question": "Каков точный порядок вывода этого скрипта на Node.js 20+?\nsetImmediate(() => console.log(\"immediate\"));\nprocess.nextTick(() => console.log(\"tick\"));\nqueueMicrotask(() => console.log(\"micro\"));",
+    "question": "Каков точный порядок вывода этого скрипта на Node.js 20+?\n\n```\nsetImmediate(() => console.log(\"immediate\"));\nprocess.nextTick(() => console.log(\"tick\"));\nqueueMicrotask(() => console.log(\"micro\"));\n```",
     "options": [
       "tick, micro, immediate",
       "micro, tick, immediate",
@@ -8230,7 +8232,7 @@ export const questions = [
   {
     "id": 500,
     "type": "practical",
-    "question": "Какая строка гарантированно будет выведена первой этим скриптом на Node.js 20+?\nsetTimeout(() => console.log(\"a\"), 0);\nsetImmediate(() => console.log(\"b\"));\nconsole.log(\"c\");",
+    "question": "Какая строка гарантированно будет выведена первой этим скриптом на Node.js 20+?\n\n```\nsetTimeout(() => console.log(\"a\"), 0);\nsetImmediate(() => console.log(\"b\"));\nconsole.log(\"c\");\n```",
     "options": [
       "a",
       "b",
@@ -8248,7 +8250,7 @@ export const questions = [
   {
     "id": 501,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst id = setTimeout(() => console.log(\"never\"), 10);\nclearTimeout(id);\nconsole.log(typeof id, id.hasRef());",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst id = setTimeout(() => console.log(\"never\"), 10);\nclearTimeout(id);\nconsole.log(typeof id, id.hasRef());\n```",
     "options": [
       "number true",
       "object true",
@@ -8265,7 +8267,7 @@ export const questions = [
   {
     "id": 502,
     "type": "practical",
-    "question": "Когда этот скрипт на Node.js 20+ сохранён и запущен как файл, что он печатает?\nconsole.log(process.argv.length >= 2, typeof process.argv[0], typeof process.argv[1]);",
+    "question": "Когда этот скрипт на Node.js 20+ сохранён и запущен как файл, что он печатает?\n\n```\nconsole.log(process.argv.length >= 2, typeof process.argv[0], typeof process.argv[1]);\n```",
     "options": [
       "true string undefined",
       "false string string",
@@ -8282,7 +8284,7 @@ export const questions = [
   {
     "id": 503,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nprocess.exitCode = 3;\nconsole.log(process.exitCode, typeof process.exitCode);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nprocess.exitCode = 3;\nconsole.log(process.exitCode, typeof process.exitCode);\n```",
     "options": [
       "3 number",
       "3 string",
@@ -8299,7 +8301,7 @@ export const questions = [
   {
     "id": 504,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst util = require(\"node:util\");\nconsole.log(util.format(\"%s-%d\", \"a\", 5));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.format(\"%s-%d\", \"a\", 5));\n```",
     "options": [
       "%s-%d",
       "a-%d",
@@ -8316,7 +8318,7 @@ export const questions = [
   {
     "id": 505,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst util = require(\"node:util\");\nconsole.log(util.inspect({ a: 1 }, { colors: false, depth: 0 }));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.inspect({ a: 1 }, { colors: false, depth: 0 }));\n```",
     "options": [
       "{ a: 1 }",
       "[object Object]",
@@ -8333,7 +8335,7 @@ export const questions = [
   {
     "id": 506,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst util = require(\"node:util\");\nconst f = util.promisify(cb => cb(null, 42));\nf().then(v => console.log(v));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst util = require(\"node:util\");\nconst f = util.promisify(cb => cb(null, 42));\nf().then(v => console.log(v));\n```",
     "options": [
       "null",
       "undefined",
@@ -8351,7 +8353,7 @@ export const questions = [
   {
     "id": 507,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { createHmac } = require(\"node:crypto\");\nconsole.log(createHmac(\"sha256\", \"key\").update(\"msg\").digest(\"hex\").length);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { createHmac } = require(\"node:crypto\");\nconsole.log(createHmac(\"sha256\", \"key\").update(\"msg\").digest(\"hex\").length);\n```",
     "options": [
       "64",
       "32",
@@ -8368,7 +8370,7 @@ export const questions = [
   {
     "id": 508,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { timingSafeEqual } = require(\"node:crypto\");\nconst a = Buffer.from(\"aa\");\nconst b = Buffer.from(\"ab\");\ntry {\n  console.log(timingSafeEqual(a, b));\n} catch (e) {\n  console.log(e.code);\n}",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { timingSafeEqual } = require(\"node:crypto\");\nconst a = Buffer.from(\"aa\");\nconst b = Buffer.from(\"ab\");\ntry {\n  console.log(timingSafeEqual(a, b));\n} catch (e) {\n  console.log(e.code);\n}\n```",
     "options": [
       "ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH",
       "true",
@@ -8386,7 +8388,7 @@ export const questions = [
   {
     "id": 509,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst os = require(\"node:os\");\nconst n = os.networkInterfaces();\nconsole.log(typeof n, Object.values(n).every(Array.isArray));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst os = require(\"node:os\");\nconst n = os.networkInterfaces();\nconsole.log(typeof n, Object.values(n).every(Array.isArray));\n```",
     "options": [
       "object false",
       "object true",
@@ -8403,7 +8405,7 @@ export const questions = [
   {
     "id": 510,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst os = require(\"node:os\");\nconsole.log(typeof os.uptime(), os.uptime() >= 0, os.constants.signals.SIGHUP > 0);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst os = require(\"node:os\");\nconsole.log(typeof os.uptime(), os.uptime() >= 0, os.constants.signals.SIGHUP > 0);\n```",
     "options": [
       "number false true",
       "string true true",
@@ -8421,7 +8423,7 @@ export const questions = [
   {
     "id": 511,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false });\nrl.on(\"line\", l => console.log(l.toUpperCase()));\ninput.write(\"hi\\n\");",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false });\nrl.on(\"line\", l => console.log(l.toUpperCase()));\ninput.write(\"hi\\n\");\n```",
     "options": [
       "HI",
       "hi",
@@ -8439,7 +8441,7 @@ export const questions = [
   {
     "id": 512,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst tty = require(\"node:tty\");\nconst { Readable } = require(\"node:stream\");\nconst r = new Readable({ read() {} });\nconsole.log(tty.isatty(r), r.isTTY === undefined);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst tty = require(\"node:tty\");\nconst { Readable } = require(\"node:stream\");\nconst r = new Readable({ read() {} });\nconsole.log(tty.isatty(r), r.isTTY === undefined);\n```",
     "options": [
       "true false",
       "false false",
@@ -8457,7 +8459,7 @@ export const questions = [
   {
     "id": 513,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { performance } = require(\"node:perf_hooks\");\nconst f = performance.timerify(function add(a, b) { return a + b; });\nconsole.log(f(2, 3), typeof f);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nconst f = performance.timerify(function add(a, b) { return a + b; });\nconsole.log(f(2, 3), typeof f);\n```",
     "options": [
       "5 object",
       "5 function",
@@ -8474,7 +8476,7 @@ export const questions = [
   {
     "id": 514,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nlet obj = { x: 1 };\nconst ref = new WeakRef(obj);\nconsole.log(ref.deref() === obj, typeof FinalizationRegistry);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nlet obj = { x: 1 };\nconst ref = new WeakRef(obj);\nconsole.log(ref.deref() === obj, typeof FinalizationRegistry);\n```",
     "options": [
       "false function",
       "true object",
@@ -8491,7 +8493,7 @@ export const questions = [
   {
     "id": 515,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst util = require(\"node:util\");\nconst o = { [util.inspect.custom]() { return \"SECRET\"; } };\nconsole.log(util.inspect(o));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst util = require(\"node:util\");\nconst o = { [util.inspect.custom]() { return \"SECRET\"; } };\nconsole.log(util.inspect(o));\n```",
     "options": [
       "SECRET",
       "{ [Symbol(nodejs.util.inspect.custom)]: [Function] }",
@@ -8509,7 +8511,7 @@ export const questions = [
   {
     "id": 516,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nfunction f() {\n  try { return \"try\"; }\n  finally { return \"finally\"; }\n}\nconsole.log(f());",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nfunction f() {\n  try { return \"try\"; }\n  finally { return \"finally\"; }\n}\nconsole.log(f());\n```",
     "options": [
       "try",
       "undefined",
@@ -8526,7 +8528,7 @@ export const questions = [
   {
     "id": 517,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { Readable } = require(\"node:stream\");\nconsole.log(new Readable({ read() {} }).readableHighWaterMark);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { Readable } = require(\"node:stream\");\nconsole.log(new Readable({ read() {} }).readableHighWaterMark);\n```",
     "options": [
       "8192",
       "16384",
@@ -8544,7 +8546,7 @@ export const questions = [
   {
     "id": 518,
     "type": "practical",
-    "question": "Каков точный порядок вывода этого скрипта на Node.js 20+?\nconst fs = require(\"node:fs\");\nfs.readFile(__filename, () => {\n  setTimeout(() => console.log(\"timeout\"), 0);\n  setImmediate(() => console.log(\"immediate\"));\n});",
+    "question": "Каков точный порядок вывода этого скрипта на Node.js 20+?\n\n```\nconst fs = require(\"node:fs\");\nfs.readFile(__filename, () => {\n  setTimeout(() => console.log(\"timeout\"), 0);\n  setImmediate(() => console.log(\"immediate\"));\n});\n```",
     "options": [
       "timeout, immediate",
       "Порядок регистрации сохраняется",
@@ -8562,7 +8564,7 @@ export const questions = [
   {
     "id": 519,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst id = setInterval(() => {}, 1000);\nid.unref();\nconsole.log(id.hasRef());",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst id = setInterval(() => {}, 1000);\nid.unref();\nconsole.log(id.hasRef());\n```",
     "options": [
       "false",
       "true",
@@ -8579,7 +8581,7 @@ export const questions = [
   {
     "id": 520,
     "type": "practical",
-    "question": "Каков точный порядок вывода этого скрипта на Node.js 20+?\nprocess.on(\"exit\", () => console.log(\"exit\"));\nconsole.log(\"main\");",
+    "question": "Каков точный порядок вывода этого скрипта на Node.js 20+?\n\n```\nprocess.on(\"exit\", () => console.log(\"exit\"));\nconsole.log(\"main\");\n```",
     "options": [
       "exit, main",
       "main, exit",
@@ -8597,7 +8599,7 @@ export const questions = [
   {
     "id": 521,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst util = require(\"node:util\");\nconsole.log(util.types.isDate(new Date()), util.types.isDate({}));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.types.isDate(new Date()), util.types.isDate({}));\n```",
     "options": [
       "false true",
       "true undefined",
@@ -8614,7 +8616,7 @@ export const questions = [
   {
     "id": 522,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { randomBytes } = require(\"node:crypto\");\nconsole.log(randomBytes(4).length, randomBytes(4).toString(\"hex\").length);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { randomBytes } = require(\"node:crypto\");\nconsole.log(randomBytes(4).length, randomBytes(4).toString(\"hex\").length);\n```",
     "options": [
       "4 4",
       "8 8",
@@ -8632,7 +8634,7 @@ export const questions = [
   {
     "id": 523,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst os = require(\"node:os\");\nconsole.log(os.totalmem() > 0, os.freemem() <= os.totalmem());",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.totalmem() > 0, os.freemem() <= os.totalmem());\n```",
     "options": [
       "true true",
       "true false",
@@ -8649,7 +8651,7 @@ export const questions = [
   {
     "id": 524,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nlet n = 0;\nrequire(\"node:readline\").createInterface({ input, terminal: false }).on(\"line\", () => n++);\ninput.end(\"a\\nb\\nc\\n\");\nsetImmediate(() => console.log(n));",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nlet n = 0;\nrequire(\"node:readline\").createInterface({ input, terminal: false }).on(\"line\", () => n++);\ninput.end(\"a\\nb\\nc\\n\");\nsetImmediate(() => console.log(n));\n```",
     "options": [
       "0",
       "2",
@@ -8667,7 +8669,7 @@ export const questions = [
   {
     "id": 525,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst tty = require(\"node:tty\");\nconsole.log(tty.isatty(-1), typeof tty.ReadStream.prototype.setRawMode);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst tty = require(\"node:tty\");\nconsole.log(tty.isatty(-1), typeof tty.ReadStream.prototype.setRawMode);\n```",
     "options": [
       "true function",
       "false function",
@@ -8684,7 +8686,7 @@ export const questions = [
   {
     "id": 526,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { monitorEventLoopDelay } = require(\"node:perf_hooks\");\nconst h = monitorEventLoopDelay({ resolution: 10 });\nh.enable();\nconsole.log(typeof h.mean, typeof h.disable);\nh.disable();",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { monitorEventLoopDelay } = require(\"node:perf_hooks\");\nconst h = monitorEventLoopDelay({ resolution: 10 });\nh.enable();\nconsole.log(typeof h.mean, typeof h.disable);\nh.disable();\n```",
     "options": [
       "number false",
       "string function",
@@ -8702,7 +8704,7 @@ export const questions = [
   {
     "id": 527,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconsole.log(typeof process.memoryUsage.rss(), process.memoryUsage.rss() > 0);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconsole.log(typeof process.memoryUsage.rss(), process.memoryUsage.rss() > 0);\n```",
     "options": [
       "number true",
       "number false",
@@ -8720,7 +8722,7 @@ export const questions = [
   {
     "id": 528,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconsole.log(typeof process.report.getReport, Object.keys(process.report.getReport().header).length > 0);",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconsole.log(typeof process.report.getReport, Object.keys(process.report.getReport().header).length > 0);\n```",
     "options": [
       "object true",
       "function false",
@@ -8738,7 +8740,7 @@ export const questions = [
   {
     "id": 529,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nprocess.on(\"uncaughtException\", e => console.log(\"caught\", e.message));\nthrow new Error(\"boom\");\nconsole.log(\"after\");",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nprocess.on(\"uncaughtException\", e => console.log(\"caught\", e.message));\nthrow new Error(\"boom\");\nconsole.log(\"after\");\n```",
     "options": [
       "сначала caught boom, затем after",
       "только caught boom",
@@ -8756,7 +8758,7 @@ export const questions = [
   {
     "id": 530,
     "type": "practical",
-    "question": "Что печатает этот скрипт на Node.js 20+?\nconst { Transform } = require(\"node:stream\");\nconst t = new Transform({\n  transform(c, e, cb) { cb(null, c.toString().toUpperCase()); }\n});\nt.on(\"data\", d => console.log(d.toString()));\nt.end(\"hi\");",
+    "question": "Что печатает этот скрипт на Node.js 20+?\n\n```\nconst { Transform } = require(\"node:stream\");\nconst t = new Transform({\n  transform(c, e, cb) { cb(null, c.toString().toUpperCase()); }\n});\nt.on(\"data\", d => console.log(d.toString()));\nt.end(\"hi\");\n```",
     "options": [
       "hi",
       "Hi",

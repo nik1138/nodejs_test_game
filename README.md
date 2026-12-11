@@ -68,15 +68,16 @@ base path (`base: './'`), so the build can be served from any sub-path.
 
 ## Customize
 
-- **Questions & explanations:** `src/i18n/questions/en.js`
-  (format: `id`, `question`, `options` ×4, `correctIndex`, `explanation`,
-  `topics` and `docUrl`). To use the standalone 500-question bank, replace
-  this file with the bank module and keep unique ids.
-- **Theoretical vs practical:** `src/data/questionTypes.js`
-  (`QUESTION_TYPE_BY_ID` maps ids 1-18 to `theoretical` and 19-30 to
-  `practical`; `mixed`, `theoretical`, `practical` rounds); `questionsForMode()`
-  performs type and topic filtering, where a question matches when it has any
-  of the selected topics (no topic selected means all topics).
+- **Questions & explanations:** `src/i18n/questions/<code>.js`, wired from
+  the standalone 500-question bank (format: `id`, `question`, `options` ×4,
+  `correctIndex`, `explanation`, `topics` and `docUrl`). Question texts use
+  a small markdown subset: fenced code blocks render as code blocks and
+  backtick spans as inline code.
+- **Theoretical vs practical:** `src/data/questionTypes.js` (each question's
+  own `type`, with a topic-derived fallback by id; `mixed`, `theoretical`,
+  `practical` rounds); `questionsForMode()` performs type and topic
+  filtering, where a question matches when it has any of the selected topics
+  (no topic selected means all topics).
 - **Topic registry & labels:** `topics.json` at the repository root; slugs are
   language-neutral and `questionTypes.js` builds the filters from them.
 - **Documentation links:** each question's own `docUrl` powers the "Learn more"

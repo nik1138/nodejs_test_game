@@ -1222,6 +1222,16 @@ textarea:focus-visible,
   margin: 12px 0 0;
 }
 
+.questions-load-error {
+  margin: 0 0 16px;
+}
+
+.questions-load-error .filter-empty {
+  margin-top: 0;
+  color: var(--wrong-text);
+  font-weight: 700;
+}
+
 .review-type {
   display: flex;
   flex-wrap: wrap;
@@ -1427,7 +1437,8 @@ h3 {
   background: var(--bg);
 }
 
-.game-mode-picker {
+.game-mode-picker,
+.timer-picker {
   min-width: 0;
   margin: 0 0 24px;
   border: 1px solid var(--border);
@@ -1436,7 +1447,8 @@ h3 {
   background: var(--bg);
 }
 
-.game-mode-picker legend {
+.game-mode-picker legend,
+.timer-picker legend {
   padding: 0 6px;
   font-weight: 800;
   text-transform: uppercase;
@@ -1457,7 +1469,8 @@ h3 {
   min-width: 0;
 }
 
-.game-mode-option {
+.game-mode-option,
+.timer-option {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1472,11 +1485,13 @@ h3 {
   cursor: pointer;
 }
 
-.game-mode-option:hover {
+.game-mode-option:hover,
+.timer-option:hover {
   border-color: var(--accent);
 }
 
-.game-mode-option:has(input:checked) {
+.game-mode-option:has(input:checked),
+.timer-option:has(input:checked) {
   border-color: var(--accent);
   box-shadow: inset 3px 0 0 var(--accent);
 }
@@ -1493,7 +1508,8 @@ h3 {
   overflow-wrap: anywhere;
 }
 
-.game-mode-option input {
+.game-mode-option input,
+.timer-option input {
   flex: 0 0 auto;
   width: 17px;
   height: 17px;
@@ -1506,6 +1522,25 @@ h3 {
   color: var(--text-muted);
   font-size: 0.8rem;
   line-height: 1.45;
+}
+
+.timer-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.timer-option {
+  justify-content: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 440px) {
+  .timer-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 480px) {
@@ -1840,3 +1875,33 @@ h3 {
   }
 }
 
+
+/* Narrow phones: two-column topics, smaller code, compact header rows. */
+@media (max-width: 640px) {
+  .topic-options {
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --font-size-code: 0.85rem;
+  }
+
+  .theme-toggle,
+  .menu-toggle,
+  .language-select {
+    min-height: 40px;
+  }
+
+  /* GitHub icon yields to the labelled catalogue link at the narrowest widths. */
+  .github-link {
+    display: none;
+  }
+}
+
+@media ((hover: none) and (max-width: 640px)), ((pointer: coarse) and (max-width: 640px)) {
+  .kbd-hint {
+    display: none;
+  }
+}

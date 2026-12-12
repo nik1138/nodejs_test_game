@@ -25,8 +25,12 @@ questions in English, Français, 中文 and Русский.
 - ⏸️ **Pause menu:** Resume, Restart round, Return to menu and — in Endless —
   End session. A round can be resumed only while this page stays open; no
   round, score or result is written to disk or browser storage.
-- ⏱️ 15-second timer per question (a question may override it with its own
-  `timeLimit`).
+- ⏱️ Configurable base timer: 15s (default), 20s, 30s or 60s, chosen on
+  the start screen and remembered. Practical and code-fence questions get
+  1.5× the base (`timeMultiplierFor` in `src/game/engine.js`); a question
+  may override with its own `timeMultiplier`, or an absolute `timeLimit`
+  that beats the multiplier. Changing the base with a round pending
+  discards that round, like changing the game mode.
 - ❤️ 3 lives in Standard mode — a wrong answer or a timeout costs one life.
 - 📝 Mistakes review with explanations and docs links at the end of a round.
 - 🖥️ **Presentation:** soft rounded panels, keyboard-style answer keys
@@ -82,12 +86,14 @@ base path (`base: './'`), so the build can be served from any sub-path.
   language-neutral and `questionTypes.js` builds the filters from them.
 - **Documentation links:** each question's own `docUrl` powers the "Learn more"
   links in feedback and in the review list.
-- **Game rules** (seconds per question, lives, round size, endless retry gap
-  and mastery target): `GAME_CONFIG` and `GAME_MODES` in
-  `src/data/questions.js`; the round and endless queue logic lives in
-  `src/game/engine.js` (covered by `npm test`).
+- **Game rules** (default and selectable base seconds per question
+  (`TIMER_OPTIONS`), lives, round size, endless retry gap and mastery
+  target): `GAME_CONFIG` and `GAME_MODES` in `src/data/questions.js`; the
+  round and endless queue logic, saved-timer validation
+  (`normalizeTimerOption`) and per-question time scaling
+  (`timeMultiplierFor`) live in `src/game/engine.js` (covered by `npm test`).
 - **Preference storage:** `src/storage.js` handles theme, language, question
-  mode, topic selection and game mode.
+  mode, topic selection, game mode and the base timer.
 - **Styling / themes:** `src/styles.css` (CSS variables for dark & light, the
   shared design tokens, mascot, celebration effects, keyboard controls,
   responsive breakpoints, reduced motion).
@@ -97,7 +103,11 @@ base path (`base: './'`), so the build can be served from any sub-path.
 Supported: `en` English, `fr` Français, `zh` 中文 (Simplified), `ru` Русский.
 The language is auto-detected from the browser on first visit, remembered in
 `localStorage`, and switchable from the header. Switching language mid-game
-returns to the start screen so a round never mixes languages.
+returns to the start screen so a round never mixes languages. If a language's
+question chunk fails to load (e.g. a stale tab after a redeploy), the start
+screen shows a load error with a Retry button (which reloads the page —
+browsers cache a failed module load until then) instead of the empty-filter
+message.
 
 ```
 src/i18n/

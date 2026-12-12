@@ -33,10 +33,11 @@ questions in English, Français, 中文 and Русский.
   discards that round, like changing the game mode.
 - ❤️ 3 lives in Standard mode — a wrong answer or a timeout costs one life.
 - 📝 Mistakes review with explanations and docs links at the end of a round.
-- 🖥️ **Presentation:** soft rounded panels, keyboard-style answer keys
-  `[A]`/`[B]`/`[C]`/`[D]`, a blue accent and dark/light themes; the shared
-  spacing, type and layout tokens defined in `src/styles.css` are used, while
-  the palette and corner radius are this game's own identity.
+- 🖥️ **Presentation:** retro-PC blocky panels, monospace type,
+  keyboard-style answer keys `[A]`–`[D]`, CRT texture; restrained so content
+  stays readable. The look follows `javascript_test_game/` (the reference
+  implementation); this game's identity is its Node.js accent colour
+  (`#2563eb` light / `#4f83ff` dark), title and questions.
 - 🌍 4 languages — English, Français, 中文, Русский — switchable in the
   header with SVG flags; the choice is remembered and the UI + all questions
   are fully translated.

@@ -498,7 +498,6 @@ export default function App() {
 
       <header className="app-header">
         <div className="logo brand">
-          <span className="logo-mark" aria-hidden="true">[*]</span>
           <HappyOwl
             cheering={Boolean(celebration) || (phase === 'feedback' && isCorrectAnswer)}
             label={tr.mascotLabel}

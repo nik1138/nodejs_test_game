@@ -8771,5 +8771,19247 @@ export const questions = [
     "topics": [
       "streams"
     ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "Quelle affirmation distingue correctement var de let quant à la portée en JavaScript ?",
+    "options": [
+      "var a une portée de fonction et let une portée de bloc",
+      "var a une portée de bloc et let une portée de fonction",
+      "var et let ont tous deux une portée de bloc dans les modules",
+      "les déclarations let sont hissées et initialisées, contrairement à var"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les déclarations var appartiennent à la portée de la fonction ou du module englobant, tandis que let et const appartiennent au bloc englobant, ce qui limite les fuites accidentelles hors des boucles et des conditions.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "Que fait l'opérateur de coalescence des nuls (??) différemment de l'opérateur OU logique (||) ?",
+    "options": [
+      "?? convertit null en chaîne vide avant de le renvoyer",
+      "?? ne bascule que pour null ou undefined, alors que || bascule pour toute valeur falsy telle que 0 ou une chaîne vide",
+      "|| ne bascule que pour null, ?? fonctionne pour chaque valeur falsy",
+      "Ils sont identiques à l'exception de la précédence des opérateurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Utiliser ?? préserve des valeurs par défaut falsy légitimes comme 0 ou \"\" alors que || les remplacerait, donc ?? est plus sûr pour les valeurs par défaut numériques et de chaînes.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Quand l'accès optionnel avec ?. cesse-t-il d'évaluer une chaîne ?",
+    "options": [
+      "Quand une valeur vaut 0 ou false",
+      "Quand une propriété n'est pas inscriptible",
+      "Quand la valeur avant ?. est null ou undefined",
+      "Uniquement à la fin d'une instruction d'expression"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'accès optionnel court-circuite le reste de la chaîne vers undefined lorsque la valeur de base est null ou undefined, évitant une TypeError lors d'un accès profond à une propriété.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Que fait la déstructuration d'objet avec une valeur par défaut lorsque la propriété source est absente ?",
+    "options": [
+      "Elle lève immédiatement une TypeError",
+      "Elle affecte undefined et ignore la valeur par défaut",
+      "Elle crée une propriété sur l'objet source",
+      "Elle affecte la valeur par défaut à la nouvelle liaison"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une valeur par défaut dans une déstructuration est utilisée lorsque la valeur extraite est undefined, ce qui permet aux appelants de fournir des solutions de repli sans code conditionnel supplémentaire.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "Quelle copie réalisée avec la syntaxe de propagation (spread) reste superficielle ?",
+    "options": [
+      "La propagation crée un nouvel objet externe, mais les objets imbriqués restent des références partagées",
+      "Un objet imbriqué dans l'objet copié reçoit un duplicata profond",
+      "La propagation gèle l'objet copié",
+      "La propagation convertit les objets imbriqués en primitives"
+    ],
+    "correctIndex": 0,
+    "explanation": "La propagation copie les propriétés propres énumérables sur un niveau de profondeur, donc modifier un objet imbriqué via la copie affecte aussi l'objet imbriqué original.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "Quelles valeurs sont falsy en JavaScript en plus de false et undefined ?",
+    "options": [
+      "Les tableaux vides et les objets vides",
+      "0, NaN, une chaîne vide, null et 0n",
+      "La chaîne \"false\" et NaN",
+      "Uniquement null et undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'ensemble des valeurs falsy est false, 0, 0n, \"\", null, undefined et NaN ; les tableaux et objets vides sont truthy même s'ils semblent vides.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Quelle est la différence essentielle entre un Map et un objet simple pour des clés arbitraires ?",
+    "options": [
+      "Les objets sont toujours plus rapides pour les clés symboles",
+      "Les Map ne peuvent pas stocker d'objets comme valeurs",
+      "Les Map peuvent utiliser n'importe quelle valeur comme clé et préservent l'ordre d'insertion sans collisions de clés du prototype",
+      "Les objets simples préservent l'ordre d'insertion pour toutes les chaînes clés, contrairement aux Map"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clés d'un Map peuvent être des objets, des fonctions ou des primitives et l'itération suit l'ordre d'insertion, tandis que les objets simples convertissent les clés en chaînes et héritent de noms du prototype comme \"toString\".",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "Comment se comportent les paramètres par défaut lorsqu'un appelant passe explicitement undefined ?",
+    "options": [
+      "L'argument reste undefined et la valeur par défaut est ignorée",
+      "Une TypeError est levée pour la valeur manquante",
+      "La valeur par défaut ne s'applique que lorsqu'aucun argument n'est passé",
+      "La valeur par défaut est utilisée, car undefined la déclenche"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les paramètres par défaut sont évalués lorsque l'argument est undefined, qu'il ait été omis ou passé explicitement, ce qui fait des valeurs par défaut un mécanisme de repli fiable.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "Que signifie la portée de bloc pour une variable let déclarée dans un bloc if ?",
+    "options": [
+      "Elle n'est visible qu'à l'intérieur de ce bloc et de ses blocs imbriqués",
+      "Elle est visible dans toute la fonction englobante",
+      "Elle est hissée en haut du module avec une valeur undefined",
+      "Elle devient une propriété de l'objet global dans les scripts"
+    ],
+    "correctIndex": 0,
+    "explanation": "let et const sont confinés à leur bloc, de sorte qu'après la fin du bloc la liaison disparaît et les références ultérieures lèvent une ReferenceError.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Pourquoi les fonctions fléchées n'ont-elles pas leur propre liaison this ?",
+    "options": [
+      "Elles lient toujours this à l'objet global",
+      "Elles capturent this lexicalement depuis la portée environnante au lieu de recevoir une liaison au site d'appel",
+      "Elles rejettent toute utilisation de this dans leur corps",
+      "Elles copient this en permanence comme Object.freeze"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les fonctions fléchées héritent de this du contexte englobant, ce qui les rend pratiques dans les callbacks où le this du site d'appel changerait sinon.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "Avec quoi Promise.any se résout-il lorsqu'on lui donne plusieurs promesses en entrée ?",
+    "options": [
+      "Il se rejette à moins que chaque entrée ne s'accomplisse",
+      "Un tableau de toutes les valeurs accomplies dans l'ordre d'entrée",
+      "La première valeur accomplie, en ne se rejetant que si chaque entrée se rejette",
+      "La valeur de la dernière entrée à se régler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Promise.any réussit dès qu'une entrée s'accomplit, ce qui convient aux stratégies de repli entre miroirs ou sources ; il ne se rejette avec un AggregateError que lorsque toutes les entrées se rejettent.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Quel type d'erreur Promise.any produit-il lorsque chaque promesse d'entrée est rejetée ?",
+    "options": [
+      "Une TypeError concernant l'itérable",
+      "La première raison de rejet inchangée",
+      "Une SyntaxError",
+      "Un AggregateError contenant les raisons individuelles"
+    ],
+    "correctIndex": 3,
+    "explanation": "En cas d'échec total, Promise.any se rejette avec un AggregateError dont la propriété errors liste chaque raison de rejet, préservant ainsi toutes les informations d'échec.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "Une promesse réglée peut-elle changer ultérieurement sa valeur d'accomplissement ?",
+    "options": [
+      "Non, le règlement est irréversible et les appels ultérieurs à resolve sont ignorés",
+      "Oui, si resolve est rappelé avec une nouvelle valeur",
+      "Seul un rejet peut être écrasé",
+      "Oui, en appelant then avec un callback transformateur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une promesse se règle exactement une fois ; les appels ultérieurs à resolve ou reject n'ont aucun effet, ce qui rend les promesses sûres à partager entre consommateurs.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "Que se passe-t-il si un gestionnaire then renvoie une autre promesse ?",
+    "options": [
+      "La chaîne se rejette avec une TypeError",
+      "La promesse dérivée adopte cette promesse et attend son règlement",
+      "Les gestionnaires suivants s'exécutent immédiatement avec l'objet promesse comme valeur",
+      "La promesse renvoyée est écartée et la chaîne s'accomplit avec undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Renvoyer une promesse depuis un gestionnaire fait que la promesse dérivée la suit, ce qui permet d'enchaîner des étapes asynchrones séquentielles.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "Quelle affirmation sur les rejets non gérés est exacte ?",
+    "options": [
+      "Attacher then sans gestionnaire de rejet ne compte jamais",
+      "Les rejets ne peuvent jamais être considérés comme gérés après leur création",
+      "Un rejet n'est traité comme géré que si un gestionnaire de rejet est attaché avant que le rejet ne soit signalé",
+      "Seuls les blocs catch dans les fonctions async comptent comme gestionnaires"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tout gestionnaire de rejet attaché, comme .catch ou un second argument de then, marque le rejet comme géré ; sans gestionnaire, Node signale un unhandledRejection.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "Que renvoie Promise.resolve(x) lorsque x est déjà une promesse ?",
+    "options": [
+      "Il enveloppe toujours x dans une nouvelle promesse qui s'accomplit avec x lui-même",
+      "Il lève une TypeError",
+      "Il se rejette avec x comme raison",
+      "Il renvoie une promesse qui suit x au lieu de s'accomplir avec l'objet promesse"
+    ],
+    "correctIndex": 3,
+    "explanation": "Promise.resolve adopte les thenables, de sorte que passer une promesse existante donne une promesse équivalente qui suit son règlement au lieu de l'imbriquer.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Pourquoi la fonction executor d'une promesse ne doit-elle pas effectuer un long travail synchrone ?",
+    "options": [
+      "Elle bloque la boucle d'événements comme tout code synchrone et retarde tout autre travail",
+      "Les executors envoient automatiquement leur travail vers un thread worker",
+      "L'executor ne peut s'exécuter qu'en mode strict",
+      "Un long travail dans l'executor fait perdre la fonction resolve"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'executor s'exécute de façon synchrone pendant la construction, donc un calcul lourd à cet endroit bloque le thread principal et arrête les timers et les E/S, indépendamment du mécanisme des promesses.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "Que reçoit le callback finally comme argument ?",
+    "options": [
+      "La valeur d'accomplissement",
+      "Aucun argument du tout",
+      "La raison du rejet",
+      "Un objet événement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les callbacks finally ne prennent aucun argument ; ils s'exécutent pour le nettoyage et, à moins qu'ils ne lèvent une erreur ou ne renvoient une promesse rejetée, le règlement d'origine traverse inchangé.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "Comment se comportent plusieurs gestionnaires then attachés à la même promesse ?",
+    "options": [
+      "Seul le premier gestionnaire s'exécute",
+      "Les gestionnaires s'écrasent mutuellement sur la même promesse",
+      "Chaque gestionnaire s'exécute indépendamment comme un job de réaction séparé",
+      "Il faut l'accomplir deux fois pour exécuter les deux"
+    ],
+    "correctIndex": 2,
+    "explanation": "Attacher then plusieurs fois enregistre des réactions indépendantes, de sorte que plusieurs consommateurs peuvent observer une promesse partagée sans la consommer.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "Que se passe-t-il à la fin d'une chaîne dont les gestionnaires continuent de renvoyer des valeurs ?",
+    "options": [
+      "La valeur résolue d'origine est livrée inchangée au dernier gestionnaire",
+      "Chaque étape reçoit undefined après la première",
+      "Les valeurs sont automatiquement fusionnées en un tableau",
+      "Chaque étape reçoit la valeur d'accomplissement précédente et la valeur finale est la dernière valeur renvoyée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le chaînage de promesses transmet chaque valeur renvoyée au gestionnaire d'accomplissement suivant, formant un pipeline où le dernier gestionnaire voit le résultat accumulé.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "Que fait l'attente d'une valeur non-promesse dans une fonction async ?",
+    "options": [
+      "Elle enveloppe la valeur et reprend sur une microtâche avec cette valeur",
+      "Elle lève une TypeError car seules les promesses peuvent être attendues",
+      "Elle bloque le thread jusqu'à ce que la valeur change",
+      "Elle renvoie la valeur de façon synchrone sans pause"
+    ],
+    "correctIndex": 0,
+    "explanation": "await accepte des valeurs arbitraires en les enveloppant avec Promise.resolve, donc attendre une valeur simple cède quand même à la file des microtâches avant de reprendre.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "Pourquoi un await séquentiel dans une boucle devient-il souvent un goulot d'étranglement pour les performances ?",
+    "options": [
+      "await dans les boucles est interdit dans les modules",
+      "Chaque itération attend l'opération précédente au lieu de chevaucher un travail indépendant",
+      "Les boucles désactivent la file des microtâches",
+      "Les await séquentiels forcent un ramasse-miettes après chaque étape"
+    ],
+    "correctIndex": 1,
+    "explanation": "Attendre un élément à la fois sérialise un travail qui pourrait se chevaucher ; rassembler les promesses et les attendre ensemble restaure la concurrence.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "performance"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "Que se passe-t-il pour l'appelant lorsqu'une fonction async attend une promesse qui ne se règle jamais ?",
+    "options": [
+      "L'appelant est bloqué dans une attente active",
+      "La fonction async est ramassée en plein vol",
+      "La promesse renvoyée reste simplement en attente et la fonction reste suspendue",
+      "Node la rejette de force après un tour de boucle d'événements"
+    ],
+    "correctIndex": 2,
+    "explanation": "La fonction async se met en pause sans conserver le thread, et sa promesse renvoyée restant en attente pour toujours ne notifie simplement jamais ses consommateurs.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "Où une expression await peut-elle apparaître hors d'une fonction async dans Node.js ?",
+    "options": [
+      "Dans n'importe quel fichier CommonJS au niveau supérieur",
+      "Uniquement dans une fonction génératrice",
+      "Dans un élément script classique",
+      "Dans un module ES au niveau supérieur"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'await de niveau supérieur est autorisé dans les modules ES, ce qui permet à l'initialisation d'un module d'attendre une configuration asynchrone avant la fin de son évaluation.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "Quelle est la différence entre une fonction fléchée async et une fonction ordinaire renvoyant une promesse ?",
+    "options": [
+      "Aucune différence quant au type de la valeur renvoyée ni au comportement de rejet",
+      "Les fonctions fléchées async se résolvent toujours de façon synchrone",
+      "Les fonctions ordinaires ne peuvent pas renvoyer de promesses",
+      "Les fonctions fléchées async ne peuvent pas lever d'erreurs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Toutes deux produisent une promesse pour la valeur renvoyée et convertissent les erreurs synchrones en rejets ; async rend simplement ce contrat syntaxique.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "Pourquoi return await est-il parfois encore utile malgré les avertissements à son encontre ?",
+    "options": [
+      "Il transforme les valeurs simples en promesses plus rapidement",
+      "Il permet à un try/catch environnant d'observer les rejets de la promesse renvoyée",
+      "Il est requis pour que la fonction soit async",
+      "Il empêche la promesse de se régler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dans un try/catch, return await achemine un rejet vers le bloc catch de la même fonction au lieu de le propager à l'appelant.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui restreint l'exécution parallèle lors d'un await dans un for...of sur un tableau ?",
+    "options": [
+      "Le corps de la boucle ne peut pas contenir await",
+      "for...of parallélise automatiquement les itérations",
+      "Chaque itération se termine avant le début de la suivante, de sorte que les opérations s'exécutent les unes après les autres",
+      "Les itérateurs de tableau ne renvoient des promesses qu'en parallèle"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une simple boucle for...of avec await est intrinsèquement séquentielle ; utiliser Promise.all sur des promesses mappées est nécessaire pour la concurrence.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "Que fait un rejet attendu mais abandonné si personne ne l'intercepte ?",
+    "options": [
+      "Node écarte silencieusement tous les rejets",
+      "Il est converti en une valeur undefined accomplie",
+      "Il met la boucle d'événements en pause",
+      "Il devient un unhandledRejection sur la promesse renvoyée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un rejet levé à un await rejette la promesse de la fonction async, et si l'appelant ne le gère jamais, Node signale un unhandledRejection.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "Comment await interagit-il avec un thenable qui n'est pas une Promise native ?",
+    "options": [
+      "Il adopte le thenable en appelant sa méthode then",
+      "Il se rejette avec une TypeError à moins que l'objet ne soit une instance de Promise",
+      "Il ignore complètement les thenables",
+      "Il exige que le thenable soit aussi iterable"
+    ],
+    "correctIndex": 0,
+    "explanation": "await assimile tout thenable selon la sémantique de Promise.resolve, de sorte que des objets promesse-like étrangers interopèrent avec les fonctions async.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "Que signifie le fait qu'une fonction async s'exécute de façon synchrone jusqu'à son premier await ?",
+    "options": [
+      "La fonction entière se termine toujours avant de revenir à l'appelant",
+      "Le code précédant le premier await s'exécute immédiatement lorsque la fonction est appelée",
+      "Les expressions await sont entièrement éliminées à la compilation",
+      "La fonction ne peut pas être appelée depuis un callback"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une fonction async commence à s'exécuter de façon synchrone et ne se suspend qu'au premier await, ce qui compte pour l'ordre des effets de bord par rapport à l'appelant.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "Pourquoi est-il important d'invoquer un callback exactement une fois dans les API Node.js ?",
+    "options": [
+      "Les callbacks ne peuvent être invoqués qu'en mode strict",
+      "Node gèle automatiquement les callbacks après le premier appel",
+      "Une seconde invocation peut déclencher des écritures en double, des réponses doublées ou un état corrompu",
+      "Plusieurs invocations sont sans danger car les résultats sont mis en cache"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les consommateurs supposent un signal d'achèvement unique, donc un wrapper once protégé empêche les chemins d'erreur rares de terminer une opération deux fois.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "Que signifie le fait qu'un callback soit un argument de fonction d'ordre supérieur dans du code asynchrone ?",
+    "options": [
+      "Il reçoit l'objet erreur comme valeur this",
+      "Il doit être déclaré avec le mot-clé async",
+      "Il est stocké pour toujours dans un registre global",
+      "Il est appelé avec le résultat de l'opération au lieu d'être renvoyé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une API asynchrone accepte une fonction et l'invoque ultérieurement avec le résultat, inversant le contrôle par rapport à une valeur de retour bloquante.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "En quoi différer un callback avec setImmediate diffère-t-il d'un appel synchrone de celui-ci ?",
+    "options": [
+      "Différer évite la croissance de la pile et les surprises de réordonnancement en s'exécutant après la phase courante",
+      "Les callbacks différés ne peuvent pas recevoir d'erreurs",
+      "Les callbacks synchrones sont interdits par le runtime",
+      "Différer fait s'exécuter le callback sur un thread worker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Planifier l'achèvement de façon asynchrone maintient un flux de contrôle prévisible et évite une récursion profonde lorsque les appelants réessaient ou enchaînent des opérations.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le problème zalgo dans les API basées sur les callbacks ?",
+    "options": [
+      "Un callback enregistré deux fois pour le même événement",
+      "Des callbacks qui se déclenchent parfois de façon synchrone et parfois de façon asynchrone, cassant les hypothèses de l'appelant",
+      "Un callback error-first dont l'erreur est une chaîne",
+      "Un callback qui fait fuiter sa fermeture pour toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "Si le moment de l'achèvement est incohérent, du code appelant qui suppose un callback asynchrone peut mal se comporter, donc les API doivent différer les callbacks de façon cohérente.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Pourquoi un callback error-first doit-il vérifier l'erreur avant d'utiliser le résultat ?",
+    "options": [
+      "L'argument résultat peut être undefined lorsqu'une erreur est présente",
+      "Les objets erreur bloquent la boucle d'événements",
+      "Node ne remplit le résultat qu'après deux callbacks",
+      "Les résultats sont toujours des chaînes lorsqu'une erreur survient"
+    ],
+    "correctIndex": 2,
+    "explanation": "En cas d'échec, l'opération ne produit aucun résultat significatif, donc l'utiliser sans vérification peut planter avec une TypeError secondaire qui masque l'erreur réelle.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "Que change la promisification pour les consommateurs d'une API à callbacks ?",
+    "options": [
+      "L'API doit toujours accepter un callback comme dernier argument",
+      "Les erreurs doivent être levées de façon synchrone au lieu d'être rejetées",
+      "Plusieurs callbacks sont invoqués pour les résultats en lot",
+      "Les consommateurs reçoivent une promesse au lieu de fournir un callback, tandis que les erreurs deviennent des rejets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les wrappers promisifiés traduisent le callback error-first en règlement de promesse, permettant await et try/catch au lieu de callbacks imbriqués.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "promises"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "Pourquoi passer un callback anonyme à forEach est-il un mauvais choix pour l'itération asynchrone ?",
+    "options": [
+      "Ses valeurs de retour de callback sont ignorées, donc le travail asynchrone n'est pas attendu",
+      "forEach renvoie une promesse qui doit être attendue",
+      "forEach ne peut pas accepter de fonctions fléchées",
+      "forEach force l'achèvement synchrone des callbacks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les aides d'itération de tableau comme forEach ignorent les promesses renvoyées, donc les callbacks async s'exécutent en fire-and-forget à moins de restructurer la boucle avec for...of ou Promise.all.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "async-await"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Que devient généralement un callback qui lève une erreur dans une API asynchrone ?",
+    "options": [
+      "Une promesse rejetée renvoyée par l'API",
+      "Une exception propagée par la boucle d'événements, non interceptée directement par l'appelant de l'API",
+      "Une valeur transmise à l'argument erreur du même callback",
+      "L'arrêt silencieux du registre de callbacks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lorsque Node invoque votre callback depuis ses internes, une erreur levée s'échappe vers la boucle d'événements comme une exception non interceptée au lieu de revenir à votre site d'appel.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Comment les conventions de nommage des callbacks peuvent-elles aider les lecteurs de code Node.js ?",
+    "options": [
+      "Les noms indiquent si la fonction est un constructeur",
+      "Les noms sont purement décoratifs dans les callbacks",
+      "Des paramètres error-first nommés err rendent la convention visible en un coup d'œil",
+      "Seules les fonctions nommées callback peuvent recevoir des erreurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une signature conventionnelle (err, result) permet aux lecteurs de repérer immédiatement la gestion d'erreurs, ce qui compte dans du code callback hérité profondément imbriqué.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'une continuation dans la programmation par callbacks ?",
+    "options": [
+      "Une boucle qui se répète jusqu'à ce qu'un callback renvoie quelque chose",
+      "Le cadre de pile conservé après une erreur levée",
+      "Une promesse déjà réglée",
+      "La fonction invoquée pour poursuivre le flux une fois une étape asynchrone terminée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque étape transmet l'étape suivante à l'opération courante comme continuation, mécanisme qui séquence le travail asynchrone sans valeur de retour.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "Quel est le rôle de l'option cause lors de la construction d'une Error dans Node.js moderne ?",
+    "options": [
+      "Elle préserve une erreur sous-jacente qui a déclenché celle-ci",
+      "Elle supprime la trace de pile",
+      "Elle convertit l'erreur en chaîne",
+      "Elle marque l'erreur comme un avertissement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Passer { cause } enchaîne les erreurs afin que les appelants puissent inspecter l'échec d'origine tout en interceptant une erreur de plus haut niveau avec du contexte.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "Pourquoi les erreurs doivent-elles être gérées à la frontière où l'on peut agir sur elles, plutôt qu'avalées ?",
+    "options": [
+      "Les blocs catch vides journalisent toujours automatiquement",
+      "Ignorer silencieusement les échecs masque des bugs et laisse un état incohérent",
+      "Les erreurs avalées ne peuvent pas être relancées ensuite",
+      "Node désactive les blocs catch vides en mode strict"
+    ],
+    "correctIndex": 1,
+    "explanation": "Intercepter et ignorer une erreur écarte des informations de diagnostic et peut laisser un état partiel, tandis que la gérer ou la relancer préserve le signal d'échec.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "Que fait Error.captureStackTrace qu'un simple throw ne fait pas ?",
+    "options": [
+      "Il supprime la pile de l'erreur",
+      "Il convertit l'erreur en un rejet de promesse",
+      "Il capture une trace de pile sur un objet arbitraire sans lever d'erreur",
+      "Il retarde le throw jusqu'au tick suivant"
+    ],
+    "correctIndex": 2,
+    "explanation": "captureStackTrace attache une pile formatée à n'importe quel objet, utile pour des types d'erreurs personnalisés qui veulent des traces de qualité V8 sans sémantique de valeur.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "Quand un bloc finally doit-il relancer ou renvoyer ?",
+    "options": [
+      "Toujours, pour garantir l'exécution du nettoyage",
+      "Uniquement dans les fonctions async",
+      "Jamais, car finally ne peut pas contenir d'instructions return",
+      "Rarement, car un return dans finally écrase tout return ou exception en attente de try"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un return ou un throw dans finally remplace le résultat d'origine, ce qui peut avaler silencieusement des erreurs, donc finally ne devrait généralement que nettoyer.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue une RangeError d'une TypeError en JavaScript ?",
+    "options": [
+      "RangeError concerne des valeurs hors d'une plage autorisée, TypeError des types ou opérations invalides",
+      "RangeError ne survient que dans les boucles",
+      "TypeError est levée exclusivement par le moteur",
+      "Ce sont deux noms identiques pour la même classe"
+    ],
+    "correctIndex": 0,
+    "explanation": "RangeError signale des problèmes de bornes numériques comme des longueurs de tableau invalides, tandis que TypeError signale des opérations appliquées à des types inadaptés.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "Pourquoi préférer vérifier err.code plutôt que de faire correspondre le texte de err.message ?",
+    "options": [
+      "Les codes sont plus courts à taper",
+      "Les messages sont localisés et peuvent changer entre versions, les codes sont des identifiants stables",
+      "Les messages ne sont pas disponibles sur les objets Error",
+      "Seuls les codes survivent à la sérialisation en JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les erreurs système exposent des codes stables comme ENOENT pour un traitement programmatique, tandis que les messages lisibles par un humain peuvent être reformulés à chaque version.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling",
+      "fs"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "Quel est le risque d'un gestionnaire process.on(\"uncaughtException\") qui se contente de journaliser et de continuer ?",
+    "options": [
+      "Aucun, le processus redémarre automatiquement",
+      "Le gestionnaire ne peut s'exécuter qu'une fois",
+      "L'exécution reprend au milieu d'une opération avec un état en mémoire possiblement corrompu",
+      "Node convertit l'exception en une promesse rejetée"
+    ],
+    "correctIndex": 2,
+    "explanation": "La documentation recommande de traiter uncaughtException comme un dernier recours : journaliser, nettoyer et quitter, car des invariants peuvent déjà être violés lorsque le gestionnaire s'exécute.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling",
+      "process"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "Comment le fait de lever une valeur non-Error affecte-t-il les blocs catch ?",
+    "options": [
+      "JavaScript l'enveloppe automatiquement dans une Error",
+      "Les throws de primitives sont ignorés",
+      "Seules les instances d'Error peuvent être interceptées",
+      "catch reçoit la valeur levée telle quelle, donc les gestionnaires ne peuvent pas supposer que .message ou .stack existent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Toute valeur peut être levée, donc des gestionnaires défensifs vérifient instanceof Error avant de lire des propriétés qu'un throw de chaîne ou de nombre n'aurait pas.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "Que doit faire une API avec une erreur qu'elle ne peut pas gérer utilement en local ?",
+    "options": [
+      "La propager à l'appelant avec du contexte ajouté si approprié",
+      "L'avaler et renvoyer une valeur par défaut",
+      "La journaliser et renvoyer undefined silencieusement",
+      "La convertir en une promesse résolue"
+    ],
+    "correctIndex": 0,
+    "explanation": "Propager les erreurs vers une couche qui sait récupérer, signaler ou abandonner maintient les échecs visibles et évite de prétendre qu'une opération échouée a réussi.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "Pourquoi les traces de pile peuvent-elles coûter cher dans des chemins d'erreur fréquents ?",
+    "options": [
+      "Les erreurs déclenchent toujours une pause de ramasse-miettes",
+      "Le formatage de la pile est paresseux jusqu'à son accès dans V8, mais capturer des piles profondes coûte quand même du temps et de la mémoire",
+      "Les traces de pile sont copiées sur disque à chaque throw",
+      "Intercepter une erreur désactive la boucle d'événements"
+    ],
+    "correctIndex": 1,
+    "explanation": "V8 capture les cadres de pile au moment du throw, donc lever fréquemment dans des boucles serrées ajoute une surcharge ; utiliser des codes ou des retours sentinelles peut coûter moins cher pour des échecs attendus.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling",
+      "performance"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "Que permet l'ajout de --inspect à la commande node ?",
+    "options": [
+      "Il active le mode strict pour tous les modules",
+      "Il affiche l'AST du fichier d'entrée",
+      "Il ouvre le protocole V8 Inspector pour qu'un débogueur puisse s'y attacher via WebSocket",
+      "Il active le mode watch du test runner intégré"
+    ],
+    "correctIndex": 2,
+    "explanation": "--inspect démarre l'inspecteur sur 127.0.0.1:9229 sans mettre en pause, permettant à DevTools ou à un IDE de placer des points d'arrêt dans du code en cours d'exécution.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Comment node --trace-warnings aide-t-il au débogage ?",
+    "options": [
+      "Il supprime toutes les sorties de dépréciation",
+      "Il convertit automatiquement les avertissements en exceptions levées",
+      "Il enregistre les avertissements dans un instantané de tas",
+      "Il affiche une trace de pile chaque fois qu'un avertissement de processus est émis"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des avertissements comme les dépréciations ou les avis de nombre maximal d'écouteurs gagnent des traces de pile avec --trace-warnings, révélant quel site d'appel les a produits.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "process"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "Que fait la variable d'environnement NODE_DEBUG ?",
+    "options": [
+      "Elle active la sortie de débogage des internes de Node pour les modules listés, écrite sur stderr",
+      "Elle force chaque module en mode strict",
+      "Elle démarre automatiquement un débogueur distant",
+      "Elle désactive console.log globalement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Définir NODE_DEBUG=http,fs fait apparaître des diagnostics internes libuv et du cœur pour ces sous-systèmes, ce qui est précieux pour isoler des fautes au niveau du runtime.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "Pourquoi inspecter les journaux réseau ou GC avant de supposer que la logique applicative est fautive pour un serveur lent ?",
+    "options": [
+      "Le code applicatif n'est jamais le goulot d'étranglement en Node.js",
+      "Des facteurs externes comme le lag de la boucle d'événements et les pauses GC imitent des bugs logiques tout en exigeant des correctifs différents",
+      "Les instantanés de tas ne peuvent pas être ouverts sans navigateur",
+      "Les journaux pointent toujours vers la première ligne du fichier d'entrée"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les histogrammes de délai de la boucle d'événements et les profils de tas distinguent saturation CPU, pression mémoire et attentes E/S, guidant le choix entre optimiser le code, ajouter des workers ou passer à l'échelle.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "performance"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "À quoi sert une condition de point d'arrêt ?",
+    "options": [
+      "Elle supprime le point d'arrêt après le premier hit",
+      "Elle force le processus à quitter au hit",
+      "Elle met en pause uniquement lorsqu'une expression surveillée s'évalue à une valeur truthy à cet endroit",
+      "Elle convertit automatiquement le point d'arrêt en logpoint"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les points d'arrêt conditionnels évitent des milliers de pauses dans une boucle et ne se déclenchent que pour l'itération où l'état interne correspond réellement au bug.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "Que fait le pas par-dessus un appel de fonction dans un débogueur ?",
+    "options": [
+      "Il met en pause dans l'appelé à sa première ligne",
+      "Il retire la fonction de la pile d'appels",
+      "Il redémarre le processus",
+      "Il exécute l'appel jusqu'à son terme sans entrer dans son corps"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le pas par-dessus exécute la fonction appelée sans s'y arrêter, ce qui est idéal lorsque le bug se trouve dans l'appelant plutôt que dans l'appelé.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "Pourquoi inspecter les variables de fermeture dans un débogueur est-il parfois nécessaire ?",
+    "options": [
+      "Les variables lexicales capturées par des callbacks ne peuvent pas être lues depuis le seul texte source",
+      "Les fermetures sont invisibles pour tous les débogueurs par conception",
+      "Les portées du débogueur ne montrent que les variables globales",
+      "L'état de fermeture est stocké dans un fichier d'instantané de tas séparé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lorsqu'un callback se comporte mal, ses variables capturées expliquent l'échec, et la vue de portée du débogueur les expose alors qu'elles ne sont pas accessibles depuis la source.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "Que produit node --cpu-prof ?",
+    "options": [
+      "Un instantané de tas des objets retenus",
+      "Un fichier JSON .cpuprofile décrivant l'activité de pile échantillonnée",
+      "Un journal texte de chaque appel de fonction",
+      "Une trace des seules requêtes libuv natives"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le profileur CPU intégré échantillonne les piles périodiquement, permettant de trouver les fonctions chaudes dans DevTools sans outillage externe.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "performance"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Quelle est la première étape utile lorsqu'un processus Node.js commence à consommer une mémoire toujours croissante ?",
+    "options": [
+      "Augmenter immédiatement la limite de tas",
+      "Redémarrer aveuglément le processus chaque minute",
+      "Capturer des instantanés de tas dans le temps et comparer les objets retenus",
+      "Désactiver le ramasse-miettes avec un flag"
+    ],
+    "correctIndex": 2,
+    "explanation": "Comparer des instantanés révèle quels objets s'accumulent et qui les retient, transformant un vague symptôme de fuite en un chemin de rétention concret.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "En quoi un logpoint diffère-t-il d'un point d'arrêt ?",
+    "options": [
+      "Les logpoints mettent l'exécution en pause, les points d'arrêt ne font que journaliser",
+      "Les logpoints ne peuvent pas évaluer d'expressions",
+      "Les logpoints ne sont disponibles que dans les navigateurs",
+      "Les logpoints affichent un message sans mettre l'exécution en pause"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les logpoints émettent des valeurs formatées à un endroit sans arrêter le programme, préservant le timing tout en traçant l'état.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "logging"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "Que contrôle la forme tableau du replacer de JSON.stringify ?",
+    "options": [
+      "Quels noms de propriétés sont inclus, dans l'ordre listé",
+      "La largeur d'indentation des objets imbriqués",
+      "Si les clés sont triées alphabétiquement",
+      "La précision numérique des nombres sérialisés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Passer un tableau de noms de propriétés met ces propriétés en whitelist (de façon récursive) et les ordonne comme listed, un moyen pratique d'alléger des payloads.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "Que fait JSON.stringify avec une valeur BigInt ?",
+    "options": [
+      "Il la convertit automatiquement en chaîne",
+      "Il lève une TypeError",
+      "Il la sérialise comme un nombre JSON",
+      "Il l'omet comme undefined dans les objets"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON n'a pas de représentation BigInt, donc stringify lève une TypeError ; les API doivent convertir explicitement les BigInt en chaînes ou en nombres.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "Comment JSON.stringify traite-t-il les méthodes toJSON des objets ?",
+    "options": [
+      "Il les ignore et énumère les propriétés propres",
+      "Il lève une erreur à moins que toJSON ne soit absent",
+      "Il appelle toJSON(key) et sérialise la valeur renvoyée",
+      "Il traite toJSON comme une propriété ordinaire à inclure"
+    ],
+    "correctIndex": 2,
+    "explanation": "Si un objet définit toJSON, stringify lui délègue la sérialisation, ce qui explique comment Date produit sa chaîne ISO.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "Quel comportement du reviver de JSON.parse est souvent utilisé pour revivifier des chaînes de dates ISO ?",
+    "options": [
+      "Les revivers ne peuvent pas changer le type d'une valeur",
+      "Supprimer les clés qui ressemblent à des dates",
+      "Envelopper les nombres dans des chaînes",
+      "Renvoyer new Date(value) pour les clés dont la valeur correspond à un motif ISO"
+    ],
+    "correctIndex": 3,
+    "explanation": "JSON n'ayant pas de type date, un reviver qui convertit les chaînes correspondantes en objets Date restaure des types riches après l'analyse.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "Que deviennent NaN et Infinity lorsqu'ils sont passés à JSON.stringify ?",
+    "options": [
+      "Ils se sérialisent en null",
+      "Ils deviennent les chaînes \"NaN\" et \"Infinity\"",
+      "Ils provoquent une TypeError",
+      "Ils sont omis des objets et deviennent null dans les tableaux"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les nombres JSON doivent être finis, donc stringify mappe NaN et les infinis vers null, ce qui peut surprendre des API qui attendent des allers-retours numériques.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "Pourquoi JSON.parse rejette-t-il les virgules finales et les chaînes à guillemets simples ?",
+    "options": [
+      "Ils ne sont valides qu'en mode strict",
+      "La grammaire JSON n'autorise que les chaînes à guillemets doubles et aucune virgule finale",
+      "Node les ajoute automatiquement lors de l'analyse",
+      "Seul le reviver peut les autoriser"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON est un sous-ensemble strict de la syntaxe littérale JavaScript ; s'en écarter produit une SyntaxError, contrairement aux littéraux d'objet JavaScript permissifs.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "Qu'affecte l'argument space de JSON.stringify ?",
+    "options": [
+      "Il rogne les espaces des valeurs chaînes",
+      "Il remplace les espaces à l'intérieur des clés",
+      "Il s'agit de l'indentation (un nombre d'espaces ou une chaîne) pour le pretty-printing",
+      "Il ajoute un saut de ligne final à chaque ligne"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le troisième argument indente les niveaux imbriqués pour une sortie lisible ; il ne modifie pas les valeurs chaînes encodées elles-mêmes.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "Comment JSON.stringify gère-t-il par défaut un graphe d'objets circulaire ?",
+    "options": [
+      "Il remplace les cycles par null",
+      "Il sérialise le cycle une fois et s'arrête",
+      "Il ignore les propriétés qui ferment un cycle",
+      "Il lève une TypeError à propos de la structure circulaire"
+    ],
+    "correctIndex": 3,
+    "explanation": "JSON est un format d'arbre, donc un objet auto-référencé ne peut pas être représenté et stringify lève une erreur au lieu de boucler indéfiniment.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "Quelle affirmation sur les clés dupliquées dans un texte JSON est vraie ?",
+    "options": [
+      "La dernière occurrence l'emporte lors de l'analyse en objet",
+      "JSON.parse lève une erreur sur les duplicatas",
+      "Tous les duplicatas sont fusionnés en un tableau",
+      "Les duplicatas sont préservés comme des propriétés séparées"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'analyse construit un objet simple, donc une clé répétée écrase simplement la valeur précédente, écartant silencieusement la première.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "Que réalise un reviver renvoyant undefined pendant JSON.parse ?",
+    "options": [
+      "Il remplace la valeur par null",
+      "Il supprime cette propriété de l'objet résultant",
+      "Il interromp l'analyse avec une exception",
+      "Il redémarre l'analyse depuis la racine"
+    ],
+    "correctIndex": 1,
+    "explanation": "Renvoyer undefined depuis un reviver supprime la clé (ou rend chaque emplacement de tableau conceptuellement absent), un moyen d'élaguer des structures analysées. ",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "En quoi un export nommé d'un module ES diffère-t-il d'un export par défaut à l'importation ?",
+    "options": [
+      "Les imports nommés doivent correspondre exactement au nom exporté, l'import par défaut peut utiliser n'importe quel nom local",
+      "Les exports nommés sont chargés paresseusement, les exports par défaut avidement",
+      "Les imports nommés exigent des accolades dans la syntaxe, pas les imports par défaut",
+      "Les exports par défaut ne peuvent pas être réexportés"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le style de déclaration signale l'intention : plusieurs valeurs nommées utilisent des accolades, tandis que l'unique export par défaut s'attache sans faire correspondre un nom.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "Que réalise la réexportation avec export ... from dans un autre module ?",
+    "options": [
+      "Elle copie le fichier du module",
+      "Elle évalue le module cible deux fois",
+      "Elle masque le module d'origine au chargeur",
+      "Elle fait exposer par le module courant des liaisons provenant d'ailleurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les modules barrel réexportent des liaisons sélectionnées afin que les consommateurs importent depuis une surface publique unique pendant que les implémentations restent organisées en interne.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "Pourquoi l'affectation à une liaison importée dans un module ES peut-elle échouer en code module strict ?",
+    "options": [
+      "Les liaisons importées sont des vues en lecture seule des valeurs vivantes de l'exporteur",
+      "Les modules interdisent toutes les affectations",
+      "Le chargeur photographie les imports à l'analyse en constantes",
+      "Les affectations ne sont autorisées qu'à l'intérieur des fonctions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les imports sont vivants mais immuables depuis le côté importateur ; seul le module exporteur peut réaffecter ses propres liaisons.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsque deux modules ES s'importent mutuellement ?",
+    "options": [
+      "Le chargeur rejette tous les imports circulaires",
+      "Les liaisons peuvent se trouver dans la zone morte temporelle si on y accède pendant l'évaluation initiale",
+      "L'ordre d'évaluation est alphabétique par nom de fichier",
+      "Chaque module obtient une copie séparée des exports de l'autre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cycles sont autorisés en ESM, mais du code qui s'exécute pendant l'initialisation du module peut toucher des liaisons pas encore initialisées et lever une erreur.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "Que fournit import.meta.dirname dans du code ESM Node.js récent ?",
+    "options": [
+      "Le protocole de l'URL du module",
+      "Une promesse se résolvant vers l'équivalent de __dirname",
+      "Le chemin du répertoire du fichier du module courant",
+      "Le nom du package.json le plus proche"
+    ],
+    "correctIndex": 2,
+    "explanation": "import.meta.dirname est le remplacement moderne permettant de dériver des chemins depuis import.meta.url avec fileURLToPath plus dirname.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules",
+      "path"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "Pourquoi les imports ESM Node.js de fichiers relatifs doivent-ils généralement inclure l'extension .js ?",
+    "options": [
+      "Les extensions ne sont requises que sous Windows",
+      "Le chargeur retire les extensions pour le cache",
+      "Les bundlers rejetteraient les imports sans extension dans les navigateurs uniquement",
+      "La résolution ESM est exacte et n'ajoute pas automatiquement d'extensions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Contrairement au sondage CommonJS, l'ESM traite le spécifieur comme le chemin complet, donc un fichier relatif util.js ou une cible d'index de répertoire doit être épelé explicitement.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules",
+      "node-modules"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "Que lie un import namespace (import * as ns) ?",
+    "options": [
+      "Un objet namespace de module immuable exposant les liaisons du module",
+      "Une copie mutable en objet simple de tous les exports",
+      "L'export par défaut sous un nom généré",
+      "Une fonction qui charge le module à la demande"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les imports namespace regroupent chaque export nommé (et default comme .default) dans un objet dont les propriétés reflètent les liaisons vivantes.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "En quoi import() dynamique diffère-t-il d'une déclaration d'import statique ?",
+    "options": [
+      "L'import dynamique est synchrone et renvoie directement le namespace",
+      "L'import dynamique peut utiliser un spécifieur calculé et renvoie une promesse",
+      "Les imports statiques peuvent aussi être des expressions conditionnelles",
+      "L'import dynamique n'est autorisé que dans les navigateurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "import() étant une expression, les spécifieurs peuvent être construits à l'exécution et le chargement peut être différé, contrairement aux déclarations statiques hissées.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "Que permet d'observer la nature de liaison vivante des exports ESM à un importateur ?",
+    "options": [
+      "Uniquement la valeur initiale à l'import, gelée pour toujours",
+      "Les locales de l'exporteur jamais exportées",
+      "Une réaffectation dans l'exporteur est visible via le nom importé",
+      "Les mutations d'une variable compteur en fermeture non exportée"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les importateurs référencent la liaison de l'exporteur elle-même, donc les mises à jour d'un let exporté se propagent, contrairement aux copies de valeurs CommonJS pour les primitives.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Pourquoi le chargeur ESM évite-t-il d'évaluer un module plus d'une fois ?",
+    "options": [
+      "L'évaluation est mise en cache dans package.json",
+      "Seul le module d'entrée peut contenir de l'état",
+      "Les imports statiques copient l'état du module par importateur",
+      "Les modules sont indexés par URL résolue, de sorte que les réimports réutilisent la même instance et le même état"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sémantique singleton-par-URL signifie que tous les importateurs partagent l'état du module, ce qui explique pourquoi un compteur de niveau module s'incrémente globalement entre importateurs.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "Quels arguments wrapper Node.js place-t-il autour de chaque fichier de module CommonJS ?",
+    "options": [
+      "(exports, require, module, __filename, __dirname)",
+      "(global, process, Buffer)",
+      "(import.meta, exports, require)",
+      "(module, dirname, filename)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les fichiers CommonJS s'exécutent dans un wrapper de fonction fournissant ces cinq locales, ce qui explique pourquoi require, module et __dirname apparaissent sans imports.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "Pourquoi modifier exports fonctionne-t-il alors que le réaffecter échoue ?",
+    "options": [
+      "require clone l'objet exports à chaque appel",
+      "exports commence comme une référence vers module.exports, donc les changements de propriétés sont vus par les importateurs mais pas la réaffectation de la locale",
+      "Object.freeze est appliqué à module.exports après le chargement",
+      "Le wrapper réaffecte module.exports depuis exports à chaque tick"
+    ],
+    "correctIndex": 1,
+    "explanation": "module.exports est la valeur faisant foi renvoyée par require ; exports n'est qu'un alias jusqu'à ce que quelqu'un le réaffecte, cassant l'alias.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "Que permet à un programme de faire require.cache ?",
+    "options": [
+      "Désactiver le cache de modules pour la sécurité",
+      "Stocker des réponses HTTP entre processus",
+      "Inspecter ou évincer des modules chargés indexés par nom de fichier résolu",
+      "Persister automatiquement les modules sur disque"
+    ],
+    "correctIndex": 2,
+    "explanation": "Supprimer une entrée require.cache force le require suivant à réévaluer le fichier, astuce utilisée dans les tests et l'outillage de hot-reload.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "Comment CommonJS gère-t-il un require circulaire entre deux modules ?",
+    "options": [
+      "Il lève ERR_MODULE_NOT_FOUND",
+      "Il charge les deux fichiers deux fois en parallèle",
+      "Il réordonne les fichiers alphabétiquement pour casser le cycle",
+      "Il renvoie le module.exports partiellement rempli du module en cours"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'entrée de cache est créée avant la fin de l'évaluation, donc un cycle reçoit des exports incomplets, ce qui explique pourquoi l'ordre de chargement compte dans les graphes CommonJS cycliques.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "Que contient module.filename dans un module CommonJS ?",
+    "options": [
+      "Le nom de fichier absolu entièrement résolu du module",
+      "Uniquement le nom de base sans répertoires",
+      "Le point d'entrée choisi par le champ main de package.json",
+      "Une chaîne d'URL de fichier"
+    ],
+    "correctIndex": 0,
+    "explanation": "module.filename est le chemin résolu utilisé comme clé de cache, tandis que __filename dans le wrapper porte la même valeur comme locale.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "Pourquoi un module CommonJS peut-il exporter directement une fonction ?",
+    "options": [
+      "Les exports ne peuvent être que des objets simples",
+      "Parce que module.exports peut être n'importe quelle valeur, y compris une fonction ou une classe",
+      "require convertit automatiquement les objets en valeurs appelables",
+      "Seules les fonctions fléchées peuvent être exportées ainsi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Affecter module.exports = fn remplace toute la valeur exportée, donc require renvoie le callable lui-même plutôt qu'un sac de propriétés.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "Que devient l'identité de module.exports lorsque exports.foo est défini avant le remplacement de module.exports ?",
+    "options": [
+      "Le remplacement hérite automatiquement de foo",
+      "foo est reporté car les deux référencent un même objet pour toujours",
+      "Remplacer module.exports écarte les propriétés exports précédentes",
+      "Node les fusionne au moment du require"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une fois que module.exports pointe vers un nouvel objet, l'objet exports précédent (avec foo) est orphelin et les importateurs ne voient que le remplacement.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "Comment le champ \"exports\" interagit-il avec un require d'un sous-chemin de paquet non listé ?",
+    "options": [
+      "Node revient à chercher node_modules vers le haut",
+      "Les sous-chemins ne chargent que des fichiers .cjs",
+      "Le champ main prend silencieusement le relai",
+      "Il est bloqué pour les paquets encapsulés, les imports profonds lèvent ERR_PACKAGE_PATH_NOT_EXPORTED"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une carte exports est une whitelist des sous-chemins publics ; les chemins profonds non listés sont des violations d'encapsulation plutôt que des échecs de résolution à sonder.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs",
+      "package-json"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "Pourquoi __dirname est-il indisponible dans un module ES pur ?",
+    "options": [
+      "Le wrapper ESM n'injecte pas les locales CommonJS comme __dirname et require",
+      "Les modules ES s'exécutent dans des navigateurs où les répertoires n'existent pas",
+      "Node a retiré __dirname dans la version 20",
+      "__dirname est réservé aux fichiers TypeScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "La portée ESM n'a pas de locales wrapper, donc les chemins se dérivent depuis import.meta.url, et require nécessite createRequire si l'interopérabilité est souhaitée.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "Que renvoie require.resolve par rapport à require ?",
+    "options": [
+      "La valeur module.exports",
+      "La chaîne du nom de fichier résolu sans exécuter le module",
+      "Une promesse pour le nom de fichier",
+      "Le contenu du package.json le plus proche"
+    ],
+    "correctIndex": 1,
+    "explanation": "require.resolve effectue uniquement la résolution, ce qui est utile pour localiser des fichiers dont une API a besoin comme chemins plutôt que comme valeurs.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs",
+      "node-modules"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "Que empêche le champ \"private\": true dans package.json ?",
+    "options": [
+      "L'installation du paquet comme dépendance",
+      "La lecture du fichier par les scripts npm",
+      "La publication accidentelle du paquet vers un registre",
+      "L'utilisation du nom du paquet comme nom scopé"
+    ],
+    "correctIndex": 2,
+    "explanation": "Marquer un paquet comme privé fait refuser son téléversement par npm publish, protégeant les applications internes d'une publication accidentelle.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "npm"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "Que communique le champ \"engines\" dans package.json ?",
+    "options": [
+      "La configuration du bundler pour les builds de production",
+      "Le framework de test à exécuter",
+      "Les points d'entrée pour chaque environnement",
+      "Les plages de versions Node.js et npm prises en charge pour le paquet"
+    ],
+    "correctIndex": 3,
+    "explanation": "engines déclare la compatibilité runtime afin que les outils et la CI puissent avertir lorsque la version de Node.js installée sort de la plage prise en charge.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Que permettent les exports conditionnels dans package.json ?",
+    "options": [
+      "Des points d'entrée différents selon des conditions comme import, require ou node",
+      "Des exports qui expirent après un délai",
+      "Un chargement paresseux uniquement en développement",
+      "Des exports conditionnés par des variables d'environnement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les conditions permettent à un même paquet de servir des importateurs ESM, des appelants require CommonJS et des builds navigateur depuis la même carte exports.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "Vers quoi pointent généralement la condition \"types\" ou le champ \"types\" ?",
+    "options": [
+      "Le fichier d'entrée JavaScript compilé",
+      "Les fichiers de déclaration TypeScript décrivant l'API publique",
+      "Le bundle CSS des paquets isomorphes",
+      "Une liste de fichiers de test"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les points d'entrée de déclaration permettent aux consommateurs TypeScript de vérifier les types par rapport à un paquet sans lire ses fichiers d'implémentation.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsque \"type\": \"commonjs\" est défini explicitement ?",
+    "options": [
+      "Tous les fichiers y compris .mjs deviennent CommonJS",
+      "Le paquet ne peut pas être requis depuis l'ESM",
+      ".js devient par défaut CommonJS et .mjs reste ESM",
+      "Node ignore complètement le package.json le plus proche"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le champ type définit l'interprétation par défaut des fichiers .js dans la portée de ce paquet, tandis que les extensions explicites .mjs et .cjs l'emportent toujours.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "commonjs"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Que font des entrées de scripts npm comme \"prestart\" lors de l'exécution de npm start ?",
+    "options": [
+      "Elles ne s'exécutent qu'en environnements CI",
+      "Elles remplacent entièrement le script start",
+      "Elles sont exécutées en parallèle avec start",
+      "Elles s'exécutent automatiquement avant le script nommé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les hooks pre/post du cycle de vie npm enveloppent les commandes correspondantes, donc prestart peut construire des assets avant le lancement de l'application elle-même.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "npm"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Pourquoi une application doit-elle épingler des versions exactes dans package-lock.json plutôt que d'éditer les plages à la main ?",
+    "options": [
+      "Les plages sont ignorées par npm ci, les versions résolues verrouillées garantissent des installations reproductibles",
+      "Les lockfiles stockent le code source pour des builds hors ligne",
+      "Les éditions manuelles accélèrent les installations",
+      "Les lockfiles remplacent package.json à l'exécution"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le lockfile enregistre l'arbre résolu exact, de sorte que npm ci installe des bits identiques partout au lieu de re-résoudre les plages à chaque fois.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "npm"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "Que définit le champ \"bin\" ?",
+    "options": [
+      "Les assets binaires bundlés dans le tarball",
+      "Les fichiers exécutables exposés comme commandes lorsque le paquet est installé",
+      "Le port par défaut des serveurs",
+      "Une liste d'addons natifs à compiler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les entrées de bin sont liées dans node_modules/.bin (ou globalement) comme des commandes exécutables pointant vers les fichiers déclarés.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "Quel est le rôle de la whitelist \"files\" dans package.json ?",
+    "options": [
+      "Elle liste les fichiers que le test runner peut ouvrir",
+      "Elle restreint require à ces fichiers à l'exécution",
+      "Elle détermine quels fichiers npm pack inclut dans le tarball publié",
+      "Elle définit le chemin de recherche de résolution de modules"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une whitelist files maintient des tarballs publiés légers et exclut tests, sources et fichiers locaux de ce que les consommateurs téléchargent.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "npm"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "Que signale une déclaration \"sideEffects\": false aux bundlers ?",
+    "options": [
+      "Le paquet n'a aucune dépendance runtime",
+      "Le paquet peut être exécuté sans danger dans un navigateur",
+      "Les fonctions du paquet sont pures uniquement",
+      "L'importer peut être tree-shaké car son évaluation n'a aucun effet de bord observable"
+    ],
+    "correctIndex": 3,
+    "explanation": "Déclarer des modules sans effets de bord permet aux bundlers d'éliminer sans danger les imports inutilisés, réduisant la taille des applications sans changer leur comportement.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "Que garantit npm ci que npm install ne garantit pas ?",
+    "options": [
+      "Il supprime node_modules et installe exactement depuis package-lock.json sans le mettre à jour",
+      "Il ignore automatiquement les devDependencies",
+      "Il publie le paquet après l'installation",
+      "Il ignore le lockfile lorsqu'il est désynchronisé"
+    ],
+    "correctIndex": 0,
+    "explanation": "npm ci est destiné aux installations propres de CI : il échoue bruyamment en cas de dérive du lockfile au lieu de le réécrire silencieusement.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "Que change l'installation d'un paquet avec --save-dev ?",
+    "options": [
+      "Il télécharge un build de développement au lieu de la release",
+      "Il enregistre la dépendance sous devDependencies pour un outillage de développement uniquement",
+      "Il empêche le paquet d'être requis à l'exécution",
+      "Il l'installe globalement pour l'utilisateur courant"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les dépendances de développement prennent en charge tests, bundlers et linters ; les installations de production avec --omit=dev les ignorent, gardant des images runtime légères.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "package-json"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "Pour une plage caret ^0.2.3, quelle version reste dans les règles caret du semver ?",
+    "options": [
+      "0.9.0",
+      "1.2.3",
+      "0.2.9",
+      "0.3.0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Avant 1.0.0, le caret épinglé la composante non nulle la plus à gauche, donc ^0.2.3 n'autorise que des changements de patch et rejette les bumps mineurs comme 0.3.0.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "Que signale principalement npm audit ?",
+    "options": [
+      "Les dépendances inutilisées dans node_modules",
+      "Le formatage obsolète de package.json",
+      "Les licences dupliquées entre paquets",
+      "Les vulnérabilités connues dans l'arbre de dépendances installé avec des conseils de correction"
+    ],
+    "correctIndex": 3,
+    "explanation": "Audit vérifie les versions installées par rapport à des bases d'avis, distinguant les correctifs runtime des constats de développement uniquement afin que les équipes priorisent.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "security"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "Pourquoi npm prune supprime-t-il les paquets superflus ?",
+    "options": [
+      "Il supprime les paquets non listés dans package.json afin que l'arbre corresponde aux dépendances déclarées",
+      "Il supprime les fichiers de plus d'un mois",
+      "Il compresse node_modules en un tarball",
+      "Il désinstalle chaque devDependency"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'élagage réconcilie l'arbre physique avec le manifeste après des installations manuelles ou des changements de branche, évitant les dépendances fantômes.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Qu'empêche une version exacte épinglée comme \"1.2.3\" (sans opérateur) ?",
+    "options": [
+      "L'utilisation du paquet sur d'autres plateformes",
+      "L'installation de toute autre version patch que 1.2.3",
+      "La génération du lockfile",
+      "Les mises à jour depuis le registre pendant ci"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les versions nues sont des exigences exactes, utiles pour des déploiements reproductibles d'applications quoique restrictives pour des bibliothèques.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "Que fait npm pack ?",
+    "options": [
+      "Il compresse node_modules pour le cache",
+      "Il valide le paquet auprès du registre",
+      "Il bundle le projet en un tarball respectant le champ files, sans publier",
+      "Il installe le paquet globalement depuis les sources"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pack prévisualise exactement ce que publish téléverserait, permettant aux mainteneurs de vérifier le contenu du tarball avant la release.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "package-json"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "Pourquoi les bibliothèques préfèrent-elles les plages caret alors que les applications préfèrent souvent des installations épinglées par lockfile ?",
+    "options": [
+      "Les bibliothèques doivent éviter les lockfiles par spécification",
+      "Les applications ignorent complètement les plages à l'exécution",
+      "Les lockfiles ne peuvent pas être committés en gestion de versions",
+      "Les plages flottent pour les consommateurs de bibliothèques, tandis que les lockfiles gèlent l'arbre exact testé pour les apps"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une bibliothèque fournit une plage et chaque consommateur la résout, tandis qu'une application déployée doit reproduire l'arbre exact avec lequel elle a été testée.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "deployment"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Qu'autorise une plage tilde ~1.2.3 ?",
+    "options": [
+      "Uniquement les changements patch 1.2.x",
+      "Les versions mineures 1.3.0 et suivantes",
+      "Toute version inférieure à 1.2.3",
+      "Exactement 1.2.3 sans variation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le tilde autorise des mises à jour au niveau patch dans la version mineure spécifiée, un juste milieu entre épinglages exacts et flexibilité caret.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "Quel est le rôle des scripts de cycle de vie comme preinstall lors des installations npm ?",
+    "options": [
+      "Ils sont purement informatifs et ne s'exécutent jamais",
+      "Ils exécutent des commandes arbitraires fournies par les dépendances pendant l'installation",
+      "Ils ne s'exécutent que lors de la publication",
+      "Ils remplacent les champs de package.json"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les scripts de cycle de vie des dépendances s'exécutent pendant l'installation, ce qui explique pourquoi les installations doivent provenir de sources de confiance et pourquoi --ignore-scripts existe.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "security"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "Comment Node.js résout-il un nom de paquet qui est à la fois un alias de module principal et installé dans node_modules ?",
+    "options": [
+      "node_modules l'emporte toujours sur les modules principaux",
+      "La résolution échoue avec une erreur d'ambiguïté",
+      "Les modules principaux ont priorité pour des noms comme fs ou path, y compris les formes préfixées par node:",
+      "Le champ type du package.json le plus proche décide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les modules intégrés sont vérifiés avant la recherche dans le système de fichiers, tandis que le préfixe node: cible sans ambiguïté un module principal même dans des graphes mixtes.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "globals"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "Que signifie une dépendance liée par symlink sous node_modules pour la résolution ?",
+    "options": [
+      "Elle est copiée octet par octet à l'installation",
+      "La liaison désactive l'encapsulation des exports",
+      "Les symlinks ne se résolvent qu'en ESM",
+      "Les chemins réels sont généralement préservés par défaut, la déduplication suit l'emplacement réel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avec --preserve-symlinks désactivé (le défaut), Node résout les chemins réels, donc les paquets de workspace liés partagent les fichiers résolus comme des paquets installés.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "Pourquoi la publication de modules Node API peut-elle tirer parti du protocole node: dans les spécificateurs ?",
+    "options": [
+      "Il garantit qu'un module principal est choisi plutôt qu'un paquet utilisateur de même nom",
+      "Il raccourcit les URL dans les traces de pile",
+      "Il marque les imports comme externes pour les bundlers",
+      "Il force le chargement paresseux du module"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le préfixe node: supprime l'ambiguïté entre un module intégré et un paquet tiers du même nom lors de la résolution en aval.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "Quel est le but d'une surface d'API publique stable lors de la publication d'un module Node ?",
+    "options": [
+      "Les fichiers internes sont supprimés du tarball",
+      "Les consommateurs importent via des points d'entrée documentés plutôt que des chemins de fichiers internes",
+      "Les maps exports deviennent inutiles",
+      "Les plages de versions cessent d'avoir de l'importance"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une surface sélectionnée (souvent via exports) permet aux mainteneurs de refactoriser l'intérieur sans casser les consommateurs qui évitaient les imports profonds.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "package-json"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "Comment Node trouve-t-il le package.json le plus proche déterminant le type pour un fichier .js ?",
+    "options": [
+      "Il n'utilise que le package.json à la racine du projet",
+      "Il ne vérifie que le répertoire du fichier d'entrée",
+      "Il lit les package.json en remontant depuis le répertoire du fichier jusqu'à en trouver un",
+      "Il exige une extension .mjs explicite sur chaque fichier ESM"
+    ],
+    "correctIndex": 2,
+    "explanation": "La portée du paquet est déterminée en remontant les répertoires, donc des paquets imbriqués peuvent même mélanger des systèmes de modules dans un même dépôt.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "package-json"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Que risque l'évaluation d'un module via un chemin symlinké sans --preserve-symlinks ?",
+    "options": [
+      "La cible du symlink est copiée dans le cache comme seconde instance",
+      "La résolution lève ERR_PACKAGE_PATH_NOT_EXPORTED",
+      "Seul le module d'entrée peut être symlinké",
+      "Node résout le chemin réel, donc l'identité du module suit le fichier cible"
+    ],
+    "correctIndex": 3,
+    "explanation": "La résolution des chemins réels unifie l'identité des fichiers liés, évitant les singletons en double issus du même module physique.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Pourquoi les outils de monorepo lient-ils les paquets de workspace dans node_modules ?",
+    "options": [
+      "Pour réutiliser une copie résolue unique et mettre à jour les sources liées sans réinstaller",
+      "Pour publier des paquets sans registre",
+      "Pour contourner les règles d'encapsulation exports",
+      "Pour compiler automatiquement les addons natifs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les workspaces liés rendent immédiates les modifications entre paquets tout en exerçant la résolution de paquets et les points d'entrée normaux.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "npm"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "Que se passe-t-il quand un spécificateur nu correspond à un paquet scopé comme @scope/pkg ?",
+    "options": [
+      "Le @ est retiré avant la recherche",
+      "Node cherche un répertoire littéralement nommé @scope/pkg sous node_modules",
+      "Les paquets scopés ne se résolvent que depuis le dossier global",
+      "La résolution exige un chargeur personnalisé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les noms scopés correspondent à node_modules/@scope/pkg, dont les exports ou l'entrée main sont ensuite sélectionnés.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "Pourquoi les modules publiés doivent-ils éviter de dépendre de fichiers hors de leur map exports ?",
+    "options": [
+      "Node supprime les fichiers non listés à l'installation",
+      "Les maps exports ne sont que de la documentation",
+      "Les chemins profonds peuvent être bloqués pour les consommateurs, cassant des imports non documentés après des mises à jour",
+      "Les fichiers non listés se chargent plus lentement"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'encapsulation est un contrat : tout ce qui n'est pas exporté peut changer ou disparaître, donc les consommateurs ne doivent utiliser que les points d'entrée documentés.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "package-json"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "Que propose historiquement la variable d'environnement NODE_PATH ?",
+    "options": [
+      "Le point d'entrée par défaut du script principal",
+      "Un remplacement plus rapide des exports de package.json",
+      "Un moyen de désactiver les modules principaux",
+      "Une liste supplémentaire de répertoires où chercher des modules après la recherche dans node_modules"
+    ],
+    "correctIndex": 3,
+    "explanation": "NODE_PATH ajoute des répertoires de recherche de secours pour les déploiements hérités ; le code moderne préfère des dépendances explicites et la disposition node_modules.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "Quel global est propre à l'enveloppe (wrapper) d'un module CommonJS plutôt qu'un vrai global ?",
+    "options": [
+      "__filename",
+      "globalThis",
+      "Buffer",
+      "setTimeout"
+    ],
+    "correctIndex": 0,
+    "explanation": "__filename et __dirname sont des variables locales de l'enveloppe par module, alors que globalThis, Buffer et les fonctions de temporisateur sont accessibles depuis n'importe quelle portée.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "commonjs"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue globalThis de l'ancien identifiant global ?",
+    "options": [
+      "globalThis est undefined dans les modules",
+      "globalThis est le nom standard, inter-environnements, de l'objet global",
+      "global n'existe que dans les navigateurs",
+      "Ce sont des objets entièrement sans rapport"
+    ],
+    "correctIndex": 1,
+    "explanation": "globalThis est la propriété standard ECMAScript qui contient l'objet global, tandis que global est l'alias propre à Node du même objet.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "Quelle valeur la fonction globale clearInterval accepte-t-elle ?",
+    "options": [
+      "Uniquement un délai numérique en millisecondes",
+      "Un identifiant d'intervalle sous forme de chaîne",
+      "Un objet Timeout renvoyé par setInterval",
+      "Un tableau de temporisateurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les fonctions de temporisateur de Node renvoient des objets Timeout opaques que les fonctions clear correspondantes consomment, contrairement aux navigateurs où des nombres sont renvoyés.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "timers"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "Que permet l'affectation d'une propriété à globalThis ?",
+    "options": [
+      "Elle déclare une variable à portée de module",
+      "Elle fige l'objet global",
+      "Elle est silencieusement ignorée en mode strict au niveau supérieur",
+      "Elle crée une liaison globale véritable, lisible depuis n'importe quel module"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les propriétés de l'objet global sont visibles partout, ce qui est pratique pour les polyfills mais déconseillé pour l'état de l'application.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "Quel global fournit la manipulation de données orientées octets sans import dans Node.js ?",
+    "options": [
+      "Buffer",
+      "URL",
+      "TextEncoder",
+      "queueMicrotask"
+    ],
+    "correctIndex": 0,
+    "explanation": "Buffer est un global propre à Node, sous-classe de Uint8Array, pour les octets bruts, tandis que URL et TextEncoder sont aussi des globals ECMAScript ou standard web présents.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "buffers"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "Pourquoi s'appuyer sur des globals implicites est-il dangereux dans les modules ?",
+    "options": [
+      "Les globals implicites sont toujours figés après leur création",
+      "Affecter des noms non déclarés dans du code de module strict lève une ReferenceError",
+      "Les globals ne peuvent pas contenir de fonctions",
+      "Les globals implicites sont copiés par module"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les modules ES sont stricts par défaut, donc créer des globals par accident échoue bruyamment au lieu de polluer silencieusement un état partagé.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "Que planifie la fonction globale queueMicrotask ?",
+    "options": [
+      "Une macrotâche dans la phase des temporisateurs",
+      "Un callback d'achèvement d'E/S",
+      "Une microtâche qui s'exécute après le code synchrone courant, avant la prochaine macrotâche",
+      "Un message de thread worker"
+    ],
+    "correctIndex": 2,
+    "explanation": "queueMicrotask met en file dans la même file de microtâches que les promesses, ce qui rend l'ordre par rapport aux callbacks .then déterministe.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "Quel couple identifie correctement le fichier du module courant en CommonJS et en ESM ?",
+    "options": [
+      "module.filename dans les deux systèmes",
+      "__dirname en ESM ; import.meta.dirname en CommonJS",
+      "process.argv[1] dans les deux systèmes",
+      "__filename en CommonJS ; import.meta.url en ESM"
+    ],
+    "correctIndex": 3,
+    "explanation": "CommonJS expose __filename directement, tandis que ESM déduit l'emplacement du fichier depuis import.meta.url, ce qui reflète les différents modèles d'enveloppe.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "commonjs",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "À quoi typeof globalThis.setTimeout évalue-t-il dans Node.js ?",
+    "options": [
+      "function",
+      "undefined",
+      "object",
+      "number"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les fonctions de temporisateur sont des globals copiés sur l'objet global, donc ce sont des valeurs fonction ordinaires accessibles via globalThis.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "timers"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "Pourquoi les bibliothèques devraient-elles éviter de muter globalThis avec leur propre état ?",
+    "options": [
+      "L'affectation à globalThis est interdite par le chargeur",
+      "Les globals sont partagés par processus, les collisions entre bibliothèques deviennent probables",
+      "L'objet global ne peut pas contenir d'objets",
+      "L'état sur globalThis est automatiquement stocké sur disque"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'objet global est partagé par tous les modules du processus, donc un état de module séparé par espace de noms évite les interférences entre bibliothèques.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "Qu'identifie process.pid ?",
+    "options": [
+      "L'identifiant du processus parent",
+      "La valeur du dernier code de sortie",
+      "L'identifiant du processus courant attribué par le système d'exploitation",
+      "Le nombre de modules chargés"
+    ],
+    "correctIndex": 2,
+    "explanation": "pid est l'id de processus système, utile dans les journaux, les fichiers de verrouillage et pour signaler le même processus depuis des outils.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Que fournit process.ppid sur les plateformes prises en charge ?",
+    "options": [
+      "Une seconde copie de process.pid",
+      "La priorité du processus",
+      "Le port sur lequel le processus écoute",
+      "L'identifiant du processus parent, ou undefined lorsque non pris en charge"
+    ],
+    "correctIndex": 3,
+    "explanation": "ppid rapporte le processus parent à l'origine du lancement, et vaut undefined sur les plateformes qui ne l'exposent pas.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "Qu'est-ce que process.execPath ?",
+    "options": [
+      "Le chemin absolu de l'exécutable Node.js qui exécute ce processus",
+      "Le premier argument utilisateur",
+      "Le répertoire contenant le script d'entrée",
+      "Le répertoire de travail courant"
+    ],
+    "correctIndex": 0,
+    "explanation": "execPath pointe vers le binaire node lui-même, ce qui permet à un processus de relancer de façon fiable le même runtime via child_process.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "child-process"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "Que renvoie process.cwd() ?",
+    "options": [
+      "Le répertoire où se trouve le fichier script",
+      "Le répertoire de travail courant depuis lequel le processus a été lancé, par rapport auquel les chemins relatifs se résolvent",
+      "Le répertoire personnel de l'utilisateur",
+      "Le répertoire du package.json le plus proche"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les opérations de système de fichiers relatives se résolvent par rapport à cwd, et non à l'emplacement du script, donc les serveurs ne doivent pas supposer que les fichiers se trouvent à côté du code.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "path"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "Que signale l'événement \"beforeExit\" de process ?",
+    "options": [
+      "Un signal est arrivé depuis le terminal",
+      "Un rejet non géré s'est produit",
+      "La boucle d'événements n'a plus de travail planifié et le processus va s'arrêter naturellement",
+      "process.exit a été appelé explicitement"
+    ],
+    "correctIndex": 2,
+    "explanation": "beforeExit se déclenche lorsque la boucle se vide ; les gestionnaires peuvent planifier davantage de travail pour maintenir le processus en vie un peu plus longtemps.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "Quelle propriété de process contient la plateforme du système d'exploitation du processus en cours ?",
+    "options": [
+      "process.title",
+      "process.arch",
+      "process.release",
+      "process.platform"
+    ],
+    "correctIndex": 3,
+    "explanation": "process.platform rapporte des valeurs comme linux, win32 ou darwin, distinctes de arch (architecture CPU) et de title (nom de commande).",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "os"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Que contrôle process.title ?",
+    "options": [
+      "Le nom affiché pour le processus dans les listes de processus",
+      "Le titre HTML servi par les serveurs http",
+      "La première ligne de la sortie console",
+      "Le nom du paquet dans les piles d'erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Affecter process.title change l'apparence du processus dans la sortie de ps, ce qui est pratique pour distinguer les workers d'une même application.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "Que fournit process.hrtime.bigint() que Date.now() ne fournit pas ?",
+    "options": [
+      "L'heure calendaire pour les journaux",
+      "Une durée monotone de haute résolution, adaptée aux mesures de temps écoulé précises",
+      "Des identifiants aléatoires pour les requêtes",
+      "Un temporisateur basé sur les promesses"
+    ],
+    "correctIndex": 1,
+    "explanation": "hrtime mesure le temps écoulé avec une précision bigint en nanosecondes, insensible aux ajustements d'horloge, idéal pour mesurer des intervalles.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "performance"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "Comment un serveur devrait-il réagir à SIGTERM pour un arrêt propre ?",
+    "options": [
+      "L'ignorer et continuer à accepter des requêtes",
+      "Appeler process.exit(0) immédiatement avant tout vidage",
+      "Cesser d'accepter du travail, terminer les requêtes en cours, fermer les ressources, puis s'arrêter",
+      "Se redémarrer automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un arrêt propre vide les connexions pour que les clients ne voient pas de réinitialisations, puis ferme les bases de données et les écouteurs avant de s'arrêter.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "deployment"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "Que représente process.memoryUsage().rss ?",
+    "options": [
+      "La mémoire réservée mais inutilisée par V8",
+      "Uniquement les tampons externes",
+      "Les ArrayBuffer alloués sur le chemin web",
+      "La taille de l'ensemble résident : la mémoire physiquement résidente du processus"
+    ],
+    "correctIndex": 3,
+    "explanation": "rss approxime l'ensemble de travail en termes système, en complément de heapUsed/heapTotal qui décrivent la mémoire gérée par V8.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui est vrai des valeurs stockées dans process.env ?",
+    "options": [
+      "Elles sont toujours des chaînes, les nombres sont convertis par coercition lors de l'affectation",
+      "Elles peuvent contenir nativement des Buffers",
+      "Elles conservent leurs types JavaScript d'origine par processus",
+      "Les objets imbriqués sont automatiquement sérialisés en JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'environnement du système d'exploitation est une map de chaînes, donc affecter un nombre stocke sa forme chaîne et les secrets ou ports doivent être analysés explicitement.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "process"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "Pourquoi charger les fichiers .env avant que les modules de l'application ne lisent la configuration ?",
+    "options": [
+      "Les fichiers .env sont lus automatiquement par le moteur au démarrage",
+      "Les lectures au niveau supérieur des modules ont lieu à l'import, donc dotenv doit remplir process.env plus tôt",
+      "Les valeurs d'environnement sont mises en cache par le chargeur",
+      "Les fichiers de configuration ne peuvent pas être requis après l'import"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les modules s'évaluant dans l'ordre d'import, les bibliothèques de configuration sont importées en premier afin que les modules ultérieurs observent des variables remplies.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "Que fait la suppression d'une clé de process.env ?",
+    "options": [
+      "Elle la réinitialise à une chaîne vide",
+      "Elle redémarre l'environnement du processus",
+      "Elle supprime la variable, de sorte que les lectures donnent undefined",
+      "Elle est interdite en mode strict"
+    ],
+    "correctIndex": 2,
+    "explanation": "delete process.env.KEY supprime l'entrée sous-jacente, contrairement à l'affectation de undefined qui stocke la chaîne \"undefined\".",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "Pourquoi valider les variables d'environnement au démarrage plutôt qu'à la première utilisation ?",
+    "options": [
+      "La validation modifie automatiquement les types des variables",
+      "Le code profond ne peut pas lire process.env",
+      "La validation au démarrage rend les variables immuables",
+      "Une configuration invalide échoue alors immédiatement avec une erreur claire, plutôt que profondément dans un gestionnaire de requête"
+    ],
+    "correctIndex": 3,
+    "explanation": "Échouer rapidement sur les paramètres requis manquants évite les serveurs à moitié initialisés et donne aux opérateurs une erreur actionnable au moment du déploiement.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "Quelle convention les applications twelve-factor utilisent-elles pour la configuration ?",
+    "options": [
+      "La configuration vient de l'environnement, le code reste identique entre les déploiements",
+      "La configuration se trouve dans des constantes de code par environnement",
+      "La configuration est stockée dans les scripts de package.json",
+      "Les secrets sont commités dans un modèle .env par défaut"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lire la configuration depuis l'environnement permet à un seul build de passer du développement au staging puis à la production uniquement en changeant les variables.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Que stocke l'affectation de undefined à une clé de process.env ?",
+    "options": [
+      "Rien, la clé est supprimée",
+      "La chaîne \"undefined\"",
+      "Une chaîne vide",
+      "null"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les valeurs d'environnement sont converties avec String(value), donc undefined devient un texte littéral sauf si la clé est explicitement supprimée.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "Pourquoi les secrets lus depuis l'environnement ne devraient-ils jamais être journalisés au démarrage ?",
+    "options": [
+      "Les valeurs de process.env ne peuvent pas être affichées",
+      "La journalisation fige les variables d'environnement",
+      "Les journaux s'échappent vers des agrégateurs et persistent, divulguant les identifiants au-delà du processus",
+      "Les secrets sont automatiquement masqués par console"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les vidages de configuration au démarrage finissent couramment dans les journaux CI et les rapports d'erreur, donc seules les clés non sensibles devraient être affichées, si tant est qu'il y en ait.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "security",
+      "logging"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "Comment les drapeaux d'environnement de type booléen sont-ils généralement analysés en toute sécurité ?",
+    "options": [
+      "process.env convertit automatiquement \"true\" en le booléen true",
+      "Comparer avec == true suffit",
+      "Les chaînes vides signifient true par convention",
+      "Toute chaîne non vide, y compris \"false\", est truthy, il faut donc analyser explicitement par rapport aux valeurs attendues"
+    ],
+    "correctIndex": 3,
+    "explanation": "Comme chaque valeur est une chaîne, le code doit comparer à des chaînes littérales telles que \"true\" plutôt que de s'appuyer sur la truthiness.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "Que fournit la convention PORT aux applications Node.js hébergées ?",
+    "options": [
+      "Un port fourni par la plateforme sur lequel le serveur doit écouter, au lieu d'un port codé en dur",
+      "Le port interne de la base de données",
+      "Un port libre aléatoire choisi par le système d'exploitation",
+      "Le port du débogueur d'administration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les plateformes d'hébergement injectent PORT afin qu'un seul artefact puisse se lier là où la plateforme route le trafic, avec une valeur par défaut locale en repli.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "Pourquoi process.env.NODE_ENV=production peut-il activer des optimisations dans les bibliothèques ?",
+    "options": [
+      "Node refuse de charger les devDependencies en mode production",
+      "Les bibliothèques s'y adaptent pour sauter les vérifications réservées au développement et la verbosité",
+      "Cela bascule le système de modules vers ESM",
+      "Cela désactive les optimisations de la boucle d'événements"
+    ],
+    "correctIndex": 1,
+    "explanation": "De nombreux frameworks lisent NODE_ENV pour choisir des builds minifiés et des journaux plus silencieux, donc les déploiements le définissent explicitement plutôt que de compter sur les valeurs par défaut.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "Que fait console.assert(condition, message) lorsque la condition est fausse ?",
+    "options": [
+      "Il lève une AssertionError et arrête l'exécution",
+      "Il arrête le processus avec le code 1",
+      "Il écrit un message d'assertion sur stderr sans lever d'erreur",
+      "Il renvoie false à l'appelant"
+    ],
+    "correctIndex": 2,
+    "explanation": "console.assert est une aide au diagnostic : les échecs sont journalisés mais l'exécution continue, contrairement à node:assert qui lève une erreur.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "assert"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "Qu'affiche console.dir que console.log peut afficher différemment ?",
+    "options": [
+      "Uniquement les clés des objets sans leurs valeurs",
+      "L'objet sérialisé en JSON",
+      "Rien, dir est un alias qui écrit dans un fichier",
+      "Une inspection formatée respectant les options de util.inspect telles que depth"
+    ],
+    "correctIndex": 3,
+    "explanation": "console.dir délègue à util.inspect avec une profondeur et des couleurs configurables, utile pour un état profondément imbriqué que log tronque.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "util"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "Que fait console.countReset(label) pour un label jamais compté ?",
+    "options": [
+      "Il avertit que le label n'existe pas dans Node.js",
+      "Il démarre le compteur à zéro silencieusement",
+      "Il lève une ReferenceError",
+      "Il crée un compteur défini à un"
+    ],
+    "correctIndex": 0,
+    "explanation": "Réinitialiser un label inconnu émet un avertissement, ce qui aide à repérer les labels discordants entre les appels count et countReset.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "Quelle méthode console écrit des objets lisibles par un humain avec une inspection complète en profondeur ?",
+    "options": [
+      "console.table",
+      "console.dir",
+      "console.info",
+      "console.debug"
+    ],
+    "correctIndex": 1,
+    "explanation": "console.dir est le point d'entrée explicite d'inspection, en complément du formatage de sortie de log pour les structures imbriquées.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "util"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "Qu'émet console.timeLog(label, ...data) ?",
+    "options": [
+      "Uniquement le nom du label dans un fichier",
+      "Une erreur si le label existe",
+      "Un enregistrement horodaté pour le label plus les valeurs supplémentaires éventuelles, sans terminer le temporisateur",
+      "La durée mesurée sous forme de valeur de retour numérique"
+    ],
+    "correctIndex": 2,
+    "explanation": "timeLog rapporte le temps écoulé jusqu'à présent avec un contexte optionnel tout en laissant le temporisateur actif pour un timeEnd ultérieur.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "performance"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "Pourquoi les groupes créés avec console.group devraient-ils être fermés avec groupEnd ?",
+    "options": [
+      "Les groupes maintiennent la boucle d'événements ouverte tant qu'ils sont ouverts",
+      "Le processus avertit après un groupe",
+      "groupEnd réinitialise tous les compteurs",
+      "Les groupes non fermés continuent d'indenter toute la sortie suivante et peuvent induire les lecteurs de journaux en erreur"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'indentation est un état cumulatif sur l'objet console, donc équilibrer group et groupEnd garde les lignes de journal sans rapport alignées.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "logging"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsque console.time est appelé deux fois avec le même label ?",
+    "options": [
+      "Il avertit que le label existe déjà et conserve le départ d'origine",
+      "Le second appel remplace silencieusement l'heure de départ de la première",
+      "Il lève une erreur",
+      "Les temporisateurs s'empilent et les deux rapportent à timeEnd"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les labels dupliqués donnent lieu à un avertissement afin que les mesures ne soient pas silencieusement redémarrées, et timeEnd mesure toujours depuis le premier appel.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Quelles méthodes console correspondent à stdout versus stderr pour la sortie informative versus diagnostique ?",
+    "options": [
+      "Toutes les méthodes écrivent sur stdout dans Node.js",
+      "log et info vers stdout ; warn et error vers stderr",
+      "error vers stdout, warn vers stderr",
+      "debug vers un fichier, les autres vers stdout"
+    ],
+    "correctIndex": 1,
+    "explanation": "Séparer les flux permet aux shells de rediriger la sortie normale tout en conservant les diagnostics, une convention héritée des outils Unix.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "logging"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "Que rend bien console.table ?",
+    "options": [
+      "Les tampons binaires sous forme de vidages hexadécimaux",
+      "Les traces de pile avec numéros de ligne",
+      "Les tableaux d'objets sous forme de colonnes alignées pour un balayage rapide",
+      "Les promesses et leurs continuations en attente"
+    ],
+    "correctIndex": 2,
+    "explanation": "console.table formate les données tabulaires avec des en-têtes, rendant les collections d'enregistrements plus faciles à examiner visuellement qu'une sortie inspect brute.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "Pourquoi le formatage %j de console.log est-il utile pour déboguer des objets ?",
+    "options": [
+      "Il mesure la taille de l'objet en octets",
+      "Il convertit l'objet en promesse",
+      "Il supprime silencieusement les fonctions et les prototypes",
+      "Il affiche l'objet en JSON inséré dans le message"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le placeholder %j utilise JSON.stringify, donnant une vue compacte sur une seule ligne, bien que les structures circulaires lèvent une erreur.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "json"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Que fait timer.refresh() sur un objet Timeout ?",
+    "options": [
+      "Il redémarre le temporisateur avec son délai d'origine à partir de maintenant",
+      "Il met le temporisateur en pause jusqu'au prochain refresh",
+      "Il convertit un timeout en intervalle",
+      "Il rapporte les millisecondes restantes"
+    ],
+    "correctIndex": 0,
+    "explanation": "refresh réarme un temporisateur en attente, un schéma pour les délais d'inactivité qui se réinitialisent à chaque activité.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Que fait Timeout.ref() après l'appel de unref() ?",
+    "options": [
+      "Il lève une erreur car le temporisateur est détruit",
+      "Il réactive le temporisateur pour qu'il maintienne seul la boucle d'événements en vie",
+      "Il le convertit en immediate",
+      "Il efface tous les autres temporisateurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "ref marque à nouveau le temporisateur comme maintenant la boucle en vie, l'inverse de unref, de sorte que les handles peuvent être commutés lorsque le travail devient important.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "Avec quoi timers/promises setTimeout se résout-il lorsqu'aucune valeur n'est fournie ?",
+    "options": [
+      "Le délai en millisecondes",
+      "L'objet Timeout",
+      "undefined",
+      "Une promesse rejetée"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les variantes de promesse se résolvent après le délai avec une valeur fournie optionnelle, par défaut undefined.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "promises"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Que fait setInterval lorsque son callback prend plus longtemps que l'intervalle ?",
+    "options": [
+      "Il superpose les exécutions simultanément comme des threads workers",
+      "Il lève une RangeError",
+      "Il bascule automatiquement vers un thread worker",
+      "Il reporte les invocations ultérieures jusqu'à ce que les callbacks précédents se terminent, sans jamais se superposer sur le thread principal"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les callbacks JavaScript ne peuvent pas se superposer sur un seul thread, donc les ticks d'intervalle en retard s'accumulent ou sont effectivement retardés jusqu'à ce que la boucle soit libre.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "Quel est le délai maximum honoré par setTimeout avant l'écrêtage ?",
+    "options": [
+      "Environ 2^31 - 1 millisecondes, les valeurs supérieures sont écrêtées à 1",
+      "Exactement une heure",
+      "Il n'y a pas de maximum dans Node.js",
+      "1000 millisecondes par plafond de spécification"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les délais au-delà de la plage signée 32 bits débordent et sont écrêtés avec un avertissement, donc les longues attentes nécessitent des temporisateurs chaînés.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "En quoi setImmediate diffère-t-il de process.nextTick quant au placement en phases ?",
+    "options": [
+      "Les deux s'exécutent dans la phase des temporisateurs",
+      "nextTick s'exécute immédiatement après l'opération courante, setImmediate s'exécute dans la phase check",
+      "setImmediate s'exécute avant les microtâches, nextTick après les temporisateurs",
+      "Ils planifient des callbacks identiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "La file nextTick se vide entre les phases, tandis que les immediates attendent la phase check, ce qui donne des propriétés différentes de famine et d'ordonnancement.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "Que fournit l'option AbortSignal de timers/promises setTimeout ?",
+    "options": [
+      "Un moyen de mettre en pause le thread du temporisateur sous-jacent",
+      "Les millisecondes restantes sous forme de nombre",
+      "Une annulation automatique qui rejette la promesse avec une erreur d'abort",
+      "La conversion du timeout en intervalle"
+    ],
+    "correctIndex": 2,
+    "explanation": "Passer un signal au temporisateur-promesse permet à AbortController d'annuler proprement l'attente, en rejetant plutôt qu'en résolvant plus tard.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "promises"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "Pourquoi un setTimeout récursif peut-il être préféré à setInterval pour un travail périodique ?",
+    "options": [
+      "Il exécute les callbacks en parallèle",
+      "Il ignore le blocage de la boucle d'événements",
+      "Il ne peut pas lever d'erreurs",
+      "Il garantit l'absence d'accumulation de dérive et un arrêt facile entre les exécutions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Planifier la prochaine exécution après la fin de la précédente base l'espacement sur l'heure d'achèvement et évite les accumulations sous charge.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "Que rapporte Timeout.hasRef() ?",
+    "options": [
+      "Si le temporisateur maintient actuellement la boucle d'événements en vie",
+      "Si le callback du temporisateur s'est exécuté au moins une fois",
+      "Le nombre de fois où refresh a été appelé",
+      "Si le temporisateur a été créé avec setInterval"
+    ],
+    "correctIndex": 0,
+    "explanation": "hasRef reflète l'état ref/unref, permettant au code d'inspecter si un handle seul maintient le processus résident.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "Que se passe-t-il si des arguments supplémentaires sont passés à setTimeout ?",
+    "options": [
+      "Ils sont silencieusement ignorés",
+      "Ils sont transmis au callback lorsqu'il s'exécute",
+      "Ils doivent être des nombres, sinon il lève une erreur",
+      "Ils deviennent des options du temporisateur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les arguments supplémentaires après le délai sont transmis au callback, une commodité héritée évitant la création de fermetures dans les cas simples.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "theoretical",
+    "question": "Dans quelle phase de la boucle d'événements les callbacks d'achèvement d'E/S s'exécutent-ils principalement ?",
+    "options": [
+      "La phase check",
+      "La phase des temporisateurs",
+      "La phase poll",
+      "La phase des close callbacks"
+    ],
+    "correctIndex": 2,
+    "explanation": "Poll attend et distribue les achèvements d'E/S, donc distinguer poll de check explique pourquoi setImmediate dans un callback d'E/S bat un timeout de 0 ms.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "theoretical",
+    "question": "Que se passe-t-il entre chaque phase de la boucle d'événements vis-à-vis des microtâches ?",
+    "options": [
+      "Les microtâches s'accumulent jusqu'à la fin du processus",
+      "Seuls les callbacks nextTick s'exécutent, les promesses attendent la fin",
+      "Les microtâches ne s'exécutent que dans la phase poll",
+      "Les files de promesses et de nextTick se vident toutes deux entre les phases (nextTick en premier)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Après chaque callback, le runtime épuise la file nextTick puis la file de promesses, gardant les réactions asynchrones opportunes entre les phases.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "promises"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "theoretical",
+    "question": "Pourquoi une boucle process.nextTick qui se replanifie peut-elle affamer les temporisateurs et les E/S ?",
+    "options": [
+      "Les callbacks nextTick monopolisent la file afin que la boucle n'avance jamais vers les phases suivantes",
+      "nextTick désactive définitivement la phase des temporisateurs",
+      "Les callbacks d'E/S sont convertis en microtâches",
+      "Le processus se termine lorsque la récursion est détectée"
+    ],
+    "correctIndex": 0,
+    "explanation": "La file nextTick se vidant complètement avant d'avancer, une récursion nextTick sans fin empêche les temporisateurs et les callbacks poll de jamais s'exécuter.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "theoretical",
+    "question": "Que fait la boucle d'événements lorsqu'aucun handle ne la maintient en vie ?",
+    "options": [
+      "Elle tourne indéfiniment en attente active",
+      "Elle termine le processus une fois toutes les files vidées",
+      "Elle bascule en mode temps réel",
+      "Elle force un ramasse-miettes et continue"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les processus Node s'exécutent tant qu'il existe des handles référencés, des temporisateurs ou du travail en attente ; lorsqu'il n'en reste aucun, la boucle s'arrête et le processus se termine.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "process"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "theoretical",
+    "question": "Où s'exécutent les close callbacks tels que les gestionnaires de fermeture de socket ?",
+    "options": [
+      "La phase des temporisateurs",
+      "La phase poll",
+      "La phase des close callbacks",
+      "La phase check"
+    ],
+    "correctIndex": 2,
+    "explanation": "La phase close exécute les callbacks de démontage des handles fermés plus tôt, gardant le nettoyage des ressources dans son propre créneau déterministe.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "theoretical",
+    "question": "Comment un long calcul synchrone affecte-t-il les temporisateurs en attente ?",
+    "options": [
+      "Les temporisateurs se déclenchent simultanément sur un autre thread",
+      "Les temporisateurs sont automatiquement annulés",
+      "La boucle préempte le calcul aux frontières de phases",
+      "Les temporisateurs expirés s'accumulent et s'exécutent en retard une fois la pile vide"
+    ],
+    "correctIndex": 3,
+    "explanation": "JavaScript s'exécute de façon coopérative sur un seul thread, donc les temporisateurs ne peuvent pas préempter une pile occupée et se déclenchent à la place après son retour.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "theoretical",
+    "question": "De quoi la phase des callbacks en attente est-elle responsable ?",
+    "options": [
+      "Exécuter les callbacks de niveau système reportés du poll précédent",
+      "Exécuter les callbacks setTimeout de l'utilisateur",
+      "Distribuer les requêtes HTTP",
+      "Effectuer le ramasse-miettes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les callbacks reportés par la couche système d'exploitation s'exécutent ici avant la reprise de poll, préservant une transition ordonnée entre les itérations.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "theoretical",
+    "question": "Pourquoi setImmediate dans un callback d'E/S bat-il setTimeout(fn, 0) ?",
+    "options": [
+      "Les immediates sont convertis en temporisateurs par libuv",
+      "La boucle est déjà en poll, donc check (immediates) précède le prochain passage des temporisateurs",
+      "Les timeouts sont désactivés pendant les E/S",
+      "Les callbacks setImmediate s'exécutent sur des threads workers"
+    ],
+    "correctIndex": 1,
+    "explanation": "La position en phases explique l'ordre : depuis poll, le prochain arrêt est check, alors qu'un temporisateur de 0 ms doit attendre la phase des temporisateurs de la prochaine itération de boucle.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "theoretical",
+    "question": "Que cause le blocage de la boucle d'événements avec JSON.stringify d'un énorme objet ?",
+    "options": [
+      "La sérialisation passe automatiquement au thread pool",
+      "La boucle cesse d'accepter les temporisateurs mais les E/S continuent",
+      "Les autres requêtes attendent car le thread principal est occupé à sérialiser",
+      "L'objet est diffusé par morceaux par défaut"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le travail synchrone lié au CPU, y compris les gros appels stringify, bloque chaque gestionnaire partageant le thread jusqu'à leur retour.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "json"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "theoretical",
+    "question": "Comment l'ordonnancement de queueMicrotask se compare-t-il à process.nextTick ?",
+    "options": [
+      "queueMicrotask s'exécute toujours avant nextTick",
+      "C'est la même file avec des noms différents",
+      "queueMicrotask s'exécute dans la phase check",
+      "Les callbacks nextTick s'exécutent avant les microtâches de promesse, queueMicrotask rejoint la file de microtâches des promesses"
+    ],
+    "correctIndex": 3,
+    "explanation": "Node priorise sa file nextTick avant la file de microtâches standard, rendant nextTick plus précoce mais potentiellement affamant.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "theoretical",
+    "question": "Quel type de travail libuv déplace-t-il hors du thread principal ?",
+    "options": [
+      "Le système de fichiers, DNS et autres opérations système via son thread pool",
+      "L'exécution des fonctions JavaScript",
+      "Les callbacks de réaction des promesses",
+      "Les pauses de ramasse-miettes"
+    ],
+    "correctIndex": 0,
+    "explanation": "libuv distribue les appels système bloquants à un pool afin que le thread JavaScript reste réactif, puis reporte les achèvements vers la boucle.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "theoretical",
+    "question": "Que contrôle la variable d'environnement UV_THREADPOOL_SIZE ?",
+    "options": [
+      "Le nombre de threads workers libuv, par défaut 4",
+      "La taille maximale du tas V8",
+      "Le nombre de promesses pouvant être en attente",
+      "Le nombre de sockets HTTP keep-alive"
+    ],
+    "correctIndex": 0,
+    "explanation": "La taille du thread pool borne les opérations simultanées de fichiers et DNS ; l'augmenter aide les charges liées aux E/S mais ne peut pas réparer un JavaScript lié au CPU.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "theoretical",
+    "question": "Quelles opérations crypto peuvent utiliser le thread pool libuv ?",
+    "options": [
+      "Aucune, crypto est toujours synchrone sur le thread principal",
+      "Toutes les mises à jour de hash quel que soit le style d'API",
+      "Les variantes asynchrones de génération de clés, de signature et de hachage",
+      "Uniquement les poignées de main TLS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les API crypto asynchrones déchargent les dérivations coûteuses telles que scrypt et PBKDF2 vers le pool, tandis que les variantes synchrones bloquent intentionnellement.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "crypto"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "theoretical",
+    "question": "Pourquoi une boucle entièrement lourde en CPU ne bénéficie-t-elle pas d'un plus grand thread pool libuv ?",
+    "options": [
+      "libuv rejette explicitement le travail CPU",
+      "Le travail CPU passe automatiquement aux workers dans libuv",
+      "Les thread pools sont uniquement pour DNS",
+      "La boucle ne cède jamais la main pour déléguer le travail, donc les threads du pool restent inactifs"
+    ],
+    "correctIndex": 3,
+    "explanation": "JavaScript synchrone occupe le thread principal en continu ; des threads workers ou des processus enfants sont nécessaires pour le paralléliser.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "worker-threads",
+      "performance"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "theoretical",
+    "question": "Quelles opérations Node libuv effectue-t-il nativement sans le thread pool ?",
+    "options": [
+      "Les E/S de sockets via le mécanisme d'événements du système (epoll, kqueue, IOCP)",
+      "L'analyse JSON",
+      "La correspondance Regexp",
+      "L'évaluation des littéraux de gabarit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le réseau utilise directement les notifications de disponibilité du système dans libuv, alors que les appels de système de fichiers et DNS bloquent et nécessitent donc des threads du pool.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "net"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsque de nombreuses opérations fs simultanées dépassent le thread pool ?",
+    "options": [
+      "Elles échouent immédiatement avec EMFILE",
+      "Les opérations supplémentaires s'accumulent dans la file libuv jusqu'à ce qu'un thread du pool se libère",
+      "Elles retombent sur une exécution synchrone",
+      "Node lance automatiquement des threads workers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le travail excédentaire attend dans la file libuv, ce qui explique pourquoi le débit sature et la latence croît sous un accès fichier parallèle intense.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "fs"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "theoretical",
+    "question": "Comment libuv notifie-t-il JavaScript du travail asynchrone terminé ?",
+    "options": [
+      "Via un signal émis vers le terminal",
+      "Via un port de message de thread worker",
+      "En reportant les callbacks d'achèvement vers la phase poll de la boucle d'événements",
+      "Via une promesse rejetée automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les achèvements sont délivrés sous forme de callbacks de boucle, préservant la sémantique JavaScript monothread alors que le travail bloquant s'est exécuté ailleurs.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "theoretical",
+    "question": "Quel symptôme suggère une saturation du thread pool plutôt qu'une saturation CPU ?",
+    "options": [
+      "Un CPU utilisateur élevé sur le thread principal avec une faible utilisation du pool",
+      "Une croissance du tas sans E/S",
+      "Des temporisateurs qui se déclenchent en retard pendant une boucle synchrone",
+      "De nombreux callbacks fs ou DNS en attente alors que le thread principal est majoritairement inactif"
+    ],
+    "correctIndex": 3,
+    "explanation": "Si les appels fs.readFile s'accumulent derrière un petit pool, le thread principal reste inactif en attendant, un schéma distinct d'un thread JavaScript saturé.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "debugging"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "theoretical",
+    "question": "Quelle abstraction libuv fournit-il au-dessus d'epoll, kqueue et IOCP ?",
+    "options": [
+      "Une couche de boucle d'événements et d'E/S asynchrones multiplateforme utilisée par Node.js",
+      "Un remplacement du ramasse-miettes V8",
+      "Un bundler pour les addons natifs",
+      "Un allocateur mémoire pour les Buffers"
+    ],
+    "correctIndex": 0,
+    "explanation": "libuv normalise les mécanismes asynchrones du système d'exploitation derrière une seule API de boucle, sur laquelle Node construit ses flux et ses handles.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "theoretical",
+    "question": "Pourquoi les appels dns.resolve sont-ils candidats à la mise en file du thread pool alors que dns.lookup peut utiliser le résolveur système différemment ?",
+    "options": [
+      "lookup ne touche jamais au réseau",
+      "resolve effectue des requêtes DNS complètes hors thread, lookup utilise getaddrinfo qui peut aussi bloquer",
+      "resolve est synchrone dans l'API des promesses",
+      "Les deux contournent entièrement libuv"
+    ],
+    "correctIndex": 1,
+    "explanation": "dns.resolve classique analyse lui-même les réponses DNS, tandis que lookup délègue au résolveur système, mais les deux peuvent impliquer un travail bloquant mis en file par libuv.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "dns"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "theoretical",
+    "question": "Que renvoie events.once(emitter, name) ?",
+    "options": [
+      "Un booléen comme emit()",
+      "L'émetteur lui-même pour le chaînage",
+      "Une promesse se résolvant avec les arguments de l'événement, ou se rejetant sur un événement d'erreur",
+      "Un tableau de nombres d'écouteurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "events.once relie les émetteurs d'événements à async/await, se rejetant si l'émetteur lève error en premier, ce qui simplifie les attentes ponctuelles.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "promises"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "theoretical",
+    "question": "Que fait l'abandon via AbortSignal d'un EventTarget aux écouteurs ?",
+    "options": [
+      "Il met tous les écouteurs en pause jusqu'au prochain signal",
+      "Il les convertit en écouteurs once",
+      "Il rejoue les événements manqués",
+      "Il retire les écouteurs enregistrés avec ce signal lorsque le signal est déclenché"
+    ],
+    "correctIndex": 3,
+    "explanation": "Passer { signal } à addEventListener lie la durée de vie de l'écouteur à un AbortController, mécanisme standard de nettoyage dans les API de style web.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "theoretical",
+    "question": "En quoi dispatchEvent diffère-t-il d'EventEmitter.emit ?",
+    "options": [
+      "dispatchEvent prend un objet Event et renvoie si l'action par défaut a été empêchée, emit prend un nom et des arguments",
+      "dispatchEvent est asynchrone, emit uniquement synchrone",
+      "emit crée automatiquement des objets Event",
+      "Ce sont des alias exacts"
+    ],
+    "correctIndex": 0,
+    "explanation": "EventTarget suit le modèle DOM d'objets événement typés, tandis qu'EventEmitter de Node invoque les écouteurs avec des arguments de payload arbitraires.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "theoretical",
+    "question": "Qu'aide à diagnostiquer listenerCount ?",
+    "options": [
+      "Le nombre de promesses en attente sur l'émetteur",
+      "Les fuites mémoire causées par des écouteurs qui s'accumulent sur des émetteurs longue durée",
+      "Si un événement s'est déclenché ce tick",
+      "La taille de la file de payloads d'événements"
+    ],
+    "correctIndex": 1,
+    "explanation": "Compter les écouteurs par événement révèle un ré-abonnement accidentel dans des boucles, source fréquente de gestionnaires dupliqués et de croissance mémoire.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "theoretical",
+    "question": "Que garantit le passage de { once: true } à addEventListener sur un EventTarget ?",
+    "options": [
+      "Il s'exécute exactement une fois par durée de vie du processus",
+      "Il ne se déclenche que s'il est dispatché de façon synchrone",
+      "L'écouteur est retiré après sa première invocation",
+      "Il devient un gestionnaire basé sur les promesses"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option once retire automatiquement le gestionnaire après la première livraison, complétant le nettoyage par AbortSignal pour les réactions ponctuelles.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "theoretical",
+    "question": "Que contrôle le statique EventEmitter.defaultMaxListeners ?",
+    "options": [
+      "Le maximum d'événements par tick",
+      "Combien d'émetteurs un processus peut créer",
+      "La taille de payload autorisée par emit",
+      "Le seuil d'avertissement appliqué aux émetteurs nouvellement créés"
+    ],
+    "correctIndex": 3,
+    "explanation": "La valeur par défaut est un seuil de départ à l'échelle du processus (10) pour les avertissements MaxListenersExceeded, ajustable par émetteur avec setMaxListeners.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "theoretical",
+    "question": "Quand l'EventTarget de style DOM est-il préférable dans les API Node.js ?",
+    "options": [
+      "Lorsque les API suivent les standards web, comme les flux et les signaux fetch",
+      "Pour chaque émetteur interne sans exception",
+      "Uniquement dans les threads worker",
+      "Lorsque des arguments de payload arbitraires sont nécessaires"
+    ],
+    "correctIndex": 0,
+    "explanation": "EventTarget aligne les API Node sur les motifs de la plateforme web (AbortSignal, flux), tandis qu'EventEmitter convient aux payloads Node arbitraires.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "streams"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "theoretical",
+    "question": "Qu'affecte le retrait de tous les écouteurs avec removeAllListeners(event) ?",
+    "options": [
+      "Les écouteurs sur chaque émetteur du processus",
+      "Uniquement les écouteurs pour cet événement nommé sur cet émetteur",
+      "Les futurs appels emit de façon permanente pour tous les événements",
+      "Les promesses en attente dérivées de l'émetteur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Limiter le retrait à un émetteur et un événement évite que le démontage d'un composant ne réduise au silence des abonnés sans rapport.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "theoretical",
+    "question": "Pourquoi events.once se rejette-t-il lorsque l'émetteur émet error avant l'événement attendu ?",
+    "options": [
+      "once convertit tous les événements en erreurs",
+      "L'émetteur est détruit sur les événements d'erreur",
+      "Les événements d'erreur sont traités comme des échecs de l'attente plutôt que comme des données",
+      "Les promesses ne peuvent pas se résoudre avec des payloads d'événements"
+    ],
+    "correctIndex": 2,
+    "explanation": "Se rejeter sur l'erreur permet à un try/catch autour de await de gérer uniformément les échecs de l'émetteur, reflétant la façon dont l'événement error lève sans écouteurs.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "theoretical",
+    "question": "Quel est l'avantage de la sémantique { capture } des écouteurs EventTarget dans les serveurs Node ?",
+    "options": [
+      "Elle ordonne les écouteurs par horodatage d'enregistrement",
+      "Les écouteurs capture s'exécutent dans la phase de capture de la gestion HTTP",
+      "Elle déduplique automatiquement les écouteurs identiques",
+      "Il n'y a pas d'avantage de capture en Node, les écouteurs s'exécutent dans l'ordre d'enregistrement quel qu'il soit"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'EventTarget de Node reflète largement l'enregistrement DOM, mais les phases de propagation ne s'appliquent pas aux émetteurs serveur, donc capture estmostly inerte.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "theoretical",
+    "question": "Pourquoi EventEmitter copie-t-il le tableau d'écouteurs pendant emit ?",
+    "options": [
+      "Pour que les écouteurs ajoutés ou retirés pendant le dispatch ne corrompent pas l'itération en cours",
+      "Pour trier les écouteurs alphabétiquement avant l'appel",
+      "Pour convertir les écouteurs en promesses",
+      "Parce qu'emit doit être asynchrone"
+    ],
+    "correctIndex": 0,
+    "explanation": "La sémantique d'instantané (SNAPSHOT) signifie qu'un écouteur qui en enregistre un autre en plein emit ne verra pas l'événement courant, et que les retraits ne sautent pas les voisins.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "theoretical",
+    "question": "Qu'annonce l'événement \"newListener\" ?",
+    "options": [
+      "L'émetteur a été construit",
+      "Un écouteur est sur le point d'être ajouté pour un événement, avec le nom de l'événement",
+      "Un écouteur a été retiré",
+      "Un écouteur d'erreur s'est enregistré"
+    ],
+    "correctIndex": 1,
+    "explanation": "newListener se déclenche avant l'enregistrement (excepté pour lui-même), permettant à l'instrumentation d'observer les abonnements dès leur apparition.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter",
+      "events"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "theoretical",
+    "question": "Que change prependListener à l'ordre d'invocation ?",
+    "options": [
+      "Il exécute l'écouteur après tout le travail asynchrone",
+      "Il enregistre l'écouteur une seule fois globalement",
+      "Il ajoute l'écouteur au début pour qu'il s'exécute avant ceux enregistrés précédemment",
+      "Il retire d'abord les écouteurs existants"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le prepend sert aux intercepteurs qui doivent observer les événements avant les gestionnaires normaux, inversant localement l'ordre d'enregistrement par défaut.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "theoretical",
+    "question": "Quand un émetteur doit-il écouter son propre événement \"error\" en interne ?",
+    "options": [
+      "Jamais, les événements d'erreur sont réservés aux consommateurs",
+      "Uniquement dans les threads worker",
+      "Pour supprimer les avertissements MaxListeners",
+      "Lorsque l'émetteur représente une ressource dont les consommateurs doivent gérer explicitement les échecs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les flux et serveurs ajoutent une gestion d'erreur interne pour que les échecs remontent aux consommateurs via leurs API plutôt que de planter sur des événements error non gérés.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "theoretical",
+    "question": "Que renvoie emitter.listeners(event) ?",
+    "options": [
+      "Une copie des fonctions écouteurs enregistrées pour cet événement",
+      "Une promesse pour le tableau d'écouteurs",
+      "Le nombre d'écouteurs sous forme de chaîne",
+      "Les payloads d'événements vus jusqu'ici"
+    ],
+    "correctIndex": 0,
+    "explanation": "listeners() expose un tableau instantané pour inspection et comptage, bien que modifier le tableau renvoyé ne change pas l'enregistrement.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "theoretical",
+    "question": "Pourquoi les écouteurs en fonction fléchée restent-ils retirables via off() dans EventEmitter ?",
+    "options": [
+      "Les fonctions fléchées sont converties en fonctions nommées à l'enregistrement",
+      "Node stocke la référence de l'écouteur, donc passer la même valeur de fonction le retire",
+      "off retire par correspondance du texte source",
+      "Seules les fonctions nommées peuvent être retirées avec off"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le retrait se fait par identité : garder une référence à la fonction exacte permet à off() de la désinscrire, qu'il s'agisse d'une fonction fléchée ou d'une déclaration.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "theoretical",
+    "question": "Que fait la définition de setMaxListeners(0) sur un émetteur ?",
+    "options": [
+      "Retire immédiatement tous les écouteurs",
+      "Fixe la limite à un écouteur",
+      "Désactive l'avertissement de nombre maximal d'écouteurs pour cet émetteur",
+      "Rejette les futurs appels on()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zéro signifie illimité dans Node EventEmitter, utile pour des émetteurs conçus pour diffuser largement après audit de la conception.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "theoretical",
+    "question": "Comment se comportent les écouteurs once si leur événement est émis de façon ré-entrante pendant leur propre appel ?",
+    "options": [
+      "Ils s'exécutent jusqu'à ce que la pile d'emit se déroule",
+      "Ils lèvent une erreur de récursion",
+      "Ils se convertissent en écouteurs ordinaires",
+      "Ils sont retirés avant l'invocation, donc les emits ré-entrants ne les rappellent pas"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les wrappers once se désinscrivent avant d'appeler votre fonction, empêchant les boucles auto-déclenchées lorsqu'un gestionnaire réémet le même événement.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "theoretical",
+    "question": "Quelle est une cause fréquente de MaxListenersExceededWarning ?",
+    "options": [
+      "Enregistrer un écouteur dans un gestionnaire de requête sur un émetteur partagé longue durée",
+      "Émettre des événements trop rapidement",
+      "Utiliser des écouteurs once",
+      "Fixer un grand payload"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les abonnements par requête à un émetteur à l'échelle du processus accumulent des gestionnaires, fuyant de la mémoire et dupliquant le travail pour chaque nouvelle requête.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "theoretical",
+    "question": "Comment hériter d'EventEmitter peut-il améliorer un objet domaine ?",
+    "options": [
+      "Cela rend toutes les méthodes automatiques asynchrones",
+      "Cela permet à l'objet de publier des événements de cycle de vie (ready, saved) que des écouteurs découplés peuvent observer",
+      "Cela sérialise l'objet en JSON",
+      "Cela remplace entièrement le besoin de callbacks dans tous les cas"
+    ],
+    "correctIndex": 1,
+    "explanation": "Étendre EventEmitter transforme les transitions d'état en événements observables, séparant les producteurs de changements des consommateurs qui y réagissent.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "theoretical",
+    "question": "Que vaut AsyncLocalStorage.getStore() hors de tout contexte run() ?",
+    "options": [
+      "L'objet global",
+      "Un objet vide",
+      "undefined",
+      "L'id asynchrone racine"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sans un run() de contexte actif, getStore renvoie undefined, donc le code doit gérer explicitement le cas sans contexte.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "theoretical",
+    "question": "Comment AsyncLocalStorage propage-t-il le contexte à travers les timers ?",
+    "options": [
+      "Le contexte est perdu dès qu'un timer se déclenche",
+      "Les timers partagent un même store global",
+      "Le contexte doit être ré-entré manuellement après les timers",
+      "Les timers copient le store actif au moment de leur création"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les ressources asynchrones capturent le contexte de leur créateur, donc les callbacks planifiés dans run() observent le même store à leur exécution.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks",
+      "timers"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "theoretical",
+    "question": "Que fait AsyncHook.enable() après un appel à disable() ?",
+    "options": [
+      "Il reprend la réception des callbacks init, before, after et destroy",
+      "Il rejoue les événements de cycle de vie manqués",
+      "Il efface tous les contextes stockés",
+      "Il bascule vers des hooks synchrones uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les hooks sont contrôlés par enable/disable ; ré-activer reprend les notifications pour les ressources asynchrones créées ensuite.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "theoretical",
+    "question": "Qu'identifie triggerAsyncId dans un callback init de hook asynchrone ?",
+    "options": [
+      "La ressource en cours de destruction",
+      "La ressource asynchrone qui a causé la création de la nouvelle ressource",
+      "Le handle de timer courant",
+      "L'id de thread worker"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'id déclencheur relie les ressources asynchrones parent et enfant, formant le graphe causal sur lequel reposent diagnostics et propagation de contexte.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "theoretical",
+    "question": "Pourquoi AsyncLocalStorage est-il préféré à une variable de niveau module pour le contexte de requête ?",
+    "options": [
+      "Les variables de module ne peuvent pas contenir d'objets",
+      "ALS stocke le contexte sur disque",
+      "Les variables de module sont partagées entre requêtes concurrentes et entrent en course, ALS isole chaque flux async",
+      "Les globaux sont effacés entre les timers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les requêtes concurrentes s'entremêlent sur un même thread, donc un global unique serait écrasé ; ALS garde chaque flux logique séparé.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks",
+      "http"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "theoretical",
+    "question": "Que signale le hook destroy pour une ressource asynchrone ?",
+    "options": [
+      "La ressource ne sera jamais éligible au GC",
+      "Une nouvelle ressource est sur le point d'être créée avec le même id",
+      "Le contexte d'exécution a changé de thread",
+      "La ressource a été détruite et son emplacement est en cours de libération"
+    ],
+    "correctIndex": 3,
+    "explanation": "destroy est la notification finale du cycle de vie, permettant aux profileurs de libérer la comptabilité par ressource au lieu de la fuiter.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "theoretical",
+    "question": "Que garantit AsyncResource.runInAsyncScope ?",
+    "options": [
+      "Le callback s'exécute avec cette ressource comme contexte d'exécution courant",
+      "Le callback s'exécute sur un thread worker",
+      "La ressource est détruite avant le retour du callback",
+      "Le contexte asynchrone est gelé pour le processus"
+    ],
+    "correctIndex": 0,
+    "explanation": "runInAsyncScope lie l'executionAsyncId courant à la ressource pendant le callback, ce qui est la façon dont les primitives asynchrones personnalisées restaurent le contexte.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "theoretical",
+    "question": "Pourquoi activer les async hooks pour chaque ressource peut-il nuire aux performances ?",
+    "options": [
+      "Les hooks désactivent le pool de threads",
+      "Les hooks ajoutent des callbacks sur les cycles de vie des ressources dans tout le runtime, ajoutant une surcharge",
+      "Les hooks forcent des E/S synchrones",
+      "Les hooks sérialisent toutes les promesses"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des callbacks fins de cycle de vie pour des millions de ressources coûtent un CPU mesurable, donc le traçage en production les active sélectivement.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "theoretical",
+    "question": "En quoi AsyncLocalStorage.enterWith diffère-t-il de run() ?",
+    "options": [
+      "enterWith est synchrone uniquement et ignore les timers",
+      "run() modifie l'état global de façon permanente",
+      "enterWith change le contexte pour le reste du flux asynchrone courant sans portée de callback",
+      "Ils sont identiques en tous points"
+    ],
+    "correctIndex": 2,
+    "explanation": "enterWith mute le contexte courant à partir de ce point, pratique en middleware mais plus risqué que la forme scopée run().",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "theoretical",
+    "question": "Qu'identifie asyncIdSymbol dans les callbacks de hooks ?",
+    "options": [
+      "Un symbole renvoyé au code utilisateur pour un suivi manuel",
+      "La chaîne de type de la ressource",
+      "La raison de rejet de la promesse",
+      "Le symbole global utilisé par les canaux de diagnostic pour étiqueter les ids async"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les symboles asyncHooks étiquettent les objets avec leur identité de ressource asynchrone pour l'outillage interne et les canaux de diagnostic.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "theoretical",
+    "question": "Que fournit vm.compileFunction par rapport à runInContext ?",
+    "options": [
+      "Une fonction réutilisable compilée depuis une source avec des paramètres explicites et un contexte",
+      "Un sandboxing automatique contre du code non fiable",
+      "Une promesse qui se résout lorsque le script se termine",
+      "Une traduction de la source en TypeScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "compileFunction analyse la source une fois en un callable, évitant des créations répétées de scripts et laissant les hôtes lier le comportement des microtâches ou des globaux.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "theoretical",
+    "question": "Contre quoi l'option timeout de vm.Script protège-t-elle ?",
+    "options": [
+      "Les appels réseau du script",
+      "Une exécution synchrone infinie ou très longue dans la vm",
+      "Les callbacks asynchrones planifiés par le script",
+      "L'usage mémoire du processus hôte"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un timeout avorte du code synchrone incontrôlé dans le contexte, bien qu'il ne fasse pas de vm une frontière de sécurité pour du code non fiable.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm",
+      "security"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "theoretical",
+    "question": "À quoi un script dans un contexte vm peut-il accéder par défaut ?",
+    "options": [
+      "L'objet global complet de l'hôte y compris process",
+      "Les fichiers via un global fs automatique",
+      "Uniquement les globaux explicitement placés sur l'objet contextifié, plus les intrinsèques du langage",
+      "La fonction require de l'hôte"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un nouveau contexte reçoit son propre global amorcé depuis l'objet sandbox, donc des pouvoirs de l'hôte comme require sont absents sauf injection délibérée.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "theoretical",
+    "question": "Pourquoi les contextes vm sont-ils documentés comme n'étant pas un sandbox de sécurité ?",
+    "options": [
+      "vm exécute du code sur des threads worker",
+      "Les contextes partagent entièrement le tas de l'hôte",
+      "Les scripts peuvent toujours appeler process.exit",
+      "Les intrinsèques d'objet peuvent être atteintes via des chaînes de constructeurs pour échapper au contexte"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les chaînes de prototypes relient les contextes aux intrinsèques de l'hôte, donc du code déterminé peut s'échapper ; vm sert à isoler les globaux, pas à contenir du code non fiable.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm",
+      "security"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "theoretical",
+    "question": "Que exécute vm.runInThisContext ?",
+    "options": [
+      "Du code dans le contexte V8 courant du processus hôte",
+      "Du code dans un contexte vide fraîchement créé",
+      "Du code dans un thread worker",
+      "Du code compilé en un addon natif"
+    ],
+    "correctIndex": 0,
+    "explanation": "runInThisContext partage le contexte de l'appelant, utile pour compiler avec le cache vm tout en opérant sur les globaux de l'hôte.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "theoretical",
+    "question": "Que contrôle le passage d'options codeGeneration à un contexte ?",
+    "options": [
+      "Le niveau d'optimisation des scripts compilés",
+      "Si eval et new Function sont autorisés dans le contexte",
+      "Si les scripts peuvent utiliser des imports",
+      "La taille du tas du contexte"
+    ],
+    "correctIndex": 1,
+    "explanation": "codeGeneration peut refuser la génération dynamique de code dans un contexte ou la limiter au wasm de chaînes uniquement, resserrant les surfaces eval accidentelles.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm",
+      "security"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "theoretical",
+    "question": "Que réalise la construction d'un vm.Script sans l'exécuter ?",
+    "options": [
+      "Elle exécute la source dans un worker",
+      "Elle vérifie les types de la source par rapport au contexte",
+      "Elle compile la source pour des appels runInContext ultérieurs avec bytecode en cache",
+      "Elle enregistre le script comme un module"
+    ],
+    "correctIndex": 2,
+    "explanation": "Précompiler un Script sépare le coût d'analyse de celui d'exécution, laissant les hôtes réutiliser du code compilé sur de nombreuses exécutions en contexte.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm",
+      "performance"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "theoretical",
+    "question": "Que rapporte vm.isContext(obj) ?",
+    "options": [
+      "Si obj est un contexte de promesse",
+      "Si l'objet est gelé",
+      "Si un script a fini de s'exécuter",
+      "Si obj a été contextifié comme un sandbox global vm"
+    ],
+    "correctIndex": 3,
+    "explanation": "isContext distingue les objets simples des globaux contextifiés, empêchant la réutilisation accidentelle d'objets non-contextes comme sandboxes.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "theoretical",
+    "question": "Comment les options microtaskMode affectent-elles les contextes vm ?",
+    "options": [
+      "Elles choisissent si les microtâches de promesses s'exécutent automatiquement avec les changements de contexte ou manuellement",
+      "Elles changent le nombre de threads worker",
+      "Elles désactivent les timers dans le contexte",
+      "Elles chiffrent les scripts compilés"
+    ],
+    "correctIndex": 0,
+    "explanation": "microtaskMode \"afterEvaluate\" exécute les microtâches en file lorsqu'un script se termine, reflétant l'exécution normale de plus près que les modes manuels.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "theoretical",
+    "question": "Quel est un usage légitime de vm dans des applications Node.js ?",
+    "options": [
+      "Exécuter des téléversements utilisateur arbitraires avec un confinement garanti",
+      "Exécuter du code de templating ou de plugin avec des globaux séparés et des intrinsèques contrôlées",
+      "Remplacer les processus enfants pour du code non fiable",
+      "Décharger du travail CPU vers des threads parallèles"
+    ],
+    "correctIndex": 1,
+    "explanation": "vm convient à du code fiable ou semi-fiable nécessitant une isolation des globaux, comme les bundlers et moteurs de templates, pas au confinement de code hostile.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "theoretical",
+    "question": "Que fournit principalement le démarrage du REPL avec node --interactive ?",
+    "options": [
+      "Un serveur web local pour le débogage",
+      "Un rechargement automatique lors des changements de fichiers",
+      "Un prompt interactif pour évaluer des expressions dans un contexte persistant",
+      "Un watcher de test intégré"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le REPL évalue des instructions de façon interactive, préservant les liaisons entre lignes, ce qui en fait une sonde rapide de l'état runtime.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl",
+      "debugging"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "theoretical",
+    "question": "Que fait la commande REPL .load filename ?",
+    "options": [
+      "Elle télécharge un module depuis le registre",
+      "Elle enregistre l'historique de session dans un fichier",
+      "Elle redémarre Node avec ce fichier d'entrée",
+      "Elle évalue le contenu d'un fichier dans le contexte du REPL"
+    ],
+    "correctIndex": 3,
+    "explanation": ".load exécute un fichier script ligne par ligne dans le contexte partagé, utile pour reproduire des étapes de configuration de façon interactive.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "theoretical",
+    "question": "Que fait la commande REPL .save filename ?",
+    "options": [
+      "Elle écrit l'historique de session saisi dans un fichier",
+      "Elle photographie le tas sur disque",
+      "Elle enregistre définitivement toutes les variables de modules",
+      "Elle persiste le REPL vers un processus d'arrière-plan"
+    ],
+    "correctIndex": 0,
+    "explanation": ".save capture les lignes évaluées jusqu'ici, permettant à une session exploratoire de devenir un script réutilisable.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "theoretical",
+    "question": "Comment les options de repl.start peuvent-elles personnaliser un REPL intégré ?",
+    "options": [
+      "Seule la chaîne de prompt peut être changée",
+      "Via les options prompt, input, output, terminal et evaluator",
+      "Via exclusivement les champs repl de package.json",
+      "Les options sont ignorées en Node 20"
+    ],
+    "correctIndex": 1,
+    "explanation": "repl.start accepte des flux et des options de formatage, de sorte que des outils peuvent intégrer une console via sockets ou pipes.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "theoretical",
+    "question": "Que réalise la définition d'une commande point personnalisée avec replServer.defineCommand ?",
+    "options": [
+      "Elle enregistre un nouveau script npm",
+      "Elle crée un alias shell sur l'hôte",
+      "Elle ajoute une nouvelle .command gérée par votre fonction dans le REPL",
+      "Elle ajoute une fonction globale à chaque module"
+    ],
+    "correctIndex": 2,
+    "explanation": "defineCommand étend le vocabulaire interactif, par exemple .inspect pour afficher l'état de l'application à la demande.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "theoretical",
+    "question": "Pourquoi la variable underscore _ du REPL se met-elle à jour après chaque évaluation ?",
+    "options": [
+      "C'est le nom du fichier courant",
+      "Elle compte les instructions évaluées",
+      "Elle stocke la dernière erreur levée",
+      "Elle contient toujours le résultat de la dernière expression évaluée"
+    ],
+    "correctIndex": 3,
+    "explanation": "_ est une liaison de commodité mise à jour à chaque évaluation, écho des variables d'historique shell pour des expressions de suivi rapides.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "theoretical",
+    "question": "Que permettent repl.setBuiltinModules ou des ajouts au contexte dans un REPL personnalisé ?",
+    "options": [
+      "Des variables prédéfinies sont placées dans le contexte du REPL pour un usage immédiat",
+      "Les modules intégrés sont retirés du binaire",
+      "Tous les futurs require renvoient l'objet contexte",
+      "Le prompt devient une fonction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Amorcer le contexte (par exemple avec un objet app) rend pratique le débogage interactif d'un système vivant.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl",
+      "debugging"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "theoretical",
+    "question": "Que fait la commande .exit dans le REPL ?",
+    "options": [
+      "Elle lève une exception dans la session",
+      "Elle quitte le REPL, et le processus s'il est la boucle principale",
+      "Elle efface le contexte d'évaluation",
+      "Elle enregistre l'historique et redémarre"
+    ],
+    "correctIndex": 1,
+    "explanation": ".exit ferme le serveur ; pour le REPL terminal par défaut, cela termine aussi le processus Node.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "theoretical",
+    "question": "Comment la complétion par tabulation dans le REPL aide-t-elle le débogage exploratoire ?",
+    "options": [
+      "Elle complète automatiquement les noms de paquets npm",
+      "Elle télécharge la documentation des symboles",
+      "Elle propose des noms de propriétés basés sur les objets évalués",
+      "Elle exécute la première expression suggérée"
+    ],
+    "correctIndex": 2,
+    "explanation": "La complétion inspecte des objets vivants pour suggérer des propriétés, accélérant la sonde de formes inconnues sans référence.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "theoretical",
+    "question": "Pourquoi les liaisons let définies au REPL ne sont-elles pas toujours réaffectables entre entrées ?",
+    "options": [
+      "Le REPL gèle toutes les liaisons après création",
+      "Les variables REPL sont stockées sur disque et verrouillées",
+      "let est converti en const dans le REPL",
+      "Chaque entrée REPL s'évalue dans un contexte partagé mais les règles de redéclaration lexicale s'appliquent toujours par unité d'évaluation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Redéclarer un nom let dans une ligne REPL ultérieure peut lever une erreur car le contexte retient la déclaration lexicale précédente, imitant les règles de portée de module.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "theoretical",
+    "question": "Que fait util.callbackify ?",
+    "options": [
+      "Il convertit une fonction renvoyant une promesse en une fonction à callback error-first",
+      "Il enveloppe les callbacks en promesses",
+      "Il mémoïse les résultats de callbacks",
+      "Il convertit les fonctions synchrones en fonctions async"
+    ],
+    "correctIndex": 0,
+    "explanation": "callbackify est l'inverse de promisify, permettant à des implémentations basées sur les promesses de servir des consommateurs hérités à callbacks.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "theoretical",
+    "question": "Que produit util.deprecate(fn, message) ?",
+    "options": [
+      "Une fonction retirée qui lève LegacyError",
+      "Une fonction enveloppée qui émet un avertissement de dépréciation à la première utilisation",
+      "Des commentaires de documentation pour la fonction",
+      "Une promesse rejetée avec le message"
+    ],
+    "correctIndex": 1,
+    "explanation": "deprecate enveloppe les API pour que les appelants apprennent leur obsolescence pendant que l'ancien comportement fonctionne encore durant une période de transition.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "theoretical",
+    "question": "Qu'améliore util.isDeepStrictEqual par rapport à assert.deepStrictEqual pour les comparaisons ?",
+    "options": [
+      "Il compare les fonctions par texte source",
+      "Il ignore complètement les prototypes",
+      "Il renvoie un booléen au lieu de lever en cas d'écart",
+      "Il sérialise d'abord les objets en JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "isDeepStrictEqual alimente assert en interne mais rapporte des résultats booléens, pratique pour des prédicats et des diagnostics personnalisés.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "assert"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "theoretical",
+    "question": "Que détecte le prédicat util.types.isProxy ?",
+    "options": [
+      "Si une valeur est une configuration de proxy réseau",
+      "Si un objet a une chaîne de prototypes",
+      "Si une fonction a été enveloppée par util.promisify",
+      "Si une valeur est un Proxy créé avec le constructeur Proxy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les prédicats de types introspectent les classes internes de façon fiable, y compris en détectant des wrappers Proxy que typeof ne peut pas identifier.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "theoretical",
+    "question": "Que demande util.inspect avec { depth: null } ?",
+    "options": [
+      "Une inspection à profondeur illimitée des objets imbriqués",
+      "Aucune propriété du tout",
+      "Une profondeur mesurée en ticks de promesses",
+      "Une représentation JSON à la place"
+    ],
+    "correctIndex": 0,
+    "explanation": "depth null retire la troncature par défaut pour que des structures entièrement imbriquées s'affichent, au prix d'une sortie potentiellement énorme.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "console"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "theoretical",
+    "question": "Que mappe util.getSystemErrorName(code) ?",
+    "options": [
+      "Les codes HTTP vers des phrases de raison",
+      "Les valeurs errno numériques vers leurs noms symboliques comme ENOENT",
+      "Les noms de modules vers des chemins de fichiers",
+      "Les numéros de signaux vers des fonctions gestionnaires"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les noms d'erreurs système traduisent des codes errno bruts de libuv en codes chaîne sur lesquels le code JavaScript branche.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "theoretical",
+    "question": "Pourquoi util.format est-il préféré à une concaténation manuelle pour des chaînes de débogage ?",
+    "options": [
+      "Il chiffre la chaîne de sortie",
+      "Il écrit toujours sur stderr",
+      "Il gère les placeholders, arguments supplémentaires et l'inspection d'objets de façon cohérente",
+      "Il renvoie un Buffer au lieu d'une chaîne"
+    ],
+    "correctIndex": 2,
+    "explanation": "format applique une substitution de style printf et ajoute les arguments excédentaires inspectés, réduisant les bugs de chaînes ad hoc dans le code de journalisation.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "logging"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "theoretical",
+    "question": "Que distingue util.types.isAnyArrayBuffer que instanceof pourrait manquer ?",
+    "options": [
+      "Les typed arrays des tableaux ordinaires",
+      "Les chaînes primitives des objets String",
+      "Les fonctions des fonctions fléchées",
+      "SharedArrayBuffer de ArrayBuffer entre contextes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les prédicats de type interne reconnaissent des objets intégrés même créés dans un autre realm, où les vérifications instanceof peuvent échouer.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "theoretical",
+    "question": "Que fait util.promisify avec un symbole promisify personnalisé sur une fonction ?",
+    "options": [
+      "Il préfère l'implémentation fournie sous util.promisify.custom",
+      "Il lève une erreur car les hooks personnalisés sont interdits",
+      "Il ignore les callbacks et se rejette",
+      "Il appelle la fonction deux fois"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les bibliothèques peuvent exposer une version promesse native via le symbole personnalisé afin que promisify l'utilise directement au lieu d'envelopper des callbacks.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "theoretical",
+    "question": "Que fournit util.log dans Node.js moderne ?",
+    "options": [
+      "Une expédition de journaux JSON structurés",
+      "Une ligne horodatée écrite sur stdout, héritée des helpers de débogage hérités",
+      "Un remplacement de console.error",
+      "Une rotation de fichiers pour les archives de journaux"
+    ],
+    "correctIndex": 1,
+    "explanation": "util.log préfixe les messages d'un horodatage et écrit sur stdout ; la plupart du code moderne préfère encore console ou une bibliothèque de journalisation.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "logging"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "theoretical",
+    "question": "Que fait stream.pipeline lorsqu'un flux de la chaîne émet une erreur ?",
+    "options": [
+      "Il met en pause indéfiniment en attendant plus de données",
+      "Il retente automatiquement le flux en échec",
+      "Il détruit tous les flux du pipeline et rapporte l'erreur à son callback ou à sa promesse",
+      "Il journalise l'erreur et continue avec les autres flux"
+    ],
+    "correctIndex": 2,
+    "explanation": "pipeline câble la propagation d'erreurs et le nettoyage, remplaçant des chaînes pipe manuelles qui fuient des flux à moitié ouverts en cas d'échec.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "theoretical",
+    "question": "Que signale readable.push(null) dans un Readable personnalisé ?",
+    "options": [
+      "Un bloc vide à livrer en aval",
+      "Une demande de pause au consommateur",
+      "La destruction du flux",
+      "Fin des données, aucun autre bloc ne sera produit"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pousser null marque la fin de fichier, déclenchant les événements end en aval après le vidage des blocs tamponnés.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "theoretical",
+    "question": "Qu'autorise un flux Duplex que Transform ne met pas en avant ?",
+    "options": [
+      "Lire et écrire simultanément sur un même handle de type socket",
+      "Des côtés lisible et inscriptible indépendants qui n'ont pas à transformer les données en lockstep",
+      "Une contre-pression automatique sans côté inscriptible",
+      "Un fonctionnement synchrone uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Duplex modélise des sockets où les deux directions coulent indépendamment, tandis que Transform lie les blocs de sortie à la transformation d'entrée.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams",
+      "net"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "theoretical",
+    "question": "Que change readable.pipe(destination, { end: false }) ?",
+    "options": [
+      "Les données contournent la logique de transformation de la destination",
+      "La destination n'est pas terminée automatiquement lorsque la source se termine",
+      "La source est détruite à l'achèvement",
+      "La contre-pression est entièrement désactivée"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'option end:false permet à un lisible d'alimenter une destination qui doit rester ouverte pour plus de sources ou une fermeture manuelle.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "theoretical",
+    "question": "Que rapporte stream.finished(stream, callback) ?",
+    "options": [
+      "Uniquement un achèvement réussi, jamais d'erreurs",
+      "Le nombre de blocs traités",
+      "Lorsqu'un flux n'est plus lisible, inscriptible ou a émis une erreur, en invoquant le callback une fois",
+      "Si le flux a été mis en pause"
+    ],
+    "correctIndex": 2,
+    "explanation": "finished normalise end, finish, close et error en un seul signal d'achèvement pour des objets arbitraires de type flux.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "theoretical",
+    "question": "En quoi le mode mis en pause diffère-t-il du mode fluide sur un Readable ?",
+    "options": [
+      "Le mode mis en pause désactive la mise en tampon",
+      "Le mode fluide exige une destination pipe",
+      "Les flux mis en pause ne peuvent pas être attendus",
+      "Le mode mis en pause tire les données via read() à la demande, le mode fluide émet des événements data dès disponibilité"
+    ],
+    "correctIndex": 3,
+    "explanation": "Attacher un écouteur data bascule en mode fluide ; sans écouteur, les consommateurs lisent explicitement les blocs et contrôlent le rythme.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "theoretical",
+    "question": "Que fait temporairement writable.cork() ?",
+    "options": [
+      "Il tamponne les écritures sans vidage jusqu'à l'appel d'uncork()",
+      "Il détruit l'inscriptible",
+      "Il convertit le flux en lisible",
+      "Il met en pause le côté lisible d'un duplex"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le corking regroupe de nombreuses petites écritures en moins d'opérations sous-jacentes, optimisation de type Nagle pour des rafales d'écritures synchrones.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "theoretical",
+    "question": "Que change l'option objectMode pour un flux ?",
+    "options": [
+      "Le flux encode automatiquement tout en JSON",
+      "Les blocs sont des valeurs JavaScript arbitraires au lieu de Buffers ou de chaînes",
+      "La contre-pression est désactivée",
+      "Les blocs sont diffusés via un port worker"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les flux en mode objet passent des objets entiers entre étapes, adaptés aux pipelines d'enregistrements plutôt qu'au traitement d'octets.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "theoretical",
+    "question": "Pourquoi attacher des écouteurs d'erreur à chaque flux d'un pipeline construit avec pipe ?",
+    "options": [
+      "Les écouteurs d'erreur ralentissent le pipeline de façon mesurable",
+      "Seuls les flux Transform émettent des erreurs",
+      "pipe ne transmet pas les erreurs, une erreur non gérée sur une étape peut planter le processus",
+      "Les erreurs sont dupliquées automatiquement vers toutes les étapes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un pipe manuel laisse chaque flux responsable de ses propres erreurs, ce qui explique l'existence de pipeline() pour centraliser propagation et nettoyage.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "theoretical",
+    "question": "Que rapporte readable.readableFlowing ?",
+    "options": [
+      "Le nombre d'octets tamponnés",
+      "Si le flux est en mode objet",
+      "La valeur highWaterMark",
+      "null lorsque mis en pause par des appels read explicites, true lorsque fluide, false lorsque mis en pause par contre-pression"
+    ],
+    "correctIndex": 3,
+    "explanation": "readableFlowing distingue la mise en pause explicite des états fluide prêt-pour-consommateur et mis en pause par contre-pression.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "theoretical",
+    "question": "Que contrôle Buffer.poolSize ?",
+    "options": [
+      "La taille du pool d'allocation partagée pour les petits Buffers (8 KiB par défaut)",
+      "Le nombre maximal de sockets connectés",
+      "Combien de Buffers peuvent exister à la fois",
+      "La taille du pool de l'agent HTTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les petites allocations sont découpées dans un slab mis en pool pour l'efficacité, donc poolSize règle ce slab sans affecter la sémantique.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "theoretical",
+    "question": "Pourquoi éviter Buffer.allocUnsafe(Slow) à moins que tout le buffer ne soit écrasé ?",
+    "options": [
+      "Il s'exécute plus lentement que alloc dans tous les cas",
+      "Il peut exposer une mémoire obsolète de données précédentes si des octets restent non initialisés",
+      "Il ne peut pas être utilisé avec subarray",
+      "Il désactive le décodage UTF-8"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une mémoire non initialisée est un danger de sécurité et de correction ; allocUnsafe est un outil de performance uniquement lorsque chaque octet est immédiatement écrit.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers",
+      "security"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "theoretical",
+    "question": "Que teste buf.includes(value) ?",
+    "options": [
+      "Si une clé existe dans un objet simple",
+      "Si le buffer est un subarray de son pool",
+      "Si le buffer contient les octets, la chaîne, le nombre ou l'autre Buffer donnés",
+      "Si la longueur du buffer dépasse une limite"
+    ],
+    "correctIndex": 2,
+    "explanation": "includes effectue une recherche de sous-séquence sur le contenu en octets, avec un encodage optionnel et un décalage en octets.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "theoretical",
+    "question": "Que renvoie Buffer.compare pour des octets lexicographiquement supérieurs ?",
+    "options": [
+      "0",
+      "-1",
+      "undefined",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "compare renvoie -1, 0 ou 1 reflétant l'ordre lexicographique des octets, ce qui le rend utilisable comme comparateur de Array.sort.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "theoretical",
+    "question": "En quoi buf.swap16() diffère-t-il des lectures Buffer typiques ?",
+    "options": [
+      "Il échange l'ordre des octets de chaque entier 16 bits sur place pour une conversion d'endianness",
+      "Il inverse le buffer entier",
+      "Il trie les octets par ordre croissant",
+      "Il convertit l'encodage hex en octets"
+    ],
+    "correctIndex": 0,
+    "explanation": "swap16/32/64 effectuent des transformations d'endianness en place, essentielles pour interpréter des protocoles binaires en ordre réseau.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers",
+      "encoding"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "theoretical",
+    "question": "Que crée Buffer.from(arrayBuffer, byteOffset, length) ?",
+    "options": [
+      "Une copie profonde des octets de l'ArrayBuffer",
+      "Une vue partageant la mémoire avec l'ArrayBuffer fourni",
+      "Une allocation du pool sans rapport avec l'entrée",
+      "Un buffer encodé en chaîne"
+    ],
+    "correctIndex": 1,
+    "explanation": "Envelopper un ArrayBuffer crée une vue partagée, de sorte que les mutations sont visibles via le Buffer et le buffer sous-jacent.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "theoretical",
+    "question": "Que renvoie buf.copy(target, targetStart) ?",
+    "options": [
+      "Les octets restants dans la source",
+      "Une promesse pour l'achèvement de la copie",
+      "Le nombre d'octets copiés",
+      "Le buffer cible lui-même"
+    ],
+    "correctIndex": 2,
+    "explanation": "copy effectue un memcpy borné vers la cible et rapporte combien d'octets tiennent, respectant les deux longueurs et les décalages.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "theoretical",
+    "question": "Pourquoi Buffer.prototype.fill peut-il lever une RangeError ?",
+    "options": [
+      "Lors du remplissage avec une chaîne multi-octets sans encodage",
+      "Lorsque le buffer est mis en pool",
+      "Lorsque la valeur est un nombre supérieur à 255 après coercition",
+      "Lorsque les décalages start ou end tombent hors des bornes du buffer"
+    ],
+    "correctIndex": 3,
+    "explanation": "fill respecte une vérification de bornes comme les autres écritures indexées ; des décalages hors plage signalent une erreur de programmation plutôt qu'une troncature silencieuse.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "theoretical",
+    "question": "Qu'exige buf.equals(other) pour renvoyer true ?",
+    "options": [
+      "Des octets identiques et une longueur identique, comparés sans danger",
+      "Le même objet ArrayBuffer sous-jacent",
+      "Des coercitions de chaînes égales",
+      "Que les deux buffers soient des allocations du pool"
+    ],
+    "correctIndex": 0,
+    "explanation": "equals compare le contenu octet par octet, donc des allocations distinctes avec les mêmes octets comparent égales.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "theoretical",
+    "question": "Quel est le rôle de slowBuffer dans des contextes hérités ?",
+    "options": [
+      "Un chemin d'encodage plus rapide que Buffer.from",
+      "Une allocation non mise en pool pour des buffers plus grands que Buffer.poolSize ou des slices nécessitant des slabs dédiés",
+      "Un cache partagé pour des chaînes décodées",
+      "Un alias déprécié de allocUnsafe strictement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les buffers grands ou longue durée évitent le pool pour ne pas épingler tout le slab, échangeant un coût d'allocation contre une efficacité mémoire.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers",
+      "performance"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "theoretical",
+    "question": "Que fait fs.createReadStream lorsque le fichier n'existe pas ?",
+    "options": [
+      "Il lève une erreur synchrone au moment de la création",
+      "Il produit silencieusement un flux vide",
+      "Il émet un événement d'erreur de façon asynchrone à l'ouverture",
+      "Il réessaie jusqu'à l'apparition du fichier"
+    ],
+    "correctIndex": 2,
+    "explanation": "La création de flux est paresseuse, donc ENOENT remonte comme événement d'erreur une fois l'ouverture tentée, ce que les utilisateurs de pipeline doivent gérer.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs",
+      "streams"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "theoretical",
+    "question": "Que fait fs.appendFile différemment de writeFile avec le flag \"a\" ?",
+    "options": [
+      "writeFile avec \"a\" tronque avant d'ajouter",
+      "appendFile exige que le fichier existe",
+      "appendFile écrit toujours au décalage zéro",
+      "appendFile crée le fichier s'il manque et ajoute sans tronquer, effet similaire"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les deux ajoutent sans danger pour un usage typique ; appendFile est la commodité async dédiée qui encode les données et ferme après écriture.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "theoretical",
+    "question": "Que renvoie fs.opendir que readdir ne met pas en avant ?",
+    "options": [
+      "Un handle Dir pour une lecture incrémentale avec itération async",
+      "Le contenu des fichiers sous forme de chaîne",
+      "Les événements watch pour le répertoire",
+      "Des liens durs vers les fichiers contenus"
+    ],
+    "correctIndex": 0,
+    "explanation": "opendir expose un curseur sur les entrées pour de grands répertoires, évitant de charger tous les noms en mémoire d'un coup.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "theoretical",
+    "question": "Que garantissent les flags fs comme \"wx\" ?",
+    "options": [
+      "Le fichier est tronqué et rendu inscriptible uniquement",
+      "Le fichier ne doit pas exister, et la création échoue s'il existe",
+      "Les lectures réussissent même sur des handles en écriture seule",
+      "Le fichier est ouvert en mode ajout avec exclusivité"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le modificateur x rend l'ouverture exclusive, façon sans course de revendiquer un nom de fichier comme un verrou ou un artefact de sortie.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "theoretical",
+    "question": "Qu'offre fs.promises.cp par rapport à une copie récursive manuelle ?",
+    "options": [
+      "Une compression automatique des fichiers copiés",
+      "Un rollback sur les échecs partiels par défaut",
+      "Une copie récursive intégrée avec des options pour déréférencer les symlinks et préserver les horodatages",
+      "Un transfert réseau entre hôtes"
+    ],
+    "correctIndex": 2,
+    "explanation": "cp gère les arbres de répertoires et les options de métadonnées en un appel, remplaçant une récursion manuelle sujette à erreurs.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "theoretical",
+    "question": "Pourquoi utiliser des écritures atomiques (écrire un fichier temporaire, puis renommer) pour des fichiers importants ?",
+    "options": [
+      "Les fichiers temporaires se compressent mieux",
+      "Le renommage préserve automatiquement les permissions du fichier",
+      "Cela évite entièrement fsync",
+      "Le renommage est atomique sur le même système de fichiers, donc les lecteurs ne voient jamais un fichier à moitié écrit"
+    ],
+    "correctIndex": 3,
+    "explanation": "Écrire dans un temporaire puis renommer donne une visibilité tout-ou-rien, protégeant contre un plantage en pleine écriture du fichier cible.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs",
+      "security"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "theoretical",
+    "question": "Sur quoi fs.statSync().isDirectory() permet-il aux appelants de brancher ?",
+    "options": [
+      "Si le chemin réfère à un répertoire plutôt qu'à un fichier ou un autre type",
+      "Si les permissions autorisent la lecture",
+      "Combien d'entrées contient le répertoire",
+      "Si le chemin est un symlink"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les prédicats stats classent les objets du système de fichiers, permettant au code de choisir récursion, streaming ou chemins d'erreur de façon appropriée.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "theoretical",
+    "question": "Que change l'option encoding pour fs.readFile ?",
+    "options": [
+      "Elle change l'encodage du fichier sur disque",
+      "Elle se résout avec une chaîne décodée au lieu d'un Buffer",
+      "Elle active le streaming au lieu d'un chargement complet",
+      "Elle compresse les données renvoyées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passer un encodage déclenche un décodage après lecture, commodité lorsque les appelants veulent directement du texte.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs",
+      "encoding"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "theoretical",
+    "question": "Que crée fs.mkdtemp ?",
+    "options": [
+      "Un répertoire en mémoire supprimé à la fermeture",
+      "Un symlink vers le dossier temp système",
+      "Un répertoire temporaire au nom unique avec un préfixe fourni",
+      "Un handle de fichier pour le répertoire temporaire"
+    ],
+    "correctIndex": 2,
+    "explanation": "mkdtemp génère des répertoires temporaires sans collision, plus sûr que de deviner des noms pour des jobs concurrents.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "theoretical",
+    "question": "Quel est le rôle des garanties dites de durabilité de fs.fsync ?",
+    "options": [
+      "Il chiffre le fichier au repos",
+      "Il verrouille le fichier contre d'autres processus",
+      "Il compresse les écritures en un seul syscall",
+      "Il vide les données du fichier vers le stockage avant de revenir, survivant mieux aux plantages OS"
+    ],
+    "correctIndex": 3,
+    "explanation": "fsync demande à l'OS de persister les pages salies, rétrécissant la fenêtre où un plantage perd des données récemment acquittées.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs",
+      "deployment"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "theoretical",
+    "question": "Que fait path.normalize à des séparateurs redondants et des segments point ?",
+    "options": [
+      "Il les effondre tout en préservant la nature relative ou absolue",
+      "Il rend le chemin absolu en utilisant cwd",
+      "Il résout les symlinks vers les vrais chemins",
+      "Il retire l'extension"
+    ],
+    "correctIndex": 0,
+    "explanation": "normalize nettoie des redondances lexicales comme // et ./ sans toucher au système de fichiers ni ancrer le chemin.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "theoretical",
+    "question": "Que calcule path.relative(from, to) ?",
+    "options": [
+      "La forme absolue des deux arguments",
+      "Un chemin relatif du premier répertoire vers la seconde cible",
+      "Si les deux chemins sont égaux",
+      "Le répertoire préfixe commun"
+    ],
+    "correctIndex": 1,
+    "explanation": "relative dérive les étapes ../ nécessaires pour voyager d'un emplacement à un autre, utile pour générer des liens entre fichiers.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "theoretical",
+    "question": "Que vérifie path.isAbsolute ?",
+    "options": [
+      "Si le fichier existe sur disque",
+      "Si le chemin ne contient aucun segment point",
+      "Si le chemin commence par un séparateur racine pour la plateforme",
+      "Si tous les parents sont lisibles"
+    ],
+    "correctIndex": 2,
+    "explanation": "isAbsolute est un test lexical d'enracinement, décidant si resolve doit ancrer à cwd ou garder le chemin tel quel.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "theoretical",
+    "question": "Comment path.parse décompose-t-il un chemin de fichier ?",
+    "options": [
+      "En lecteur, volume et points de montage par OS",
+      "En segments plus bits de permission",
+      "En protocole URL, hôte et pathname",
+      "En composants root, dir, base, ext et name"
+    ],
+    "correctIndex": 3,
+    "explanation": "parse découpe un chemin en champs structurés, rendant extensions et gestion de répertoires explicites au lieu de découpages de chaînes.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "theoretical",
+    "question": "Pourquoi préférer path.join à une concaténation manuelle de chaînes avec des séparateurs ?",
+    "options": [
+      "join utilise le séparateur de la plateforme et normalise les segments, supprimant des bugs spécifiques à l'OS",
+      "join garantit des résultats absolus",
+      "join préserve exactement les barres obliques finales",
+      "join résout les symlinks pendant la concaténation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une concaténation manuelle avec \"/\" casse sous Windows et manque la normalisation, tandis que join et resolve gèrent les règles multiplateformes.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path",
+      "fs"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "theoretical",
+    "question": "Que fournit l'espace de noms path.win32 sur des systèmes POSIX ?",
+    "options": [
+      "Un remplacement du module fs",
+      "Une analyse de chemin de style Windows quel que soit l'hôte",
+      "Une conversion automatique des chemins POSIX pour l'écriture",
+      "Un accès aux métadonnées des lecteurs Windows"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les espaces de noms posix et win32 explicites permettent aux outils de traiter des chemins étrangers de façon déterministe dans les tests et le code de protocole.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "theoretical",
+    "question": "Que contient path.sep ?",
+    "options": [
+      "Une liste d'extensions prises en charge",
+      "Le répertoire de travail courant",
+      "Le caractère séparateur de chemin de la plateforme",
+      "Le délimiteur des entrées PATH de l'environnement sur certaines docs"
+    ],
+    "correctIndex": 2,
+    "explanation": "sep vaut \"/\" en POSIX et \"\\\" sous Windows, tandis que delimiter (deux-points ou point-virgule) sépare les entrées PATH.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "theoretical",
+    "question": "Que fait path.format avec un objet analysé ?",
+    "options": [
+      "Il vérifie que le chemin existe",
+      "Il convertit le chemin en URL",
+      "Il normalise la casse pour Windows",
+      "Il réassemble root, dir, base et ext en une chaîne de chemin"
+    ],
+    "correctIndex": 3,
+    "explanation": "format est l'inverse de parse, reconstruisant un chemin depuis des composants qu'un appelant a pu modifier.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "theoretical",
+    "question": "Que se passe-t-il dans path.resolve lorsqu'un segment ultérieur est absolu ?",
+    "options": [
+      "Les segments précédents sont écartés et la résolution redémarre depuis ce segment absolu",
+      "Une erreur est levée pour des chemins mixtes",
+      "Le segment absolu est ajouté comme enfant",
+      "cwd est préfixé dans tous les cas"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les segments absolus les plus à droite réinitialisent la résolution, reflétant le comportement des URL et expliquant des résultats surprenants de resolve avec des entrées utilisateur.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path",
+      "url"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "theoretical",
+    "question": "Que renvoie path.dirname ?",
+    "options": [
+      "Uniquement l'extension de fichier",
+      "Tous les composants sauf le dernier du chemin",
+      "Le répertoire racine seul",
+      "Le vrai chemin entièrement résolu"
+    ],
+    "correctIndex": 1,
+    "explanation": "dirname retire le segment final, moyen standard de localiser le répertoire parent d'un fichier depuis son chemin complet.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "theoretical",
+    "question": "Que renvoie fs.watch que les appelants doivent finir par invoquer ?",
+    "options": [
+      "Une promesse se résolvant au premier changement",
+      "La chaîne du nom de fichier surveillé",
+      "Un FSWatcher avec close() pour arrêter la surveillance",
+      "Un flux lisible du contenu du fichier"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le handle watcher détient des ressources OS ; le fermer les libère et permet au processus de s'arrêter si rien d'autre n'est en attente.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "fs"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "theoretical",
+    "question": "Que permet l'option recursive de fs.watch sur les plateformes prises en charge ?",
+    "options": [
+      "Suivre récursivement les symlinks indéfiniment",
+      "Surveiller automatiquement les répertoires parents",
+      "Sonder manuellement chaque sous-répertoire",
+      "Surveiller un arbre de répertoires et signaler les changements imbriqués"
+    ],
+    "correctIndex": 3,
+    "explanation": "La surveillance récursive (dépendante de la plateforme) signale les changements dans tout un arbre, bien que le support Linux soit arrivé plus tard que macOS et Windows.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "theoretical",
+    "question": "Pourquoi les éditeurs déclenchent-ils parfois plusieurs événements de changement pour un seul enregistrement ?",
+    "options": [
+      "Les motifs d'enregistrement atomique renomment ou réécrivent les fichiers, générant plusieurs notifications du système de fichiers",
+      "fs.watch duplique chaque événement par spécification",
+      "Un seul événement ne peut jamais se déclencher par processus",
+      "Les intervalles de sondage regroupent délibérément les événements"
+    ],
+    "correctIndex": 0,
+    "explanation": "Anti-rebondir les événements de changement dans le code utilisateur absorbe la rafale provenant des enregistrements par renommage et des écritures partielles.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "theoretical",
+    "question": "Qu'échange l'option d'intervalle de sondage de fs.watchFile ?",
+    "options": [
+      "L'intervalle n'a aucun effet sur la détection",
+      "Des intervalles plus bas détectent plus tôt à plus de coût CPU ; des intervalles plus hauts coûtent moins cher mais sont plus lents",
+      "Le sondage désactive la détection de renommage",
+      "Les intervalles supérieurs à une seconde sont rejetés"
+    ],
+    "correctIndex": 1,
+    "explanation": "watchFile fait un stat du fichier périodiquement, donc le réglage d'intervalle équilibre réactivité et sondage actif sur des hôtes de production.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "performance"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "theoretical",
+    "question": "Quels types d'événements du système de fichiers fs.watch peut-il signaler ?",
+    "options": [
+      "Uniquement des erreurs, jamais des changements réussis",
+      "Des jetons de types HTTP GET et POST",
+      "Les noms d'événements \"rename\" et \"change\" avec un nom de fichier optionnel",
+      "Des états de règlement de promesses"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'écouteur reçoit un eventType rename ou change, que le code utilise pour décider de relire ou de resurveiller le chemin.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "theoretical",
+    "question": "Pourquoi les watchers doivent-ils gérer un argument filename null ?",
+    "options": [
+      "Null signifie que le fichier a été supprimé définitivement",
+      "Les noms de fichiers sont toujours fournis lorsque les événements sont réels",
+      "Null indique une erreur de permission",
+      "Certaines plateformes ne peuvent pas identifier quel fichier a changé dans une surveillance de répertoire"
+    ],
+    "correctIndex": 3,
+    "explanation": "La portabilité exige de traiter un filename null comme un changement inconnu et de rescanner le répertoire au besoin.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "theoretical",
+    "question": "Que réalise watcher.unref() ?",
+    "options": [
+      "Il permet au processus de s'arrêter même pendant que le watcher est encore actif",
+      "Il retire tous les écouteurs du watcher",
+      "Il convertit le watcher en mode sondage",
+      "Il met en pause la livraison d'événements jusqu'à l'appel de ref"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les watchers unref ne maintiennent pas Node en vie par eux-mêmes, utile pour des moniteurs d'arrière-plan dans des scripts qui se terminent par ailleurs.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "timers"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "theoretical",
+    "question": "Quand fs.watchFile est-il préférable à fs.watch ?",
+    "options": [
+      "Lorsque des sémantiques de sondage multiplateformes cohérentes comptent plus que l'immédiateté",
+      "Lorsque la surveillance récursive de répertoires est requise",
+      "Lorsque aucun réglage d'intervalle n'est souhaité",
+      "Lors de la surveillance de systèmes de fichiers réseau sans notifications"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le sondage de watchFile fonctionne partout où stat fonctionne, y compris les montages réseau, quoiqu'avec une latence fixée par l'intervalle.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "fs"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "theoretical",
+    "question": "Que doit faire le code après un événement rename sur un fichier surveillé ?",
+    "options": [
+      "L'ignorer, les watchers suivent les inodes automatiquement partout",
+      "Arrêter immédiatement le processus",
+      "Supposer que le chemin d'origine a pu disparaître et envisager de rétablir la surveillance",
+      "Supprimer les écouteurs du watcher"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les enregistrements par renommage remplacent le fichier, donc l'ancienne surveillance peut pointer vers un inode obsolète et doit être réarmée sur le chemin.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "fs"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "theoretical",
+    "question": "Pourquoi les serveurs de développement combinent-ils souvent surveillance et redémarrages anti-rebond ?",
+    "options": [
+      "Les watchers émettent des événements avant l'écriture des fichiers",
+      "Les redémarrages sont garantis par fs.watch lui-même",
+      "Le sondage ne peut pas détecter les changements assez vite",
+      "Les enregistrements groupés produisent des rafales d'événements et des fichiers partiels, l'anti-rebond attend un moment calme"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un court anti-rebond de période calme évite de redémarrer en plein enregistrement sur des états de fichiers tronqués ou intermédiaires.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "deployment"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "theoretical",
+    "question": "Que expose request.httpVersion sur un IncomingMessage ?",
+    "options": [
+      "La version HTTP négociée par le client, comme 1.1",
+      "La bannière d'en-tête du serveur",
+      "Le nombre de connexions keep-alive",
+      "La version du protocole TLS"
+    ],
+    "correctIndex": 0,
+    "explanation": "httpVersion rapporte le protocole filaire de la ligne de requête, distinct des versions TLS disponibles via le socket.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "theoretical",
+    "question": "Quel est le rôle de l'événement serveur \"connection\" par rapport à \"request\" ?",
+    "options": [
+      "request se déclenche par socket TCP, connection par message",
+      "connection se déclenche par socket TCP, request par message HTTP sur un socket",
+      "Les deux se déclenchent une fois au démarrage uniquement",
+      "connection est réservé aux sockets TLS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le keep-alive réutilise les sockets entre requêtes, donc des hooks par socket et par requête servent des besoins d'instrumentation différents.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http",
+      "net"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "theoretical",
+    "question": "Que fait response.writeHead(201, headers) à propos des appels setHeader ultérieurs ?",
+    "options": [
+      "Les en-têtes fusionnent silencieusement dans le bloc envoyé",
+      "writeHead ne stocke le statut que jusqu'à end",
+      "Il envoie les en-têtes immédiatement, un setHeader ultérieur lève ERR_HTTP_HEADERS_SENT",
+      "Les en-têtes ultérieurs deviennent automatiquement des trailers"
+    ],
+    "correctIndex": 2,
+    "explanation": "writeHead vide la ligne de statut et les en-têtes, après quoi le bloc d'en-têtes est immuable sur le fil.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "theoretical",
+    "question": "Que réalise response.flushHeaders() ?",
+    "options": [
+      "Il compresse la réponse avec gzip",
+      "Il attend le corps de requête du client",
+      "Il force une connexion persistante",
+      "Il envoie le statut et les en-têtes avant le premier bloc de corps, permettant les réponses en streaming"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vider les en-têtes tôt permet aux serveurs d'émettre des Server-Sent Events ou des flux de progression sans attendre des données tamponnées.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http",
+      "streams"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "theoretical",
+    "question": "Que limite server.maxHeadersCount ?",
+    "options": [
+      "Le nombre maximal d'en-têtes de requête acceptés, protégeant contre les inondations d'en-têtes",
+      "Combien de routes un serveur peut définir",
+      "Les blocs de corps de réponse par requête",
+      "Les sockets keep-alive concurrents"
+    ],
+    "correctIndex": 0,
+    "explanation": "Borner les nombres d'en-têtes empêche l'épuisement mémoire par des clients abusifs envoyant des blocs d'en-têtes sans borne.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http",
+      "security"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "theoretical",
+    "question": "Quel est le rôle de request.destroy() pendant la gestion du corps ?",
+    "options": [
+      "Il termine gracieusement la réponse",
+      "Il avorte le flux du message entrant, par exemple lorsqu'une limite de corps est dépassée",
+      "Il enregistre un gestionnaire de route",
+      "Il met à niveau la connexion vers HTTP/2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Détruire la requête arrête la lecture d'un corps trop gros ou indésirable au lieu de le tamponner entièrement en mémoire.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http",
+      "streams"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "theoretical",
+    "question": "À quoi servent sur les serveurs Node les codes de statut informationnels (1xx) en HTTP ?",
+    "options": [
+      "Des erreurs client exigeant des réessais",
+      "Des redirections vers une autre origine",
+      "Des réponses intérimaires comme 100 Continue ou 103 Early Hints avant la réponse finale",
+      "La création réussie de ressources"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les réponses informationnelles surviennent avant le statut final, permettant aux serveurs de signaler la préparation ou des indices de préchargement en pleine requête.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "theoretical",
+    "question": "Que contrôle server.keepAliveTimeout ?",
+    "options": [
+      "Le délai des recherches DNS",
+      "Combien de temps les gestionnaires peuvent s'exécuter",
+      "La durée de vie des tickets de session TLS",
+      "Combien de temps un socket keep-alive inactif attend la prochaine requête avant de se fermer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les délais keep-alive récoltent les sockets inactifs, équilibrant réutilisation de connexions et maintien de descripteurs de fichiers ouverts.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "theoretical",
+    "question": "Pourquoi diffuser les corps de requête en streaming au lieu de les tamponner entièrement ?",
+    "options": [
+      "Le streaming borne la mémoire et permet de traiter de gros téléversements de façon incrémentielle",
+      "La mise en tampon est interdite par la spécification HTTP",
+      "Les flux compressent automatiquement les corps",
+      "La mise en tampon empêche la réutilisation keep-alive"
+    ],
+    "correctIndex": 0,
+    "explanation": "La gestion incrémentielle du corps plafonne la mémoire à la taille des blocs, tandis qu'une lecture jusqu'à la fin accumule tout le payload avant d'agir.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http",
+      "streams"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "theoretical",
+    "question": "Que gère le pool de l'agent http pour les requêtes client ?",
+    "options": [
+      "Les règles de routage du serveur",
+      "La réutilisation des sockets par origine, avec mise en file lorsque maxSockets est atteint",
+      "Le stockage des cookies entre requêtes",
+      "La validation des certificats TLS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les agents gardent les sockets chauds pour les origines keep-alive et bornent la concurrence, évitant un nouveau handshake TCP pour chaque requête.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http",
+      "fetch"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "theoretical",
+    "question": "Que https.createServer doit-il recevoir que http.createServer n'exige pas ?",
+    "options": [
+      "Une instance préalable de serveur http à mettre à niveau",
+      "Un objet port explicite",
+      "Des options de clé et de certificat TLS pour authentifier le serveur et chiffrer le trafic",
+      "Un secret de ticket de session pré-partagé"
+    ],
+    "correctIndex": 2,
+    "explanation": "HTTPS superpose TLS à HTTP, donc le serveur prouve son identité avec un certificat et déchiffre avec la clé privée correspondante.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "tls"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "theoretical",
+    "question": "Que contrôle l'option ca de https.Agent pour les requêtes client ?",
+    "options": [
+      "Le nombre de sockets par hôte",
+      "Les algorithmes de compression des réponses",
+      "La version HTTP par défaut",
+      "Les autorités de certification de confiance utilisées pour vérifier les certificats serveur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des listes de CA personnalisées permettent aux clients de faire confiance à des racines PKI privées tout en vérifiant chaîne, hostname et expiration.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "tls"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "theoretical",
+    "question": "Que permet SNICallback sur un serveur HTTPS ?",
+    "options": [
+      "La sélection de certificats par hostname depuis l'extension SNI du handshake TLS",
+      "Le double chiffrement des réponses pour plus de sûreté",
+      "Le repli vers HTTP simple pour les anciens clients",
+      "Une redirection automatique vers HTTP/2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Server Name Indication arrive pendant le handshake, permettant à un même endpoint de présenter des certificats différents par hôte virtuel.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "tls"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "theoretical",
+    "question": "Pourquoi un certificat expiré est-il rejeté par les clients par défaut ?",
+    "options": [
+      "Node met en cache l'expiration des certificats à l'installation",
+      "Les dates de validité font partie de la vérification de confiance, les certificats expirés ne prouvent plus l'identité courante",
+      "Les certificats expirés chiffrent avec des algorithmes incompatibles",
+      "Uniquement dans les navigateurs, les clients Node les acceptent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les clients vérifient notBefore/notAfter en plus de la chaîne et du hostname, donc des identifiants expirés échouent même si la clé correspond.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "tls"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "theoretical",
+    "question": "Que fait rejectUnauthorized:false sur un client HTTPS ?",
+    "options": [
+      "Il rejette inconditionnellement chaque connexion",
+      "Il désactive le chiffrement TLS",
+      "Il saute la vérification de certificat, autorisant tout certificat serveur y compris auto-signé",
+      "Il ignore uniquement l'inadéquation de hostname en environnement de test"
+    ],
+    "correctIndex": 2,
+    "explanation": "Désactiver la vérification échange des garanties de confidentialité/intégrité contre de la commodité, acceptable uniquement lorsque le pair est authentifié hors bande par ailleurs.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "security"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "theoretical",
+    "question": "Quel est le rôle d'un fichier de chaîne de certificats (bundle ca) sur un serveur ?",
+    "options": [
+      "Il stocke les mots de passe clients pour mTLS",
+      "Il chiffre le trafic avec un secret partagé",
+      "Il compresse l'échange de clés",
+      "Il présente des certificats intermédiaires pour que les clients construisent un chemin vers une racine de confiance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les serveurs envoient feuille plus intermédiaires ; les clients vérifient la chaîne par rapport à leur magasin de confiance pour établir l'identité.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "tls"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "theoretical",
+    "question": "En quoi https.globalAgent diffère-t-il d'un Agent personnalisé ?",
+    "options": [
+      "L'agent global est partagé par les requêtes par défaut avec keepAlive activé dans Node moderne",
+      "Les agents personnalisés ne peuvent pas utiliser TLS",
+      "L'agent global force HTTP/1.0",
+      "L'agent global désactive les vérifications de certificats"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les requêtes par défaut réutilisent le pool d'agent global ; des agents personnalisés règlent limites de sockets, confiance CA ou proxying par client.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "http"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "theoretical",
+    "question": "Que définit l'option servername pour les clients TLS ?",
+    "options": [
+      "Le hostname local lié par le socket client",
+      "Le hostname SNI envoyé au serveur pour la sélection et la vérification du certificat",
+      "La valeur de l'en-tête HTTP Host",
+      "Une étiquette cosmétique dans les traces de pile"
+    ],
+    "correctIndex": 1,
+    "explanation": "servername pilote le routage SNI et la vérification de hostname, normalement dérivé de l'hôte de l'URL lorsqu'il est omis.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "tls"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "theoretical",
+    "question": "Pourquoi terminer TLS dans Node plutôt que dans un reverse proxy dans certains déploiements ?",
+    "options": [
+      "TLS de Node est toujours plus rapide que les proxies",
+      "Les proxies ne peuvent pas transmettre les mises à niveau WebSocket",
+      "Le code applicatif reçoit des flux de requête HTTP simple sans protocoles proxy supplémentaires",
+      "Les certificats ne peuvent pas être chargés hors de Node"
+    ],
+    "correctIndex": 2,
+    "explanation": "La terminaison native simplifie le développement local et la gestion des en-têtes, tandis que les proxies centralisent certificats et HTTP/2 en bordure.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "deployment"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "theoretical",
+    "question": "Qu'indique le plus souvent opérationnellement un échec de handshake TLS ?",
+    "options": [
+      "Des bugs d'analyse JSON applicative",
+      "Une saturation de la boucle d'événements",
+      "Un mauvais mapping de statut HTTP",
+      "Des certificats inadéquats, des versions de protocole non prises en charge ou des chaînes non fiables entre pairs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les erreurs de handshake surviennent avant le début de HTTP, pointant vers une configuration cryptographique plutôt que vers des gestionnaires de requêtes.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "debugging"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "theoretical",
+    "question": "Que permet le server push http2 (dans les limites) ?",
+    "options": [
+      "Au serveur d'envoyer proactivement des ressources dont le client aura vraisemblablement besoin",
+      "Au client de téléverser des fichiers sans requêtes",
+      "De contourner le handshake TLS sur les serveurs sécurisés",
+      "Le rejet automatique des flux lents"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le server push envoie des flux anticipatifs pour des assets référencés par une page, bien que les navigateurs modernes l'ignorent ou le déprécient souvent.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "theoretical",
+    "question": "Que fait un WINDOW_UPDATE de contrôle de flux HTTP/2 ?",
+    "options": [
+      "Il ferme les flux inactifs",
+      "Il accorde au pair du crédit pour envoyer plus de données sur un flux ou la connexion",
+      "Il renégocie les paramètres TLS",
+      "Il compresse les en-têtes avec HPACK"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les fenêtres de contrôle de flux bornent les données tamponnées par flux et par connexion, empêchant un expéditeur rapide de submerger un récepteur lent.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2",
+      "streams"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "theoretical",
+    "question": "Que compresse HPACK en HTTP/2 ?",
+    "options": [
+      "Les corps de réponse avec gzip",
+      "Les clés de session TLS",
+      "Les champs d'en-tête en utilisant une table indexée dynamique partagée par connexion",
+      "Les identifiants de flux"
+    ],
+    "correctIndex": 2,
+    "explanation": "HPACK encode efficacement les en-têtes répétés, économie de bande passante clé par rapport à la répétition d'en-têtes en clair de HTTP/1.1.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "theoretical",
+    "question": "En quoi http2.createSecureServer diffère-t-il de createServer dans Node ?",
+    "options": [
+      "La variante simple prend en charge le server push, pas la variante sécurisée",
+      "CreateServer négocie HTTP/2 sur du clair uniquement",
+      "Ce sont des alias à options identiques",
+      "La variante sécurisée attend des identifiants TLS et utilise ALPN h2 par défaut"
+    ],
+    "correctIndex": 3,
+    "explanation": "createSecureServer superpose HTTP/2 sur TLS avec des options key/cert, correspondant aux déploiements de production où le h2c en clair est rare.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2",
+      "https"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un identifiant de flux en HTTP/2 ?",
+    "options": [
+      "Un id impair/pair distinguant les flux concurrents sur une même connexion",
+      "Une valeur de cookie définie par le serveur",
+      "L'id de session TLS",
+      "Un hachage de l'URL de requête"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les flux initiés par le client utilisent des ids impairs (serveur : pairs), le framing entrelace les trames par id sur une seule connexion.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "theoretical",
+    "question": "Que fournit une API de compatibilité Http2ServerRequest ?",
+    "options": [
+      "Un wrapper de socket TCP brut",
+      "Une abstraction de requête de type http sur les flux HTTP/2 pour des gestionnaires existants",
+      "Une conversion automatique de HTTP/2 en HTTP/1.1 sur le fil",
+      "Un client fetch basé sur les promesses"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'API compat mappe les flux vers des objets req/res familiers, facilitant la migration tandis que l'API de flux native expose toute la sémantique h2.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2",
+      "http"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "theoretical",
+    "question": "Qu'influence la définition de la priorité d'un flux en HTTP/2 ?",
+    "options": [
+      "L'ordre des handshakes TLS",
+      "Si les en-têtes sont compressés HPACK",
+      "Comment les trames sont ordonnancées lorsque la bande passante de la connexion est disputée",
+      "Silencieusement la taille maximale des trames"
+    ],
+    "correctIndex": 2,
+    "explanation": "Priorités et dépendances disent aux ordonnanceurs quels flux méritent la bande passante en premier sous congestion, bien que les implémentations varient.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2",
+      "performance"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "theoretical",
+    "question": "Pourquoi HTTP/2 peut-il réduire la latence par rapport à de nombreuses connexions HTTP/1.1 ?",
+    "options": [
+      "Il élimine entièrement TLS",
+      "Il supprime le besoin de contrôle de flux",
+      "Il compresse les corps par défaut",
+      "Une connexion multiplexée évite des handshakes répétés et le blocage de tête de ligne au niveau TCP pour les flux"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multiplexer de nombreux flux sur une connexion réutilise l'état de congestion et évite les coûts de création de connexion par requête.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2",
+      "performance"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "theoretical",
+    "question": "Que signale une trame GOAWAY en HTTP/2 ?",
+    "options": [
+      "Le pair arrête gracieusement la connexion après le dernier flux traité",
+      "Un flux a dépassé sa fenêtre de contrôle de flux",
+      "Les en-têtes ont échoué au décodage HPACK",
+      "Le client a demandé un server push"
+    ],
+    "correctIndex": 0,
+    "explanation": "GOAWAY permet à un pair de drainer les flux en vol avant de fermer, contrairement à un RST_STREAM abrupt ou une déconnexion de socket.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "theoretical",
+    "question": "Que représente http2.constants.NGHTTP2_CANCEL (0x8) ?",
+    "options": [
+      "La taille maximale du bloc d'en-têtes",
+      "Un code d'erreur de flux pour les flux annulés",
+      "Un identifiant de réglage pour la taille initiale de fenêtre",
+      "La longueur de trame par défaut"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les codes d'erreur nghttp2 voyagent dans les trames RST_STREAM et GOAWAY, CANCEL signalant un flux avorté par le pair.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "theoretical",
+    "question": "Que peut-on passer comme second argument à fetch(url, options) ?",
+    "options": [
+      "Un callback invoqué avec la réponse",
+      "Uniquement une instance URLSearchParams",
+      "Un objet init avec method, headers, body et signal",
+      "Un délai en millisecondes sous forme de nombre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le dictionnaire init configure la Request, y compris la méthode et l'annulation par AbortSignal prise en charge par le fetch de Node.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "theoretical",
+    "question": "Quand fetch rejette-t-il sa promesse ?",
+    "options": [
+      "Pour chaque statut non-2xx automatiquement",
+      "Uniquement lorsque le corps est un JSON invalide",
+      "Fetch ne rejette jamais",
+      "Sur les échecs réseau ou les abandons, pas sur les statuts d'erreur HTTP comme 404 qui se résolvent normalement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fetch se résout avec des objets Response pour les erreurs HTTP, donc les appelants vérifient response.ok au lieu de supposer qu'un rejet signifie un échec HTTP.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "theoretical",
+    "question": "Que fournit response.body dans le fetch de Node ?",
+    "options": [
+      "Un ReadableStream web des octets de la réponse",
+      "Toujours la chaîne entièrement tamponnée",
+      "Un IncomingMessage http de Node",
+      "Une promesse pour le JSON analysé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le fetch de Node expose des flux web standard, permettant aux appelants de piper ou d'itérer les blocs de réponse avec contre-pression.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch",
+      "streams"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "theoretical",
+    "question": "Le corps d'une Response fetch peut-il être consommé deux fois ?",
+    "options": [
+      "Oui, text() peut être appelé répétitivement sur toute réponse",
+      "Non, la consommation du corps est ponctuelle sauf si le corps est cloné d'abord",
+      "Seuls les corps json() ne peuvent pas être réutilisés",
+      "Le clonage est automatique dans fetch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les corps sont des flux avec un flag disturbed ; appelez response.clone() avant lecture pour dédoubler les données pour deux consommateurs.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch",
+      "streams"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "theoretical",
+    "question": "Que permet de passer un AbortSignal à fetch ?",
+    "options": [
+      "Un réessai automatique sur HTTP 500",
+      "La définition d'un en-tête de délai par requête",
+      "L'annulation de la requête et le rejet de sa promesse avec un AbortError",
+      "La priorisation de la requête sur la connexion"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les signaux d'AbortController câblent l'annulation dans le client HTTP sous-jacent, libérant des sockets lorsque les appelants abandonnent.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "theoretical",
+    "question": "Que normalise new Headers({ \"Content-Type\": \"application/json\" }) ?",
+    "options": [
+      "Les valeurs sont automatiquement encodées en JSON",
+      "Les en-têtes dupliqués lèvent une erreur",
+      "Les en-têtes deviennent immuables",
+      "Les noms d'en-têtes sont insensibles à la casse et stockés en minuscules"
+    ],
+    "correctIndex": 3,
+    "explanation": "Headers suit la sémantique web : les noms se replient en minuscules, get est insensible à la casse et append combine les valeurs répétées.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch",
+      "http"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "theoretical",
+    "question": "Comment un corps de requête JSON s'envoie-t-il normalement avec fetch ?",
+    "options": [
+      "JSON.stringify(data) avec un content type JSON",
+      "En passant l'objet directement comme body",
+      "fetch sérialise automatiquement les objets en JSON",
+      "Via URLSearchParams uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les corps fetch acceptent des chaînes, FormData, URLSearchParams et des flux ; les objets simples doivent être stringifiés par l'appelant.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch",
+      "json"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "theoretical",
+    "question": "Que indique response.ok ?",
+    "options": [
+      "La requête a atteint le serveur",
+      "Un statut dans la plage 200-299",
+      "Le corps s'est analysé comme un JSON valide",
+      "Aucune redirection n'a été suivie"
+    ],
+    "correctIndex": 1,
+    "explanation": "ok reflète la plage de succès 2xx ; tout autre statut réglé résout toujours fetch mais échoue au test ok.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "theoretical",
+    "question": "Que fait l'option fetch redirect: \"manual\" ?",
+    "options": [
+      "Elle désactive toutes les redirections réseau au niveau TCP",
+      "Elle ne suit les redirections que pour les requêtes GET",
+      "Les requêtes renvoient des réponses 3xx à l'appelant au lieu de suivre les en-têtes Location",
+      "Elle convertit les redirections en promesses rejetées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le mode de redirection manuelle remet le contrôle à l'appelant, utile pour des API qui doivent inspecter ou réécrire des cibles de redirection.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch",
+      "http"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "theoretical",
+    "question": "Pourquoi fetch en Node n'expose-t-il pas response.headers comme un objet simple ?",
+    "options": [
+      "Les objets simples ne peuvent pas contenir de valeurs d'en-têtes",
+      "Node retire les en-têtes avant de renvoyer les réponses",
+      "Les en-têtes ne sont disponibles qu'après consommation du corps",
+      "Headers est une classe standard web, iterable et de type map, avec des accesseurs insensibles à la casse"
+    ],
+    "correctIndex": 3,
+    "explanation": "Utiliser la classe Headers garantit un comportement standard get/has/entries entre runtimes au lieu de formes d'objets ad hoc.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "theoretical",
+    "question": "Que fait dns.lookup avec l'option { all: true } ?",
+    "options": [
+      "Il se résout avec chaque adresse correspondante au lieu d'une seule adresse préférée",
+      "Il interroge tous les types d'enregistrements d'un coup",
+      "Il contourne entièrement le cache du résolveur système",
+      "Il renvoie les adresses triées par TTL"
+    ],
+    "correctIndex": 0,
+    "explanation": "all:true renvoie la liste complète des adresses (IPv4 et IPv6 selon les options de famille), pour des appelants qui implémentent leur propre sélection.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "theoretical",
+    "question": "Quel type d'enregistrement dns.resolve4 interroge-t-il ?",
+    "options": [
+      "Les enregistrements AAAA IPv6",
+      "Les enregistrements A IPv4 pour le hostname",
+      "Les enregistrements CNAME canoniques",
+      "Les enregistrements MX d'échange de courrier"
+    ],
+    "correctIndex": 1,
+    "explanation": "resolve4 est le raccourci typé pour les enregistrements A, parallèle à resolve6 pour AAAA et resolveTxt pour les enregistrements texte.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "theoretical",
+    "question": "Que fait dns.reverse(ptr) avec une adresse IP ?",
+    "options": [
+      "Il inverse l'ordre des octets de la chaîne d'adresse",
+      "Il renvoie le serveur faisant autorité pour la zone",
+      "Il résout des enregistrements PTR produisant des hostnames pour cette IP",
+      "Il vérifie si l'IP est routable"
+    ],
+    "correctIndex": 2,
+    "explanation": "reverse effectue des recherches DNS inverses via des noms in-addr.arpa ou ip6.arpa, l'inverse de la résolution directe.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "theoretical",
+    "question": "Que permet dns.promises.Resolver que le singleton ne met pas en avant ?",
+    "options": [
+      "Une résolution DNS synchrone",
+      "Un pooling automatique des connexions HTTP",
+      "De sauter l'application des TTL",
+      "Des serveurs par instance, des réglages de cache et une annulation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un Resolver dédié porte des nameservers personnalisés et des délais pour des requêtes spécialisées, isolé des valeurs par défaut à l'échelle du processus.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "theoretical",
+    "question": "Pourquoi les résultats de dns.lookup peuvent-ils différer de ceux de dns.resolve pour le même hôte ?",
+    "options": [
+      "lookup utilise le résolveur OS et les règles du fichier hosts, resolve interroge directement les serveurs DNS",
+      "Ils doivent être identiques par spécification",
+      "resolve ne renvoie jamais d'IPv6",
+      "lookup contourne entièrement le DNS"
+    ],
+    "correctIndex": 0,
+    "explanation": "La résolution système honore /etc/hosts et mDNS, tandis que resolve parle le protocole DNS aux serveurs configurés, donc les réponses peuvent légitimement diverger.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "theoretical",
+    "question": "Que contrôle l'option verbatim de dns.lookup (lorsqu'elle est présente) ?",
+    "options": [
+      "Si les requêtes sont journalisées sur stderr",
+      "Si les adresses sont renvoyées dans l'ordre du résolveur plutôt que réordonnées IPv6 d'abord",
+      "Si les valeurs TTL sont incluses dans les résultats",
+      "Si les adresses IPv6 mappées IPv4 sont retirées"
+    ],
+    "correctIndex": 1,
+    "explanation": "verbatim:true préserve l'ordre de l'OS au lieu du réordonnancement de Node, pertinent pour la course de connexions de type Happy Eyeballs.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "theoretical",
+    "question": "Que rapporte getServers() sur le module dns ?",
+    "options": [
+      "Tous les nameservers faisant autorité pour cet hôte",
+      "Les origines HTTP actuellement connectées",
+      "Les adresses IP des serveurs DNS configurés utilisés par les appels resolve",
+      "Les adresses du fichier hosts de l'OS"
+    ],
+    "correctIndex": 2,
+    "explanation": "getServers expose les résolveurs configurés (par défaut depuis les réglages système), tandis que setServers les écrase pour les opérations resolve.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "theoretical",
+    "question": "Quelles informations TTL les résultats resolve omettent-ils typiquement ?",
+    "options": [
+      "Le TTL est renvoyé comme second argument de callback",
+      "Les TTL sont encodés dans les chaînes d'adresses",
+      "Les résolveurs renvoient toujours un TTL de 300",
+      "Les TTL individuels des enregistrements ne sont pas renvoyés par les API resolve à promesses"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les API resolve de Node renvoient des adresses ou des valeurs d'enregistrements, laissant la politique de cache et de TTL aux résolveurs plutôt que d'exposer des durées de vie par enregistrement.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "theoretical",
+    "question": "Quel code d'erreur signale un nom DNS inexistant dans les appels resolve ?",
+    "options": [
+      "ENOTFOUND",
+      "ECONNREFUSED",
+      "EAI_AGAIN",
+      "ETIMEOUT"
+    ],
+    "correctIndex": 0,
+    "explanation": "ENOTFOUND indique une absence de type NXDOMAIN du nom, distinct des échecs temporaires (EAI_AGAIN) qui peuvent réussir au réessai.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "theoretical",
+    "question": "Pourquoi préférer les API DNS à promesses dans du code serveur async ?",
+    "options": [
+      "Les API DNS à callbacks ne peuvent pas interroger les enregistrements TXT",
+      "Elles s'intègrent à await et try/catch, évitant des callbacks imbriqués aux sites d'appel",
+      "Les promesses contournent le pool de threads",
+      "Elles renvoient des résultats synchrones"
+    ],
+    "correctIndex": 1,
+    "explanation": "dns.promises reflète l'API à callbacks avec des valeurs par défaut du résolveur, s'intégrant aux flux async modernes et à une gestion centralisée des erreurs.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns",
+      "promises"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "theoretical",
+    "question": "Que renvoie net.createConnection ?",
+    "options": [
+      "Un objet de requête client HTTP",
+      "Une promesse pour l'adresse distante",
+      "Un Socket connecté (ou en connexion) à l'hôte et au port demandés",
+      "Un handle de serveur en écoute"
+    ],
+    "correctIndex": 2,
+    "explanation": "createConnection établit un socket client TCP, pendant de createServer acceptant des connexions.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "theoretical",
+    "question": "Que désactive socket.setNoDelay(true) ?",
+    "options": [
+      "Entièrement le sondage keep-alive TCP",
+      "La course de repli IPv6",
+      "La reprise de session TLS",
+      "L'algorithme de Nagle, de sorte que les petites écritures sont envoyées immédiatement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Désactiver Nagle échange une possible surcharge de paquets contre une latence plus basse sur des protocoles interactifs.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net",
+      "performance"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "theoretical",
+    "question": "Que configure socket.setKeepAlive(enable, initialDelay) ?",
+    "options": [
+      "Des sondes keep-alive TCP périodiques détectant les pairs morts après initialDelay ms",
+      "Des valeurs d'en-tête HTTP keep-alive",
+      "Un heartbeat écrit par le protocole applicatif",
+      "Combien de temps les sockets restent en TIME_WAIT"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le keep-alive TCP est une fonctionnalité OS que Node active, complétée par des heartbeats applicatifs lorsque une détection d'échec plus rapide compte.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "theoretical",
+    "question": "Que cible net.connect avec une option path au lieu de host/port ?",
+    "options": [
+      "Un proxy socket Unix HTTP",
+      "Un socket Unix domain ou un chemin de pipe nommé",
+      "Un endpoint TLS par nom SNI",
+      "Un fichier à diffuser sur TCP"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'IPC local utilise des sockets du système de fichiers ou des pipes Windows adressés par chemin, évitant les ports TCP pour une communication sur le même hôte.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net",
+      "fs"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "theoretical",
+    "question": "Que limite server.maxConnections ?",
+    "options": [
+      "Les octets par connexion par seconde",
+      "Les requêtes HTTP par socket",
+      "Le nombre maximal de connexions acceptées simultanées, l'excès est écarté ou mis en file par l'OS",
+      "Les handshakes TLS par minute"
+    ],
+    "correctIndex": 2,
+    "explanation": "Plafonner les connexions protège les descripteurs de fichiers sous charge, complétant la limitation de débit au niveau applicatif.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net",
+      "security"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "theoretical",
+    "question": "Que renvoie socket.address() pour un socket TCP connecté ?",
+    "options": [
+      "Le hostname DNS du pair",
+      "Une chaîne URL pour la connexion",
+      "L'empreinte du certificat TLS",
+      "Des informations d'adresse/port/famille locales et distantes"
+    ],
+    "correctIndex": 3,
+    "explanation": "address() expose des tuples d'endpoint pour journalisation et filtrage de pairs, la famille indiquant IPv4 ou IPv6.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "theoretical",
+    "question": "Que fait socket.setTimeout(ms) sur un Socket net ?",
+    "options": [
+      "Émet un événement timeout après inactivité, sans détruire automatiquement le socket",
+      "Ferme le socket après ms quoi qu'il arrive",
+      "Définit le délai de retransmission TCP",
+      "Limite fermement la durée totale de connexion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le timeout de socket est une notification d'inactivité ; les gestionnaires décident d'écrire, détruire ou continuer la connexion.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net",
+      "timers"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "theoretical",
+    "question": "Pourquoi aussi définir socket.setEncoding(\"utf8\") avant les gestionnaires data pour des protocoles texte ?",
+    "options": [
+      "Cela compresse automatiquement le flux",
+      "Les caractères multi-octets répartis entre blocs sont correctement décodés à l'aide du string decoder",
+      "Cela convertit le socket en mode objet",
+      "Cela empêche les pauses de contre-pression"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les frontières de blocs n'ont pas besoin de s'aligner sur des frontières de caractères, donc des lectures sensibles à l'encodage réassemblent sans danger les points de code répartis.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net",
+      "encoding",
+      "streams"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "theoretical",
+    "question": "Que renvoie net.isIP ?",
+    "options": [
+      "true ou false",
+      "Une chaîne d'adresse normalisée",
+      "4, 6 ou 0 pour IPv4, IPv6 ou ni l'un ni l'autre",
+      "Le nom de famille d'adresse"
+    ],
+    "correctIndex": 2,
+    "explanation": "isIP distingue les familles et l'entrée invalide par un code numérique, utilisé en validation et en branchement.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "theoretical",
+    "question": "De quoi la gestion des connexions à moitié ouvertes dans les serveurs net se préoccupe-t-elle ?",
+    "options": [
+      "Des handshakes TLS qui bloquent en plein milieu",
+      "Des paquets UDP sans écouteurs",
+      "Des requêtes HTTP sans en-têtes Host",
+      "Des pairs qui disparaissent sans FIN/RST ; allowHalfOpen et les délais décident quand terminer notre côté"
+    ],
+    "correctIndex": 3,
+    "explanation": "allowHalfOpen autorise la continuation en écriture après la fin du côté du pair, tandis que les valeurs par défaut et les délais nettoient les sockets abandonnés.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "theoretical",
+    "question": "Que renvoie tls.connect pour un socket client ?",
+    "options": [
+      "Un TLSSocket enveloppant la connexion chiffrée",
+      "Un net.Socket simple avec des flags de chiffrement",
+      "Un handle de serveur HTTPS",
+      "Une promesse pour la chaîne de certificats"
+    ],
+    "correctIndex": 0,
+    "explanation": "TLSSocket étend net.Socket avec des E/S chiffrées et des accesseurs comme getPeerCertificate pour la session établie.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "https"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "theoretical",
+    "question": "Qu'expose TLSSocket.getPeerCertificate() lorsqu'il est autorisé ?",
+    "options": [
+      "La clé privée du pair",
+      "Les champs analysés du certificat du pair tels que sujet et émetteur",
+      "Le texte clair du ticket de session",
+      "La transcription chiffrée du handshake"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les serveurs effectuant du mTLS inspectent les certificats clients via cet accesseur pour authentifier les pairs au-delà du handshake.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "security"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "theoretical",
+    "question": "Que permet l'option requestCert de tls.createServer ?",
+    "options": [
+      "Émettre automatiquement des certificats aux clients",
+      "Chiffrer deux fois les réponses du serveur",
+      "Demander un certificat client pendant le handshake pour du TLS mutuel",
+      "Contourner le routage SNI"
+    ],
+    "correctIndex": 2,
+    "explanation": "requestCert demande aux clients de présenter des certificats, que les serveurs peuvent ensuite vérifier par rapport à une CA configurée.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "https"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "theoretical",
+    "question": "Que liste tls.getCiphers() ?",
+    "options": [
+      "Les ciphers actuellement négociés par socket",
+      "Les autorités de certification non fiables",
+      "Les extensions TLS activées par défaut",
+      "Les noms de suites de chiffrement prises en charge par le build OpenSSL lié"
+    ],
+    "correctIndex": 3,
+    "explanation": "La liste reflète les capacités OpenSSL compilées, distincte du cipher unique négocié par connexion.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "theoretical",
+    "question": "Que fait l'option servername dans tls.connect ?",
+    "options": [
+      "Elle définit la cible SNI et de vérification de hostname du certificat",
+      "Elle nomme le serveur local pour journalisation",
+      "Elle sélectionne le port d'écoute",
+      "Elle force l'ALPN HTTP/2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les clients envoient servername dans le ClientHello afin que des serveurs multi-hôtes choisissent le bon certificat avant le début de HTTP.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "https"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "theoretical",
+    "question": "Qu'indique TLSSocket.authorized ?",
+    "options": [
+      "Si l'utilisateur est connecté à l'application",
+      "Si la chaîne de certificats du pair a été vérifiée avec succès",
+      "Que le socket peut écrire du texte clair",
+      "Que la renégociation s'est terminée"
+    ],
+    "correctIndex": 1,
+    "explanation": "authorized reflète la vérification du handshake (avec authorizationError donnant les détails), séparée de l'authentification applicative.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "security"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "theoretical",
+    "question": "Pourquoi définir une version TLS minimale sur des serveurs traitant du trafic sensible ?",
+    "options": [
+      "Pour accélérer mesurablement les handshakes",
+      "Pour désactiver la compression des en-têtes HTTP/2",
+      "Pour exclure des versions de protocole obsolètes vulnérables au downgrade et à des attaques connues",
+      "Pour forcer des certificats clients"
+    ],
+    "correctIndex": 2,
+    "explanation": "Restreindre minVersion (TLS 1.2 par défaut dans Node moderne) rejette des handshakes hérités qui affaiblissent les garanties de confidentialité.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "security"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "theoretical",
+    "question": "Que renvoie tls.createSecureContext ?",
+    "options": [
+      "Une connexion chiffrée déjà établie",
+      "Une promesse pour la génération de clés",
+      "Le bundle d'autorités de certification analysé",
+      "Un contexte réutilisable encapsulant clés, certificats et préférences de chiffrement pour de nombreux sockets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les contextes sécurisés amortissent la configuration des identifiants entre connexions et peuvent être échangés avec server.setSecureContext.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "https"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "theoretical",
+    "question": "Que négocie l'option ALPNProtocols ?",
+    "options": [
+      "La sélection de protocole applicatif comme h2 ou http/1.1 à l'intérieur du handshake TLS",
+      "Des noms alternatifs dans les certificats",
+      "Les fournisseurs de connexion autorisés",
+      "La compression des données applicatives"
+    ],
+    "correctIndex": 0,
+    "explanation": "ALPN permet au client et au serveur de s'accorder sur HTTP/2 contre HTTP/1.1 pendant TLS, évitant un second aller-retour de mise à niveau.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "http2"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "theoretical",
+    "question": "Que rapporte socket.getProtocol() sur un TLSSocket ?",
+    "options": [
+      "La version HTTP de la prochaine requête",
+      "La chaîne de version du protocole TLS négociée, par exemple TLSv1.3",
+      "Le nom de la suite de chiffrement sélectionnée",
+      "Le sujet du certificat du pair"
+    ],
+    "correctIndex": 1,
+    "explanation": "getProtocol reflète le résultat du handshake, utile pour auditer l'usage de protocoles dépréciés dans une flotte.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls"
+    ]
+  },
+  {
+    "id": 901,
+    "type": "theoretical",
+    "question": "Que teste url.canParse(url, base) ?",
+    "options": [
+      "Si l'hôte de l'URL se résout en DNS",
+      "Si l'URL utilise HTTPS",
+      "Si l'entrée peut être analysée comme une URL, optionnellement par rapport à une base",
+      "Si les paramètres de requête sont un JSON valide"
+    ],
+    "correctIndex": 2,
+    "explanation": "canParse sonde sans danger l'analysabilité sans lever d'erreur, garde avant de construire des URL depuis des chaînes non fiables.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 902,
+    "type": "theoretical",
+    "question": "Que convertit URL.fileURLToPath ?",
+    "options": [
+      "Une URL HTTP en chemin de socket Unix",
+      "Un chemin en query string",
+      "Une URL en son hostname",
+      "Une URL file: en chemin de système de fichiers de la plateforme"
+    ],
+    "correctIndex": 3,
+    "explanation": "fileURLToPath gère le décodage pourcent et les formes de lecteurs Windows afin que le code ESM dérive des chemins équivalents à __dirname.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url",
+      "es-modules",
+      "path"
+    ]
+  },
+  {
+    "id": 903,
+    "type": "theoretical",
+    "question": "Que fait pathToFileURL dans le sens inverse ?",
+    "options": [
+      "Il convertit un chemin du système de fichiers en une URL file: propre avec encodage",
+      "Il fait analyser toute chaîne comme une URL",
+      "Il résout les symlinks du chemin",
+      "Il retire le protocole d'une URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "pathToFileURL encode en pourcent les caractères spéciaux et ajoute la forme de lettre de lecteur sous Windows, plus sûr qu'une concaténation manuelle.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url",
+      "path"
+    ]
+  },
+  {
+    "id": 904,
+    "type": "theoretical",
+    "question": "Que incluent respectivement les propriétés d'URL origin et host ?",
+    "options": [
+      "origin est juste le port, host est l'URL complète",
+      "origin est scheme://host:port, host est hostname plus port optionnel",
+      "Les deux sont des chaînes identiques",
+      "origin exclut le schéma, host inclut le pathname"
+    ],
+    "correctIndex": 1,
+    "explanation": "Distinguer origin, host, hostname et port évite des bugs fréquents lors de la comparaison de politiques same-origin ou de la construction de redirections.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 905,
+    "type": "theoretical",
+    "question": "Que fait l'affectation à u.pathname sur un objet URL ?",
+    "options": [
+      "Elle est en lecture seule et lève en mode strict",
+      "Elle ne change qu'une copie en cache non utilisée par href",
+      "Elle met à jour le href sérialisé, en encodant en pourcent au besoin",
+      "Elle exige de réanalyser toute l'URL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les objets URL sont mutables ; les setters gardent composants et href cohérents, normalisant la nouvelle valeur.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 906,
+    "type": "theoretical",
+    "question": "Que renvoie URLSearchParams.getAll(name) ?",
+    "options": [
+      "Uniquement la première valeur comme get()",
+      "Une map des noms vers des tableaux",
+      "Le segment brut de la query string",
+      "Chaque valeur pour les clés répétées sous forme de tableau"
+    ],
+    "correctIndex": 3,
+    "explanation": "getAll récupère toutes les occurrences, essentiel pour des paramètres répétés que get() effondrerait silencieusement à la première.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url",
+      "querystring"
+    ]
+  },
+  {
+    "id": 907,
+    "type": "theoretical",
+    "question": "Que fait url.domainToUnicode ?",
+    "options": [
+      "Il convertit un domaine punycode en texte Unicode",
+      "Il traduit un domaine en adresse IP",
+      "Il normalise les hostnames en minuscules",
+      "Il valide les certificats TLS d'un domaine"
+    ],
+    "correctIndex": 0,
+    "explanation": "domainToUnicode présente lisiblement les étiquettes internationalisées, en paire avec domainToASCII pour des formes sûres sur le fil.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 908,
+    "type": "theoretical",
+    "question": "À quoi url.parse hérité est-il conservé ?",
+    "options": [
+      "Une analyse plus rapide que la classe URL dans tous les cas",
+      "La compatibilité ; le nouveau code devrait préférer la classe URL WHATWG",
+      "Une validation DNS automatique des hôtes",
+      "Encoder les query strings uniquement en objets"
+    ],
+    "correctIndex": 1,
+    "explanation": "url.parse est déprécié pour du nouveau code car sa forme d'objet diffère subtilement de la sémantique URL WHATWG.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 909,
+    "type": "theoretical",
+    "question": "Que résout une URL avec une base pour une référence uniquement fragment comme \"#top\" ?",
+    "options": [
+      "Un chemin consistant uniquement en #top",
+      "Une erreur exigeant des URL absolues",
+      "Le chemin et la requête de base conservés, le fragment remplacé",
+      "Le chemin racine de l'hôte"
+    ],
+    "correctIndex": 2,
+    "explanation": "La résolution relative suit les règles RFC : les références uniquement fragment conservent le document de base en ne changeant que le fragment.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 910,
+    "type": "theoretical",
+    "question": "Que fait URLSearchParams.sort() ?",
+    "options": [
+      "Il supprime les clés dupliquées",
+      "Il alphabétise les valeurs pour chaque clé uniquement",
+      "Il renvoie une nouvelle URL triée",
+      "Il trie les paires clé-valeur par nom sur place, reflété dans toString()"
+    ],
+    "correctIndex": 3,
+    "explanation": "sort donne une sérialisation déterministe de la requête pour des clés de cache et des signatures, sans dédupliquer les noms répétés.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url",
+      "querystring"
+    ]
+  },
+  {
+    "id": 911,
+    "type": "theoretical",
+    "question": "Que fait querystring.unescape à des séquences encodées en pourcent ?",
+    "options": [
+      "Il décode les séquences %XX en caractères",
+      "Il encode les espaces en signes plus",
+      "Il retire le point d'interrogation initial",
+      "Il convertit exclusivement les signes plus en espaces"
+    ],
+    "correctIndex": 0,
+    "explanation": "unescape inverse l'encodage escape pour que les valeurs analysées correspondent au texte d'origine, gérant les séquences multi-octets.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "encoding"
+    ]
+  },
+  {
+    "id": 912,
+    "type": "theoretical",
+    "question": "Comment querystring.parse traite-t-il une clé sans signe \"=\" ?",
+    "options": [
+      "La clé est entièrement écartée",
+      "Sa valeur est une chaîne vide",
+      "Une erreur est levée",
+      "Sa valeur devient null"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les paires sans \"=\" s'analysent comme clé avec valeur vide, comme les navigateurs exposent des flags nus dans les query strings.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 913,
+    "type": "theoretical",
+    "question": "Que personnalisent les options sep et eq de querystring.parse ?",
+    "options": [
+      "Le nombre maximal de clés analysées",
+      "Si les clés dupliquées deviennent des tableaux",
+      "Le séparateur de paires (& par défaut) et le séparateur clé-valeur (= par défaut)",
+      "L'encodage utilisé pour les valeurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des séparateurs personnalisés prennent en charge des formats de requête délimités par point-virgule ou non standards sans découpage manuel.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 914,
+    "type": "theoretical",
+    "question": "Que limite l'option maxKeys de querystring.parse ?",
+    "options": [
+      "La longueur de chaîne de chaque valeur",
+      "La profondeur d'imbrication des objets analysés",
+      "Le nombre de redirections suivies",
+      "Combien de clés distinctes sont conservées, 0 signifie illimité"
+    ],
+    "correctIndex": 3,
+    "explanation": "maxKeys borne la mémoire lors de l'analyse de query strings hostiles, écartant les clés excédentaires au-delà du plafond.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "security"
+    ]
+  },
+  {
+    "id": 915,
+    "type": "theoretical",
+    "question": "Pourquoi l'analyse de \"__proto__=x\" par querystring.parse est-elle un souci de déploiement ?",
+    "options": [
+      "Affecter naïvement de telles clés dans des objets peut polluer les prototypes lorsqu'elles sont fusionnées négligemment",
+      "Les doubles underscores sont invalides dans les identifiants",
+      "Les query strings ne peuvent pas contenir de signes égal",
+      "Node rejette automatiquement toutes les clés dunder"
+    ],
+    "correctIndex": 0,
+    "explanation": "La pollution de prototype survient lorsque des clés analysées sont copiées par référence dans des objets simples ; des objets sans prototype ou une validation l'atténuent.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "security"
+    ]
+  },
+  {
+    "id": 916,
+    "type": "theoretical",
+    "question": "Que fait querystring.stringify avec des objets sans prototype ?",
+    "options": [
+      "Il lève une erreur car les prototypes sont requis",
+      "Il encode leurs propriétés propres énumérables comme des objets simples",
+      "Il n'encode que les clés sur Object.prototype",
+      "Il renvoie toujours une chaîne vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "stringify énumère les clés propres quel que soit le prototype, donc des objets analysés sûrs se sérialisent normalement.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 917,
+    "type": "theoretical",
+    "question": "En quoi URLSearchParams et querystring diffèrent-ils dans l'encodage des espaces ?",
+    "options": [
+      "Les deux utilisent toujours %20 pour les espaces",
+      "URLSearchParams laisse les espaces littéraux",
+      "URLSearchParams sérialise l'espace en +, querystring.escape utilise %20",
+      "querystring n'encode jamais les espaces"
+    ],
+    "correctIndex": 2,
+    "explanation": "application/x-www-form-urlencoded utilise + pour les espaces ; querystring est orienté RFC 3986 et émet %20, point subtil d'interopérabilité.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "url"
+    ]
+  },
+  {
+    "id": 918,
+    "type": "theoretical",
+    "question": "Que fait parse avec un \"?\" initial dans la chaîne d'entrée ?",
+    "options": [
+      "Il traite le point d'interrogation comme partie de la première clé",
+      "Il lève une SyntaxError",
+      "Il convertit d'abord la chaîne en URL",
+      "Il le retire automatiquement"
+    ],
+    "correctIndex": 3,
+    "explanation": "querystring.parse est strict sur les séparateurs ; les appelants passent url.search.slice(1) ou utilisent URLSearchParams qui tolère le ? initial.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "url"
+    ]
+  },
+  {
+    "id": 919,
+    "type": "theoretical",
+    "question": "Que deviennent les valeurs non-chaînes dans querystring.stringify ?",
+    "options": [
+      "Les nombres et booléens sont coercés en chaînes, les objets deviennent des représentations plutôt vides selon l'encodage",
+      "Une TypeError est toujours levée",
+      "Les objets sont encodés en JSON automatiquement",
+      "Les valeurs sont écartées sauf si ce sont des chaînes"
+    ],
+    "correctIndex": 0,
+    "explanation": "stringify stringifie les primitives et utilise son encodeur pour tout le reste, donc les appelants passent normalement des chaînes ou des tableaux de celles-ci.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 920,
+    "type": "theoretical",
+    "question": "Quand querystring est-il encore préférable à URLSearchParams dans du code Node ?",
+    "options": [
+      "Il est toujours plus rapide dans tous les benchmarks",
+      "Lorsqu'il faut faire correspondre une sémantique d'analyse héritée propre à Node ou des séparateurs personnalisés",
+      "URLSearchParams ne peut pas être utilisé sur les serveurs",
+      "Querystring décode automatiquement les corps JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "La migration vers URLSearchParams est la valeur par défaut moderne, mais des formats hérités et des attentes utilitaires gardent querystring pertinent.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "url"
+    ]
+  },
+  {
+    "id": 921,
+    "type": "theoretical",
+    "question": "Qu'envoie un client WebSocket dans Sec-WebSocket-Key pendant le handshake d'ouverture ?",
+    "options": [
+      "L'empreinte de la clé privée TLS",
+      "Un mot de passe statique choisi par le développeur",
+      "Un nonce base64 aléatoire que le serveur doit hacher avec le GUID du protocole",
+      "La valeur du cookie de session"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le serveur répond avec Sec-WebSocket-Accept calculé depuis la clé plus le GUID, prouvant qu'il comprend le protocole WebSocket.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "crypto"
+    ]
+  },
+  {
+    "id": 922,
+    "type": "theoretical",
+    "question": "Pourquoi les serveurs Node ont-ils typiquement besoin d'une bibliothèque pour le support WebSocket ?",
+    "options": [
+      "Les WebSockets sont interdits dans les navigateurs",
+      "Les mises à niveau exigent toujours des addons natifs",
+      "Les sockets TCP ne peuvent pas porter des trames WebSocket",
+      "Le cœur de Node gère la mise à niveau HTTP mais pas la sémantique de framing WebSocket elle-même"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'événement upgrade expose le socket brut ; le framing, ping/pong et le masquage sont implémentés par ws ou des paquets similaires.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "http"
+    ]
+  },
+  {
+    "id": 923,
+    "type": "theoretical",
+    "question": "Qu'empêche le masquage client-vers-serveur en WebSockets ?",
+    "options": [
+      "L'empoisonnement de cache de proxies intermédiaires par des payloads fabriqués",
+      "L'interception TLS par les serveurs",
+      "L'injection d'en-têtes HTTP",
+      "Les attaques de rebinding DNS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les navigateurs masquent les trames clientes avec une clé aléatoire, de sorte que le JavaScript d'un attaquant ne peut pas forger des octets prévisibles dans des caches proxy partagés.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "security"
+    ]
+  },
+  {
+    "id": 924,
+    "type": "theoretical",
+    "question": "À quoi sert une trame de contrôle ping WebSocket ?",
+    "options": [
+      "Chiffrer les messages applicatifs",
+      "Détecter des connexions mortes, en attendant une réponse pong",
+      "Demander un nouveau certificat TLS",
+      "Mettre à niveau vers HTTP/2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des pings périodiques font surface des connexions à moitié ouvertes, les réponses pong confirmant la vivacité du pair au niveau protocole.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 925,
+    "type": "theoretical",
+    "question": "En quoi wss:// diffère-t-il de ws:// ?",
+    "options": [
+      "wss est réservé au serveur, ws au client",
+      "wss utilise UDP, ws utilise TCP",
+      "wss exécute WebSocket sur TLS, ws est en clair",
+      "Ils ne diffèrent que par les ports par défaut et garantissent la livraison"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le schéma sécurisé implique TLS comme https, chiffrant les trames et authentifiant le serveur avec un certificat.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "tls"
+    ]
+  },
+  {
+    "id": 926,
+    "type": "theoretical",
+    "question": "Qu'expose le client WebSocket global en Node pour les messages reçus ?",
+    "options": [
+      "Un objet réponse HTTP",
+      "Une API à callbacks uniquement comme fs",
+      "Un flux lisible de trames directement",
+      "Un événement message avec data comme string, Blob, ArrayBuffer ou Buffer selon binaryType"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le client WebSocket standard reflète les navigateurs, livrant des événements message configurables pour des payloads texte ou binaires.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 927,
+    "type": "theoretical",
+    "question": "Quel est le rôle des sous-protocoles dans le handshake WebSocket ?",
+    "options": [
+      "Négocier un protocole applicatif (par exemple graphql-ws) au-dessus du transport",
+      "Sélectionner les suites de chiffrement TLS",
+      "Authentifier les utilisateurs avec des mots de passe",
+      "Compresser les trames avec permessage-deflate"
+    ],
+    "correctIndex": 0,
+    "explanation": "La négociation de sous-protocole étiquette la sémantique portée sur le socket, permettant aux serveurs de router par protocole applicatif.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 928,
+    "type": "theoretical",
+    "question": "Pourquoi authentifier pendant la mise à niveau HTTP WebSocket plutôt qu'après ?",
+    "options": [
+      "Les cookies ne peuvent pas être lus après la mise à niveau par spécification",
+      "La mise à niveau crée une connexion longue durée ; les messages ultérieurs n'ont pas de contexte d'auth par requête",
+      "Les sockets TCP rejettent les en-têtes d'autorisation",
+      "L'authentification doit précéder les handshakes TLS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le handshake est la dernière requête HTTP, donc la validation de session et les vérifications d'origine à cet endroit conditionnent toute la durée de vie du socket.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "security",
+      "http"
+    ]
+  },
+  {
+    "id": 929,
+    "type": "theoretical",
+    "question": "Que signifie un code de fermeture 1000 sur un WebSocket ?",
+    "options": [
+      "Un endpoint qui s'en va, codé intentionnellement par l'application",
+      "Un échec de handshake TLS",
+      "Une fermeture normale",
+      "Un message trop volumineux"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des codes connus comme 1000 (normal) et 1001 (going away) permettent aux pairs de distinguer des arrêts intentionnels des avortements.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 930,
+    "type": "theoretical",
+    "question": "En quoi les WebSockets diffèrent-ils des Server-Sent Events ?",
+    "options": [
+      "SSE prend en charge les trames binaires, les WebSockets non",
+      "Les WebSockets exigent un sondage",
+      "Les connexions SSE sont initiées par le serveur",
+      "Les WebSockets sont bidirectionnels après mise à niveau, SSE est serveur-vers-client sur HTTP"
+    ],
+    "correctIndex": 3,
+    "explanation": "La messagerie full-duplex convient aux applications interactives, tandis que la simplicité de SSE convient aux flux à sens unique avec cache HTTP.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "http"
+    ]
+  },
+  {
+    "id": 931,
+    "type": "theoretical",
+    "question": "Qu'offre crypto.scrypt par rapport à un hachage rapide unique pour les mots de passe ?",
+    "options": [
+      "Une dérivation de clé à mémoire dure rendant les devinettes GPU en masse coûteuses",
+      "Un chiffrement réversible des mots de passe",
+      "Une résistance aux collisions garantie pour les signatures",
+      "Une génération de sel aléatoire automatique à chaque appel"
+    ],
+    "correctIndex": 0,
+    "explanation": "scrypt (et bcrypt/argon2) coûtent délibérément du CPU et de la mémoire par devinette, tandis que les appelants doivent encore fournir des sels uniques et stocker les paramètres.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto",
+      "security"
+    ]
+  },
+  {
+    "id": 932,
+    "type": "theoretical",
+    "question": "Que fournit crypto.randomInt que la génération d'entiers basée sur Math.random n'a pas ?",
+    "options": [
+      "Une génération plus rapide pour les jeux",
+      "Des entiers uniformes cryptographiquement sûrs dans une plage sans biais modulo",
+      "Des séquences déterministes amorcées",
+      "Des valeurs à virgule flottante dans [0,1)"
+    ],
+    "correctIndex": 1,
+    "explanation": "randomInt tire des octets CSPRNG avec un échantillonnage par rejet, adapté aux jetons et à l'échantillonnage où prévisibilité ou biais comptent.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 933,
+    "type": "theoretical",
+    "question": "Qu'exige crypto.createCipheriv que createCipher (hérité) gère mal ?",
+    "options": [
+      "Un salage automatique du mot de passe depuis une chaîne",
+      "Une connexion réseau à un serveur de clés",
+      "Un algorithme, une clé et un IV explicites fournis par l'appelant",
+      "Une interface basée sur les promesses"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les API de chiffrement modernes forcent une gestion explicite clé/IV car le chiffrement hérité dérivé d'un mot de passe utilisait une dérivation EVP faible.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto",
+      "security"
+    ]
+  },
+  {
+    "id": 934,
+    "type": "theoretical",
+    "question": "Que permet de générer une paire de clés ECDH avec crypto.createECDH ?",
+    "options": [
+      "Signer directement des JWT",
+      "Hacher des mots de passe avec dureté mémoire",
+      "Vérifier des certificats TLS",
+      "S'accorder sur un secret partagé sur un canal non sûr en utilisant Diffie-Hellman sur courbe elliptique"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les pairs ECDH échangent leurs clés publiques et dérivent le même secret, qui amorce ensuite le chiffrement symétrique pour le transport.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 935,
+    "type": "theoretical",
+    "question": "Qu'exige crypto.timingSafeEqual à propos de ses deux buffers ?",
+    "options": [
+      "Des longueurs en octets exactement égales, sinon il lève une erreur",
+      "Que les deux soient des chaînes hex",
+      "Qu'ils soient des pools alloués indépendamment",
+      "Les longueurs peuvent différer, les octets manquants comparent comme zéro"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une comparaison à temps constant exige des longueurs fixes, donc les appelants hachent généralement d'abord les entrées ou vérifient la longueur avant de comparer des secrets.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto",
+      "security"
+    ]
+  },
+  {
+    "id": 936,
+    "type": "theoretical",
+    "question": "Qu'empêche un sel aléatoire sûr dans le stockage de mots de passe ?",
+    "options": [
+      "La force brute entièrement par lui-même",
+      "La réutilisation de rainbow tables entre utilisateurs et le même mot de passe en masse",
+      "L'accélération GPU des hachages",
+      "Les attaques par temporisation sur les comparaisons"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des sels uniques forcent le travail de l'attaquant par mot de passe et défont les tables précalculées, complétant un KDF lent.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto",
+      "security"
+    ]
+  },
+  {
+    "id": 937,
+    "type": "theoretical",
+    "question": "Qu'expose crypto.subtle en Node.js au-delà de l'objet crypto classique ?",
+    "options": [
+      "Des ciphers synchrones avec IV automatiques",
+      "Le stockage dans le trousseau de l'OS",
+      "Des API WebCrypto basées sur les promesses pour digests, signatures et gestion de clés",
+      "Des sockets TLS réseau"
+    ],
+    "correctIndex": 2,
+    "explanation": "crypto.subtle reflète le WebCrypto des navigateurs en Node 20+, permettant du code cryptographique async portable.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 938,
+    "type": "theoretical",
+    "question": "Que produit crypto.createSign(\"RSA-SHA256\") lorsqu'on signe et vérifie ?",
+    "options": [
+      "Des données chiffrées que seule la clé privée peut lire",
+      "Un hachage égal au SHA-256 de l'entrée",
+      "Une demande de signature de certificat automatiquement",
+      "Une signature vérifiable avec la clé publique correspondante sur les mêmes données et algorithme"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les paires signer/vérifier prouvent la possession de la clé privée et l'intégrité du message, base des signatures JWT et de paquets.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 939,
+    "type": "theoretical",
+    "question": "Pourquoi un IV pour les modes de chiffrement par flux comme GCM doit-il être unique par chiffrement sous une même clé ?",
+    "options": [
+      "Des nonces réutilisés fuient des motifs XOR de texte clair et peuvent forger des tags GCM",
+      "Les IV doivent être des mots de passe secrets",
+      "La réutilisation ne gaspille que marginalement l'entropie",
+      "L'unicité est purement cosmétique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un mauvais usage de nonce en modes CTR/GCM détruit confidentialité et authenticité, donc des IV aléatoires de 96 bits par message sont standard.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto",
+      "security"
+    ]
+  },
+  {
+    "id": 940,
+    "type": "theoretical",
+    "question": "Que rapporte crypto.getHashes() ?",
+    "options": [
+      "Les calculs de hachage actuellement en cours",
+      "Les noms d'algorithmes de hachage disponibles dans l'OpenSSL lié",
+      "Les valeurs de hachage de l'exécutable du processus",
+      "Les suites de chiffrement TLS prises en charge"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lister les algorithmes aide du code portable à détecter les digests pris en charge au lieu de coder en dur des noms non pris en charge.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 941,
+    "type": "theoretical",
+    "question": "Que change TextDecoder avec { fatal: true } pour des séquences d'octets invalides ?",
+    "options": [
+      "Il écarte silencieusement les octets invalides",
+      "Il retombe sur un décodage latin1",
+      "Il lève une TypeError au lieu de substituer des caractères de remplacement",
+      "Il traite l'entrée invalide comme vide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le mode fatal fait surface la corruption comme des erreurs, approprié lorsque l'intégrité du texte décodé compte plus qu'une récupération lossy.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding"
+    ]
+  },
+  {
+    "id": 942,
+    "type": "theoretical",
+    "question": "Que préserve un TextDecoder.decode(chunk, { stream: true }) en streaming ?",
+    "options": [
+      "L'étiquette d'encodage pour le prochain message indépendant",
+      "Une copie de tout le texte précédemment décodé",
+      "La gestion BOM pour chaque bloc séparément",
+      "Des séquences multi-octets incomplètes entre frontières de blocs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le mode streaming conserve en interne les caractères partiels finaux, empêchant la corruption par caractères de remplacement lorsque des blocs réseau divisent des points de code.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "streams"
+    ]
+  },
+  {
+    "id": 943,
+    "type": "theoretical",
+    "question": "Que change Buffer.toString(\"base64url\") par rapport à base64 ?",
+    "options": [
+      "Il omet le padding et utilise - et _ au lieu de + et / pour la sûreté URL",
+      "Il encode avec des unités de code UTF-16",
+      "Il compresse avant d'encoder",
+      "Il décode au lieu d'encoder"
+    ],
+    "correctIndex": 0,
+    "explanation": "Base64url évite des caractères qui entrent en conflit avec les URL et noms de fichiers, standard pour les segments JWT et les jetons.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 944,
+    "type": "theoretical",
+    "question": "Que préserve l'encodage Buffer \"latin1\" (binaire) à l'aller-retour ?",
+    "options": [
+      "La validité UTF-8 pour toutes les séquences",
+      "Un octet par unité de code 0-255, sans perte pour des octets arbitraires",
+      "Uniquement les caractères ASCII imprimables",
+      "L'ordre des octets inversé pour un usage réseau"
+    ],
+    "correctIndex": 1,
+    "explanation": "latin1 mappe les octets directement vers des points de code, laissant des données binaires voyager dans des chaînes sans mangle UTF-8.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 945,
+    "type": "theoretical",
+    "question": "Que réalise String.prototype.normalize(\"NFC\") pour des identifiants ?",
+    "options": [
+      "Il met la chaîne en minuscules",
+      "Il retire tous les caractères non-ASCII",
+      "Il compose des séquences combinantes en points de code canoniquement équivalents",
+      "Il convertit les octets UTF-8 en unités de code"
+    ],
+    "correctIndex": 2,
+    "explanation": "La normalisation assure que des textes visuellement identiques (par exemple lettres accentuées composées contre décomposées) comparent égaux et hachent de façon stable.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding"
+    ]
+  },
+  {
+    "id": 946,
+    "type": "theoretical",
+    "question": "Pourquoi Buffer.byteLength(str, \"utf8\") peut-il dépasser str.length ?",
+    "options": [
+      "byteLength ajoute un octet de surcharge par chaîne",
+      "length compte les grappes de graphèmes à la place",
+      "byteLength compte les chiffres hex",
+      "length compte des unités de code UTF-16, tandis que des caractères non-ASCII exigent plusieurs octets UTF-8"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les caractères au-dessus de U+007F s'étendent en UTF-8, donc les comptes en octets pour stockage et formats filaires doivent utiliser byteLength, pas .length.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 947,
+    "type": "theoretical",
+    "question": "Que produit l'encodage hex d'un Buffer ?",
+    "options": [
+      "Deux chiffres hex minuscules par octet",
+      "Du texte Base64 avec padding",
+      "Des caractères décodés UTF-8",
+      "Des valeurs d'octets décimales séparées par des virgules"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hex double la taille mais est sûr pour journaux et débogage, chaque octet rendu comme une paire de chiffres hex.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 948,
+    "type": "theoretical",
+    "question": "En quoi TextEncoder encode-t-il toujours ?",
+    "options": [
+      "Des unités de code UTF-16LE",
+      "Des octets UTF-8, le seul encodage de sortie qu'il prend en charge",
+      "Des octets Latin1 pour des points de code sous 256",
+      "Du texte Base64url"
+    ],
+    "correctIndex": 1,
+    "explanation": "TextEncoder est fixé par spécification à UTF-8, correspondant à la façon dont les navigateurs sérialisent des chaînes pour le réseau.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding"
+    ]
+  },
+  {
+    "id": 949,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un BOM en texte UTF-8 et comment les décodeurs le traitent-ils ?",
+    "options": [
+      "Une séquence d'erreur pour laquelle des remplacements sont générés",
+      "Un préfixe requis pour tous les fichiers UTF-8",
+      "Un marqueur U+FEFF que les décodeurs consomment pour qu'il n'apparaisse pas comme contenu",
+      "Trois octets ajoutés automatiquement par les encodeurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le byte order mark signale l'encodage à des lecteurs hérités ; les décodeurs UTF-8 modernes le retirent au lieu d'émettre U+FEFF.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding"
+    ]
+  },
+  {
+    "id": 950,
+    "type": "theoretical",
+    "question": "Pourquoi les caractères multi-octets ne doivent-ils pas être découpés par des décalages en octets pris depuis des index de chaîne ?",
+    "options": [
+      "Les décalages en octets sont toujours des nombres plus grands",
+      "Découper des chaînes change définitivement leur encodage",
+      "UTF-8 n'a pas de séquences multi-octets",
+      "Les index de chaîne comptent des unités de code UTF-16, les décalages en octets UTF-8 diffèrent pour du texte non-ASCII"
+    ],
+    "correctIndex": 3,
+    "explanation": "Couper des octets encodés à des décalages d'index de chaîne peut diviser des points de code, produisant des caractères de remplacement et des sous-chaînes corrompues.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 951,
+    "type": "theoretical",
+    "question": "Que vérifie assert.partialDeepStrictEqual dans les API assert Node récentes ?",
+    "options": [
+      "Que les propriétés spécifiées de l'objet actuel égalent profondément le sous-ensemble attendu",
+      "Que les tableaux ont des longueurs égales uniquement",
+      "Que les fonctions lèvent des erreurs correspondantes",
+      "Que les chaînes correspondent à une expression régulière"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une égalité profonde partielle ne vérifie que les champs listés, pratique pour affirmer des champs sélectionnés d'objets de réponse volumineux.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 952,
+    "type": "theoretical",
+    "question": "Qu'affirme assert.ifError(value) ?",
+    "options": [
+      "Que value est une instance d'Error",
+      "Que value est falsy, typiquement null depuis un callback error-first",
+      "Qu'une promesse se rejette",
+      "Qu'une fonction lève de façon synchrone"
+    ],
+    "correctIndex": 1,
+    "explanation": "ifError est l'idiome de l'ère des callbacks assert.ifError(err), échouant lorsqu'une erreur a réellement été fournie.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 953,
+    "type": "theoretical",
+    "question": "Que vérifie assert.doesNotThrow(fn) ?",
+    "options": [
+      "Que fn renvoie une promesse résolue",
+      "Que fn n'est pas le nom global d'un constructeur",
+      "Que l'invocation de fn se termine sans lever",
+      "Que fn ne produit aucune sortie console"
+    ],
+    "correctIndex": 2,
+    "explanation": "doesNotThrow inverse throws pour des tests de régression qui attendent que des chemins de code précédemment corrigés restent sans exception.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 954,
+    "type": "theoretical",
+    "question": "Qu'attend assert.rejects(promise, matcher) en interne ?",
+    "options": [
+      "La promesse se résout, puis le matcher s'exécute sur sa valeur",
+      "La fonction doit lever dans le matcher",
+      "Rien, rejects n'enregistre que des attentes",
+      "La promesse doit se rejeter avec une erreur correspondante, sinon l'assertion échoue"
+    ],
+    "correctIndex": 3,
+    "explanation": "assert.rejects s'attend dans les tests pour des échecs async, correspondant optionnellement par constructeur, regex, objet ou fonction de validation.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "promises"
+    ]
+  },
+  {
+    "id": 955,
+    "type": "theoretical",
+    "question": "En quoi assert.match diffère-t-il d'un check booléen RegExp.test dans les échecs ?",
+    "options": [
+      "Il lève une AssertionError avec des détails actual/expected lorsque la chaîne ne correspond pas",
+      "Il renvoie false au lieu de lever",
+      "Il ancre automatiquement le motif",
+      "Il ne correspond qu'à des nombres convertis en chaînes"
+    ],
+    "correctIndex": 0,
+    "explanation": "match lève des assertions détaillées avec l'opérateur et l'entrée, rendant les échecs de test plus informatives qu'un false nu.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 956,
+    "type": "theoretical",
+    "question": "Qu'utilise assert.strictEqual que loose equal n'utilise pas ?",
+    "options": [
+      "Un parcours profond d'objets",
+      "Une sémantique Object.is pour les primitives, y compris l'égalité NaN et la distinction -0",
+      "Une coercition de chaînes avant comparaison",
+      "Un parcours de la chaîne de prototypes"
+    ],
+    "correctIndex": 1,
+    "explanation": "strictEqual suit des règles strictes de type SameValueZero via Object.is, donc \"1\" ne correspond jamais à 1 et NaN correspond à NaN.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 957,
+    "type": "theoretical",
+    "question": "Pourquoi assert/strict est-il préféré dans les suites de test modernes ?",
+    "options": [
+      "Il exécute automatiquement les tests en parallèle",
+      "Il désactive les piles d'erreurs pour la vitesse",
+      "Ses méthodes d'égalité utilisent toutes des comparaisons strictes, évitant des correspondances laxistes accidentelles",
+      "Il convertit les assertions en journaux console"
+    ],
+    "correctIndex": 2,
+    "explanation": "node:assert/strict fait que equal se comporte comme strictEqual, supprimant une source ancienne de tests vacuously vrais.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "testing"
+    ]
+  },
+  {
+    "id": 958,
+    "type": "theoretical",
+    "question": "Que fait le passage d'une chaîne de message comme second argument aux fonctions assert ?",
+    "options": [
+      "Elle n'est affichée qu'en cas de succès",
+      "Elle doit correspondre au code d'erreur",
+      "Elle remplace la valeur testée réelle",
+      "Elle devient le message de l'AssertionError lorsque l'assertion échoue"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des messages personnalisés expliquent l'intention dans les échecs, transformant une AssertionError laconique en diagnostic exploitable.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 959,
+    "type": "theoretical",
+    "question": "Qu'accepte assert.throws comme formes d'erreur attendue ?",
+    "options": [
+      "Une classe d'erreur, une regex sur le message, des propriétés d'objet, un sous-string ou une fonction de validation",
+      "Uniquement des chaînes levées exactes",
+      "Uniquement des résultats SyntaxError de JSON.parse",
+      "Une promesse qui doit se rejeter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des matchers flexibles permettent aux tests d'affirmer précisément ce qui compte, du type d'erreur jusqu'à des fragments de message.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 960,
+    "type": "theoretical",
+    "question": "Que porte une AssertionError au-delà du message ?",
+    "options": [
+      "Une promesse résolue pour le test",
+      "Des propriétés actual, expected et operator décrivant la comparaison échouée",
+      "Le nombre de tests réussis",
+      "Un chemin de fichier instantané"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des champs structurés permettent à des reporters personnalisés de rendre des diffs et des emplacements pour les échecs de façon programmatique.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 961,
+    "type": "theoretical",
+    "question": "Que renvoie os.arch() ?",
+    "options": [
+      "La version du noyau",
+      "Le nombre de cœurs logiques",
+      "La chaîne d'architecture CPU du système d'exploitation comme x64 ou arm64",
+      "L'architecture du hostname"
+    ],
+    "correctIndex": 2,
+    "explanation": "arch rapporte l'architecture CPU intégrée au binaire Node, sélectionnant les builds d'addons natifs corrects.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 962,
+    "type": "theoretical",
+    "question": "Que renvoie os.loadavg() sur les systèmes POSIX ?",
+    "options": [
+      "Des pourcentages de pression mémoire",
+      "Des temps CPU par processus",
+      "Des moyennes de débit réseau",
+      "Les moyennes de charge système à 1, 5 et 15 minutes"
+    ],
+    "correctIndex": 3,
+    "explanation": "loadavg expose les moyennes de charge Unix (vide sous Windows), utile pour un contrôle d'admission sous saturation CPU.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 963,
+    "type": "theoretical",
+    "question": "Que renvoie os.availableParallelism() ?",
+    "options": [
+      "Le nombre de cœurs logiques disponibles pour le processus compte tenu des limites cgroup",
+      "Le ratio RAM-cœurs total du système",
+      "La taille par défaut du pool de threads",
+      "Le nombre de threads worker actuellement inactifs"
+    ],
+    "correctIndex": 0,
+    "explanation": "availableParallelism respecte mieux les quotas CPU des conteneurs que cpus().length, guidant les nombres de cluster et de workers.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os",
+      "cluster",
+      "deployment"
+    ]
+  },
+  {
+    "id": 964,
+    "type": "theoretical",
+    "question": "Que contiennent les entrées de os.networkInterfaces() par interface ?",
+    "options": [
+      "Les tables de routage de l'interface",
+      "Des tableaux de descripteurs d'adresses avec les champs address, family, internal et mac",
+      "Uniquement des adresses IPv4 comme chaînes",
+      "Les compteurs de débit courant"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les descripteurs d'interface énumèrent les adresses par périphérique, permettant aux serveurs de lier ou d'annoncer la bonne IP locale.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os",
+      "net"
+    ]
+  },
+  {
+    "id": 965,
+    "type": "theoretical",
+    "question": "Que fournit os.userInfo() ?",
+    "options": [
+      "Tous les comptes utilisateurs du système",
+      "Des jetons d'authentification pour la session",
+      "Les champs username, uid, gid, shell et homedir de l'utilisateur courant",
+      "Les variables d'environnement de l'utilisateur"
+    ],
+    "correctIndex": 2,
+    "explanation": "userInfo décrit l'utilisateur effectif, utile pour des chemins par défaut et un comportement sensible aux permissions.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 966,
+    "type": "theoretical",
+    "question": "Que renvoie os.release() ?",
+    "options": [
+      "La version de Node.js",
+      "La version de l'application depuis package.json",
+      "Le nom du modèle de CPU",
+      "La chaîne de release du noyau du système d'exploitation"
+    ],
+    "correctIndex": 3,
+    "explanation": "release expose le détail du noyau (équivalent uname -r), distinct des traces de plateforme comme darwin ou win32.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 967,
+    "type": "theoretical",
+    "question": "Pourquoi les informations de modèle de os.cpus() sont-elles utiles en diagnostic ?",
+    "options": [
+      "Elles identifient le type et la vitesse du processeur en plus des nombres de cœurs logiques",
+      "Elles listent les processus en cours sur chaque cœur",
+      "Elles mesurent fiablement les températures par cœur",
+      "Elles remplacent les calculs de loadavg"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les descripteurs CPU incluent modèle et temps, aidant à corréler des anomalies de performance avec un matériel hétérogène.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os",
+      "performance"
+    ]
+  },
+  {
+    "id": 968,
+    "type": "theoretical",
+    "question": "Que renvoie os.devNull ?",
+    "options": [
+      "Un flux inscriptible écartant toutes les données",
+      "Le chemin de plateforme vers le périphérique nul comme /dev/null",
+      "Le répertoire des fichiers temporaires",
+      "Une constante de nom de variable d'environnement"
+    ],
+    "correctIndex": 1,
+    "explanation": "devNull donne le chemin d'écart correct par plateforme pour la configuration stdio des processus enfants.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os",
+      "child-process"
+    ]
+  },
+  {
+    "id": 969,
+    "type": "theoretical",
+    "question": "Que renvoie os.hostname() qui diffère de os.userInfo().username ?",
+    "options": [
+      "Le domaine du courriel d'entreprise",
+      "Le nom du serveur DNS principal",
+      "Le hostname réseau de la machine, pas l'utilisateur connecté",
+      "La chaîne de prompt du shell courant"
+    ],
+    "correctIndex": 2,
+    "explanation": "hostname identifie la machine elle-même pour journaux et clustering, tandis que username identifie le compte.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 970,
+    "type": "theoretical",
+    "question": "Que mesure os.uptime() ?",
+    "options": [
+      "Le temps écoulé depuis le démarrage du processus Node",
+      "Le temps CPU total consommé par tous les processus",
+      "La durée de la plus longue connexion socket",
+      "Les secondes écoulées depuis le démarrage du système d'exploitation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le temps de fonctionnement système complète process.uptime() en suivant la durée de vie de l'hôte entre redémarrages d'application.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os",
+      "process"
+    ]
+  },
+  {
+    "id": 971,
+    "type": "theoretical",
+    "question": "Que signale l'événement \"close\" de readline sur une Interface ?",
+    "options": [
+      "L'entrée s'est terminée ou close() a été appelé, sans lignes ultérieures à venir",
+      "La première ligne a été reçue",
+      "Le mode raw a été activé",
+      "Une erreur est survenue à la lecture de stdin"
+    ],
+    "correctIndex": 0,
+    "explanation": "close est l'événement terminal du cycle de vie, le point où nettoyage et bilans se font dans des outils basés sur les lignes.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 972,
+    "type": "theoretical",
+    "question": "Que fait rl.pause() à l'entrée qui coule ?",
+    "options": [
+      "Il efface définitivement toutes les lignes tamponnées",
+      "Il met en pause la consommation du flux d'entrée sous-jacent jusqu'à l'appel de resume()",
+      "Il n'émet qu'un événement pause",
+      "Il convertit l'interface en mode objet"
+    ],
+    "correctIndex": 1,
+    "explanation": "pause applique une contre-pression depuis l'application, laissant les gestionnaires traiter les lignes accumulées avant la lecture de plus d'entrée.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "streams"
+    ]
+  },
+  {
+    "id": 973,
+    "type": "theoretical",
+    "question": "Que fournit l'option completer de createInterface ?",
+    "options": [
+      "Une coloration syntaxique automatique des lignes d'entrée",
+      "Une validation rejetant les lignes mal formées",
+      "Une fonction renvoyant [ complétions, prefix ] pour la complétion par tabulation",
+      "Une promesse résolue à la fermeture"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des compléteurs personnalisés alimentent une complétion par tabulation propre à l'application dans des CLI interactives construites sur readline.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 974,
+    "type": "theoretical",
+    "question": "Comment terminal:false affecte-t-il une interface readline ?",
+    "options": [
+      "Il empêche la lecture depuis des pipes",
+      "Il force le mode raw sur stdin",
+      "Il tamponne toute la sortie indéfiniment",
+      "Il désactive la gestion spécifique TTY comme l'écho et l'édition de lignes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le mode non-terminal convient aux pipes et tests où la sémantique des touches et la gestion ANSI corrompraient une entrée scriptée.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "tty"
+    ]
+  },
+  {
+    "id": 975,
+    "type": "theoretical",
+    "question": "Que change rl.setPrompt() ?",
+    "options": [
+      "Le texte écrit avant les appels question() ultérieurs",
+      "Le type de retour des événements line",
+      "L'encodage du flux d'entrée définitivement",
+      "Les candidats de complétion pour la prochaine ligne"
+    ],
+    "correctIndex": 0,
+    "explanation": "setPrompt met à jour le prompt affiché ; prompt() le réaffiche lorsque l'interface reprend l'entrée interactive.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 976,
+    "type": "theoretical",
+    "question": "Que fait readline.createInterface si l'entrée est omise dans un ancien usage ?",
+    "options": [
+      "Il lève immédiatement une erreur",
+      "Il prend par défaut process.stdin comme entrée",
+      "Il lit depuis le premier fichier importé",
+      "Il simule des lignes depuis argv"
+    ],
+    "correctIndex": 1,
+    "explanation": "La valeur conversationnelle par défaut est stdin, bien qu'une entrée explicite soit plus claire et testable avec des flux PassThrough.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 977,
+    "type": "theoretical",
+    "question": "Quel est le rôle de crlfDelay Infinity dans les options readline ?",
+    "options": [
+      "Il retarde les lignes de sortie d'une seconde",
+      "Il traite \\r seul comme deux sauts de ligne",
+      "Il attend indéfiniment un \\r possible dans un \\r\\n réparti entre blocs avant d'émettre la ligne",
+      "Il désactive entièrement la gestion de \\r\\n"
+    ],
+    "correctIndex": 2,
+    "explanation": "crlfDelay protège contre la division d'un terminateur CRLF arrivant dans des blocs séparés, évitant une ligne vide parasite.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "streams"
+    ]
+  },
+  {
+    "id": 978,
+    "type": "theoretical",
+    "question": "Que produit l'itérateur async d'une Interface readline ?",
+    "options": [
+      "Des événements de touches brutes",
+      "Des blocs d'octets non décodés",
+      "Des paires prompt de question et réponse",
+      "Chaque ligne d'entrée comme chaîne dans l'ordre"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les interfaces sont async-itérables, permettant un flux for await (const line of rl) sur une entrée interactive.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "async-await"
+    ]
+  },
+  {
+    "id": 979,
+    "type": "theoretical",
+    "question": "Pourquoi fermer explicitement une interface readline dans des scripts ?",
+    "options": [
+      "Cela libère les écouteurs stdin pour que le processus puisse s'arrêter naturellement",
+      "La fermeture vide automatiquement la sortie tamponnée vers un fichier",
+      "Les interfaces fuient des descripteurs de fichiers par ligne sinon",
+      "Node avertit après dix interfaces ouvertes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une interface ouverte maintient stdin en flux et la boucle en vie ; close() signale l'achèvement pour un arrêt déterministe.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "process"
+    ]
+  },
+  {
+    "id": 980,
+    "type": "theoretical",
+    "question": "Que fait l'écriture vers l'option output de createInterface ?",
+    "options": [
+      "Elle enregistre automatiquement toutes les lignes dans le fichier donné",
+      "Elle y dirige prompts et entrée échoée au lieu de process.stdout",
+      "Elle remplace globalement console.log",
+      "Elle est ignorée lorsque terminal est false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Séparer flux d'entrée et de sortie permet à des interfaces intégrées de converser via des sockets avec prompts et historique intacts.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "streams"
+    ]
+  },
+  {
+    "id": 981,
+    "type": "theoretical",
+    "question": "Qu'ajoute tty.WriteStream par rapport à un socket simple ?",
+    "options": [
+      "Un chiffrement TLS pour la sortie",
+      "Une compression automatique des longues lignes",
+      "Des méthodes de dimensionnement de terminal comme getColorDepth et des helpers de curseur",
+      "Uniquement l'achèvement d'écriture basé sur les promesses"
+    ],
+    "correctIndex": 2,
+    "explanation": "WriteStream enveloppe des flux adossés à un fd avec des capacités terminal, tandis que les pipes ordinaires utilisent des interfaces de flux génériques.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 982,
+    "type": "theoretical",
+    "question": "Que renvoie rs.getWindowSize() sur un tty.ReadStream ?",
+    "options": [
+      "Le nombre de touches tamponnées",
+      "La profondeur de couleur comme chaîne",
+      "Une estimation des octets d'entrée par seconde",
+      "[ columns, rows ] dimensions de la fenêtre terminal"
+    ],
+    "correctIndex": 3,
+    "explanation": "La taille de fenêtre pilote des mises en page CLI responsives, mise à jour via l'événement resize lorsque le terminal change de dimensions.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 983,
+    "type": "theoretical",
+    "question": "Qu'exige le mode raw pour l'interaction \"keypress\" d'un ReadStream ?",
+    "options": [
+      "Livrer des événements de touches individuels sans tampon de ligne ni écho",
+      "Activer le reporting de souris",
+      "Envoyer SIGINT au groupe de processus",
+      "Lire depuis des fichiers redirigés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le mode raw passe les touches immédiatement, prérequis pour jeux, éditeurs et bibliothèques de prompts.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "readline"
+    ]
+  },
+  {
+    "id": 984,
+    "type": "theoretical",
+    "question": "De quoi dépend process.stdout.getColorDepth() ?",
+    "options": [
+      "Du nombre de cœurs CPU",
+      "De TERM, COLORTERM et variables d'environnement associées plus isTTY",
+      "Du type de paquet dans package.json",
+      "Du fichier de locale sélectionné"
+    ],
+    "correctIndex": 1,
+    "explanation": "La détection de capacité couleur lit les conventions d'environnement pour que les CLI n'émettent que des séquences ANSI que les terminaux peuvent rendre.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 985,
+    "type": "theoretical",
+    "question": "Pourquoi les CLI désactivent-elles les couleurs lorsque stdout est pipé ?",
+    "options": [
+      "Les pipes ne peuvent pas transmettre des octets d'échappement",
+      "La détection de couleur se retire toujours automatiquement des pipes",
+      "Les échappements ANSI corrompent les fichiers et confondent les processeurs de texte en aval",
+      "La sortie pipée est chiffrée en transit"
+    ],
+    "correctIndex": 2,
+    "explanation": "isTTY false signifie que la sortie est probablement consommée par des outils plutôt que des yeux, donc la décoration doit être supprimée.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "console"
+    ]
+  },
+  {
+    "id": 986,
+    "type": "theoretical",
+    "question": "Qu'indique tty.ReadStream.prototype.isRaw après setRawMode(true) ?",
+    "options": [
+      "L'entrée venait d'un fichier redirigé",
+      "Le terminal prend en charge la couleur 24 bits",
+      "Des événements resize sont livrés",
+      "Le flux est actuellement en mode terminal raw"
+    ],
+    "correctIndex": 3,
+    "explanation": "isRaw reflète le flag de mode afin que du code d'arrêt puisse restaurer de façon fiable le mode cooked et le comportement d'écho.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 987,
+    "type": "theoretical",
+    "question": "Quelle est la conséquence de laisser un terminal en mode raw après un plantage ?",
+    "options": [
+      "Le shell perd l'écho et l'édition de lignes jusqu'à réinitialisation",
+      "La fenêtre terminal se ferme définitivement",
+      "Les processus Node ne peuvent plus démarrer",
+      "Les couleurs sont inversées pour la session uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les gestionnaires de nettoyage doivent restaurer le mode cooked sur les chemins de sortie, sinon le terminal utilisateur se comporte mal ensuite.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 988,
+    "type": "theoretical",
+    "question": "Quelles données columns/rows arrivent avec la source de l'événement tty \"resize\" ?",
+    "options": [
+      "Un objet { width, height } est passé comme argument d'événement",
+      "Le flux émet resize ; les gestionnaires interrogent getWindowSize() pour des dimensions fraîches",
+      "Seules les lignes sont fournies, les colonnes ne changent jamais",
+      "Les événements resize portent le tampon d'écran complet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Écouter resize et réinterroger les dimensions garde des TUI plein écran alignées après les reflows de terminal.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 989,
+    "type": "theoretical",
+    "question": "Comment tty.isatty se comporte-t-il pour process.stdout redirigé vers un fichier ?",
+    "options": [
+      "Il rapporte true basé uniquement sur le flag global isTTY",
+      "Il lève une erreur sur les fichiers",
+      "Il rapporte false car le fd n'est pas un périphérique terminal",
+      "Il renvoie la taille du fichier à la place"
+    ],
+    "correctIndex": 2,
+    "explanation": "isatty interroge le descripteur lui-même, en corrélation avec isTTY sur les flux standards.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 990,
+    "type": "theoretical",
+    "question": "Quelles méthodes supplémentaires un tty.WriteStream expose-t-il pour le déplacement du curseur dans des CLI comme les prompts ?",
+    "options": [
+      "Des helpers spawn et exec",
+      "Des contrôles de handshake TLS",
+      "Une manipulation d'en-têtes HTTP",
+      "Des helpers cursorTo, moveCursor et clearLine bâtis sur le contrôle terminal"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ces helpers émettent des séquences ANSI standard, permettant aux bibliothèques de prompts de redessiner l'entrée sans comptabilité d'échappement manuelle.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "console"
+    ]
+  },
+  {
+    "id": 991,
+    "type": "theoretical",
+    "question": "Que tamponne child_process.exec que spawn ne tamponne pas intrinsèquement ?",
+    "options": [
+      "La stdout et la stderr complètes, livrées ensemble à son callback",
+      "Les variables d'environnement de l'enfant",
+      "Les signaux de sortie comme des promesses",
+      "Les blocs stdin pour relecture"
+    ],
+    "correctIndex": 0,
+    "explanation": "exec collecte la sortie en mémoire (avec un plafond maxBuffer), pratique pour de courtes commandes mais risqué pour une sortie volumineuse.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process"
+    ]
+  },
+  {
+    "id": 992,
+    "type": "theoretical",
+    "question": "Que change l'option shell de exec/spawn à propos de l'analyse de la commande ?",
+    "options": [
+      "Elle masque l'enfant dans les listes de processus",
+      "Elle exécute la commande via un shell, permettant pipes, redirections et expansion glob",
+      "Elle force l'exécution de la commande en administrateur",
+      "Elle convertit automatiquement la sortie en JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'exécution via shell interprète les méta-caractères, ce qui est puissant mais sujet à l'injection lorsque les arguments viennent des utilisateurs.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "security"
+    ]
+  },
+  {
+    "id": 993,
+    "type": "theoretical",
+    "question": "Que livre child.kill(signal) par défaut ?",
+    "options": [
+      "SIGKILL inconditionnellement",
+      "SIGHUP uniquement sous Windows",
+      "SIGTERM pour terminer l'enfant",
+      "Un EOF poli sur stdin"
+    ],
+    "correctIndex": 2,
+    "explanation": "SIGTERM demande à l'enfant un arrêt gracieux ; SIGKILL est l'escalade ininterceptable lorsqu'il refuse.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "process"
+    ]
+  },
+  {
+    "id": 994,
+    "type": "theoretical",
+    "question": "Que distinguent les événements \"exit\" et \"close\" sur un ChildProcess ?",
+    "options": [
+      "Ce sont des alias identiques",
+      "close se déclenche toujours en premier",
+      "exit est réservé aux enfants shell",
+      "exit se déclenche lorsque le processus se termine ; close se déclenche après la fermeture de ses flux stdio"
+    ],
+    "correctIndex": 3,
+    "explanation": "Écouter close assure que la sortie pipée est entièrement drainée avant de traiter le résultat de l'enfant comme complet.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "streams"
+    ]
+  },
+  {
+    "id": 995,
+    "type": "theoretical",
+    "question": "Qu'évite execFile par rapport à exec lors de l'invocation d'un binaire avec des arguments ?",
+    "options": [
+      "L'interprétation shell de la ligne de commande, en prenant directement un tableau d'arguments",
+      "La mise en tampon de la sortie de la commande",
+      "Le besoin d'un chemin d'exécutable",
+      "Le signalement d'erreurs basé sur les callbacks"
+    ],
+    "correctIndex": 0,
+    "explanation": "execFile évite les pièges de quoting shell, rendant des arguments fournis par l'utilisateur plus sûrs lorsqu'ils sont passés comme entrées distinctes.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "security"
+    ]
+  },
+  {
+    "id": 996,
+    "type": "theoretical",
+    "question": "Qu'ajoute fork() par rapport à spawn(process.execPath, [script]) ?",
+    "options": [
+      "Un équilibrage de charge automatique entre cœurs",
+      "Un canal IPC par défaut pour échanger des messages entre parent et enfant",
+      "Des tableaux de mémoire partagée par défaut",
+      "Un serveur HTTP intégré dans l'enfant"
+    ],
+    "correctIndex": 1,
+    "explanation": "fork câble des messages sérialisés (et optionnellement des handles) pour que des enfants Node coordonnent sans protocoles stdio manuels.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 997,
+    "type": "theoretical",
+    "question": "Que renvoie spawnSync que les flux async de spawn ne renvoient pas ?",
+    "options": [
+      "Une promesse pour le code de sortie",
+      "Un handle ChildProcess vivant en plein milieu de l'exécution",
+      "Un objet résultat avec status, stdout, stderr et error après un achèvement bloquant",
+      "Rien, la sortie est écartée"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les variantes sync bloquent le parent jusqu'à la fin de l'enfant, pratiques pour des scripts de build, terribles pour des serveurs.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process"
+    ]
+  },
+  {
+    "id": 998,
+    "type": "theoretical",
+    "question": "Que réalise l'option detached de spawn ?",
+    "options": [
+      "L'enfant est masqué dans la table des processus OS",
+      "Parent et enfant partagent directement la mémoire",
+      "L'enfant hérite de la boucle d'événements du parent",
+      "L'enfant s'exécute indépendamment du parent, survivant à la sortie du parent lorsque stdio est détaché"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des enfants détachés avec unref permettent à des démons de survivre à leur lanceur, utilisés pour des workers d'arrière-plan après la sortie d'une CLI.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "deployment"
+    ]
+  },
+  {
+    "id": 999,
+    "type": "theoretical",
+    "question": "Que fait child.unref() ?",
+    "options": [
+      "Il permet au parent de s'arrêter même si l'enfant tourne encore",
+      "Il tue immédiatement l'enfant",
+      "Il détache automatiquement les pipes stdio",
+      "Il convertit l'enfant en thread worker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unref retire le handle de l'enfant des handles maintenant la boucle, l'appariement standard avec le lancement de processus détachés.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1000,
+    "type": "theoretical",
+    "question": "Pourquoi valider les arguments avant de les passer aux API child_process ?",
+    "options": [
+      "Les processus enfants rejettent automatiquement les arguments inconnus",
+      "L'injection d'arguments et les méta-caractères shell peuvent exécuter des commandes involontaires",
+      "La validation améliore la mise en tampon de la stdout de l'enfant",
+      "Les arguments sont limités à huit par l'OS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les frontières de confiance s'appliquent aussi à la création de processus : des whitelists et des tableaux d'arguments execFile empêchent l'injection de commandes.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "security"
+    ]
+  },
+  {
+    "id": 1001,
+    "type": "theoretical",
+    "question": "Que contient workerData dans un thread worker ?",
+    "options": [
+      "Une référence vivante vers la mémoire du parent",
+      "L'objet d'environnement du processus parent par référence",
+      "La valeur clonable de façon structurée passée dans les options Worker par le parent",
+      "Toute fonction définie dans le module parent"
+    ],
+    "correctIndex": 2,
+    "explanation": "workerData est une copie sérialisée transmise à la construction, donc les workers démarrent avec une configuration initiale, pas des références partagées.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1002,
+    "type": "theoretical",
+    "question": "Que sérialise parentPort.postMessage par défaut ?",
+    "options": [
+      "Uniquement des chaînes, les autres types lèvent une erreur",
+      "Toujours une chaîne JSON",
+      "Des références de fonctions vers le parent",
+      "La valeur selon sémantique de structured clone entre threads"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les messages sont clonés (avec des types transférables déplaçables), donc les mutations d'un côté n'aliasent pas le contenu de l'autre côté.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1003,
+    "type": "theoretical",
+    "question": "Que permet Atomics avec SharedArrayBuffer et les threads worker ?",
+    "options": [
+      "Des lectures, écritures et attentes atomiques synchronisées sur des typed arrays partagés",
+      "Un partage automatique de ramasse-miettes",
+      "Une terminaison TLS dans les workers",
+      "Une création de promesses entre threads"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les opérations Atomics rendent sûre une coordination sans verrou pour des compteurs et files partagés entre thread principal et workers.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1004,
+    "type": "theoretical",
+    "question": "Que fait worker.terminate() que postMessage ne peut pas faire ?",
+    "options": [
+      "Il vide gracieusement les messages en attente",
+      "Il arrête de force l'exécution du thread worker",
+      "Il convertit le worker en processus enfant",
+      "Il redémarre le worker avec un workerData frais"
+    ],
+    "correctIndex": 1,
+    "explanation": "terminate est l'arrêt dur pour des workers bloqués, renvoyant une promesse qui se résout une fois le thread sorti.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1005,
+    "type": "theoretical",
+    "question": "Que distingue isMainThread dans un module ?",
+    "options": [
+      "Si le module est le point d'entrée du paquet",
+      "Si le mode strict est actif",
+      "Si le code en cours d'exécution tourne sur le thread principal ou un thread worker",
+      "Si le processus est un primary de cluster"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le même fichier branche souvent sur isMainThread pour se comporter comme lanceur ou worker, motif fréquent en un seul fichier.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1006,
+    "type": "theoretical",
+    "question": "Que réalise le transfert d'un ArrayBuffer dans postMessage ?",
+    "options": [
+      "Le buffer est chiffré en transit",
+      "Les deux côtés gardent simultanément des vues inscriptibles",
+      "Le buffer est persisté sur disque",
+      "La propriété passe au récepteur, le détachant chez l'expéditeur sans copier d'octets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les listes de transfert déplacent des buffers en zéro-copie, idéal pour renvoyer de gros résultats depuis des workers CPU.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1007,
+    "type": "theoretical",
+    "question": "En quoi les threads worker diffèrent-ils des processus enfants de cluster en usage de ressources ?",
+    "options": [
+      "Les workers partagent un espace d'adressage de processus avec des isolates V8 séparés, les enfants sont des processus OS séparés",
+      "Les workers sont toujours plus lourds que les processus",
+      "Les workers de cluster partagent la mémoire par défaut, pas les threads",
+      "Les threads ne peuvent pas exécuter de modules JavaScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les threads sont moins coûteux à lancer et peuvent partager la mémoire délibérément, tandis que les processus isolent les plantages au niveau OS.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "cluster"
+    ]
+  },
+  {
+    "id": 1008,
+    "type": "theoretical",
+    "question": "Que fournit MessageChannel dans worker_threads ?",
+    "options": [
+      "Un canal de mise à niveau HTTP",
+      "Une paire de MessagePorts pour une communication directe entre deux contextes quelconques",
+      "Un remplacement du pool de threads",
+      "Des timers partagés entre threads"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les MessagePorts peuvent circuler pour bâtir des topologies personnalisées au-delà des simples paires parent-worker.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1009,
+    "type": "theoretical",
+    "question": "Que signale l'événement \"error\" d'un worker ?",
+    "options": [
+      "Un message normal du parent",
+      "Le worker a terminé ses tâches en file",
+      "Une exception non interceptée dans le thread worker",
+      "Le pool de threads est saturé"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les exceptions worker non gérées remontent comme des événements error sur le handle Worker, permettant aux parents de redémarrer ou de signaler des jobs.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1010,
+    "type": "theoretical",
+    "question": "Quand les threads worker sont-ils préférables aux processus enfants pour du travail CPU ?",
+    "options": [
+      "Lorsque du code non fiable doit être isolé par l'OS",
+      "Lorsque le travail exige des privilèges séparés",
+      "Lorsque des démons persistants plus longs que le parent sont requis",
+      "Lorsque une messagerie à faible latence et une mémoire partagée comptent dans un même processus fiable"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les threads excellent pour un calcul parallèle étroitement couplé, tandis que les processus conviennent à l'isolation, à la séparation de privilèges et à la longévité.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "performance"
+    ]
+  },
+  {
+    "id": 1011,
+    "type": "theoretical",
+    "question": "Que contrôle cluster.schedulingPolicy dans le processus primaire ?",
+    "options": [
+      "La manière dont les connexions sont réparties entre les workers (round-robin ou au niveau de l'OS)",
+      "L'affinité CPU des processus workers",
+      "L'ordre de fork des workers au démarrage",
+      "La sélection du certificat TLS par worker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le round-robin remet les sockets aux workers dans le processus primaire, tandis que SCHED_NONE laisse l'OS équilibrer les acceptations pour un meilleur débit sur certaines plateformes.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1012,
+    "type": "theoretical",
+    "question": "Que délivre cluster.worker.send(message) dans un worker ?",
+    "options": [
+      "Une réponse HTTP au client",
+      "Un message IPC au processus primaire",
+      "Un signal au système d'exploitation",
+      "Une écriture dans le fichier journal partagé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les workers communiquent avec le processus primaire via le canal IPC du fork, utilisé pour la coordination, l'arrêt et des protocoles personnalisés.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "child-process"
+    ]
+  },
+  {
+    "id": 1013,
+    "type": "theoretical",
+    "question": "Que renvoie cluster.fork() ?",
+    "options": [
+      "Le pid de l'enfant sous forme de nombre uniquement",
+      "Une promesse qui se résout quand le worker écoute",
+      "Un objet Worker pour le processus enfant nouvellement créé",
+      "Un handle de serveur partagé"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le Worker renvoyé expose process, send, kill et des hooks d'événements pour gérer le cycle de vie de cet enfant.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "child-process"
+    ]
+  },
+  {
+    "id": 1014,
+    "type": "theoretical",
+    "question": "Comment le processus primaire partage-t-il un port d'écoute avec les workers ?",
+    "options": [
+      "Chaque worker lie son propre port et un proxy route les requêtes",
+      "Le processus primaire sert de proxy pour les requêtes HTTP vers les workers",
+      "Les workers se connectent au processus primaire comme des clients",
+      "Les workers héritent du handle du serveur via IPC, de sorte que tous peuvent accepter sur un seul port"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le passage de handle permet à plusieurs processus d'accepter sur le même socket, répartissant les connexions entre les cœurs.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "http"
+    ]
+  },
+  {
+    "id": 1015,
+    "type": "theoretical",
+    "question": "Que doit faire un processus primaire lorsqu'un worker se termine de façon inattendue ?",
+    "options": [
+      "Journaliser et forker un remplaçant pour restaurer la capacité, avec des limites de backoff",
+      "Se terminer lui-même immédiatement, toujours",
+      "L'ignorer jusqu'au déploiement",
+      "Reconnecter le worker mort sans forker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les primaires auto-réparateurs reforquent les workers plantés tout en se protégeant contre des boucles de plantage qui fork-bombarderaient l'hôte.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1016,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue les workers cluster des threads worker pour faire passer à l'échelle un serveur HTTP ?",
+    "options": [
+      "Les threads peuvent partager des ports directement, les workers non",
+      "Les workers sont des processus séparés qui partagent des ports ; les threads partagent un seul processus",
+      "Les workers doivent utiliser des sockets IPC, les threads du TCP",
+      "Ce sont des noms interchangeables pour la même API"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cluster isole les plantages par processus et fait passer à l'échelle les sockets d'écoute, tandis que les threads parallélisent le CPU au sein d'un seul processus.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1017,
+    "type": "theoretical",
+    "question": "Que fait Worker.disconnect() dans cluster ?",
+    "options": [
+      "Il tue le worker instantanément avec SIGKILL",
+      "Il ferme définitivement le canal IPC sans écouteurs de sortie",
+      "Il empêche le worker d'accepter de nouvelles connexions mais laisse le travail en cours se terminer avant la sortie",
+      "Il retire le worker de la table des processus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un arrêt gracieux du worker déconnecte d'abord les écouteurs, drainant les requêtes avant que le processus ne se termine proprement sous supervision.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1018,
+    "type": "theoretical",
+    "question": "Que rapporte cluster.isWorker à l'intérieur d'un enfant forkée ?",
+    "options": [
+      "true uniquement sur le primaire pendant fork()",
+      "false pour tous les chemins de code par défaut",
+      "Si un thread worker existe",
+      "true lorsque le code s'exécute comme processus worker de cluster"
+    ],
+    "correctIndex": 3,
+    "explanation": "Brancher sur isPrimary/isWorker permet à un seul fichier d'entrée de servir les deux rôles, le motif canonique d'amorçage de cluster.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1019,
+    "type": "theoretical",
+    "question": "Pourquoi limiter le nombre de workers cluster au parallélisme disponible ?",
+    "options": [
+      "Plus de processus que de cœurs ajoute surtout des changements de contexte et une surcharge mémoire sans débit supplémentaire",
+      "Node interdit plus de workers que de ports",
+      "Chaque worker a besoin de son propre certificat",
+      "Les canaux IPC sont plafonnés à un worker par cœur par règle de l'OS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dimensionner les workers selon les cœurs (à partir de os.availableParallelism()) équilibre l'utilisation et la duplication mémoire entre processus.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "os",
+      "performance"
+    ]
+  },
+  {
+    "id": 1020,
+    "type": "theoretical",
+    "question": "Que supprime setupPrimary({ silent }) pour les workers forkés ?",
+    "options": [
+      "Les événements d'erreur des workers sur le primaire",
+      "L'héritage de stdout/stderr des workers, de sorte que la sortie passe par IPC au lieu de flux directs",
+      "Les journaux de handshake TLS",
+      "La planification de cluster elle-même"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le mode silencieux permet au primaire d'agréger centralement les journaux des workers plutôt que d'entremêler la sortie brute des processus.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "logging"
+    ]
+  },
+  {
+    "id": 1021,
+    "type": "theoretical",
+    "question": "Que découvre le test runner intégré lorsqu'il est invoqué par node --test sans chemins ?",
+    "options": [
+      "Chaque fichier .js dans node_modules",
+      "Uniquement les fichiers listés dans le champ main de package.json",
+      "Les fichiers correspondant à des motifs de test tels que *.test.js selon les conventions de l'arborescence de travail",
+      "Rien sans fichier de configuration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le globbing par défaut trouve les fichiers nommés comme des tests, permettant à node --test de servir de point d'entrée CI sans configuration.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1022,
+    "type": "theoretical",
+    "question": "Qu'apportent describe/it par rapport aux appels test() seuls ?",
+    "options": [
+      "Le mock automatique de fs et http",
+      "Des garanties d'exécution parallèle par fichier",
+      "La génération d'instantanés pour les sorties",
+      "Des suites regroupées avec structure imbriquée et hooks partagés"
+    ],
+    "correctIndex": 3,
+    "explanation": "describe organise les cas liés et les hooks before/after délimitent la configuration aux groupes, réduisant la duplication dans les suites.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1023,
+    "type": "theoretical",
+    "question": "Que fournit le module mock dans node:test ?",
+    "options": [
+      "Des fonctions mock, des timers et des méthodes de timers pour isoler les unités testées",
+      "Une implémentation factice de serveur HTTP",
+      "L'amorçage automatique de base de données",
+      "L'instrumentation de couverture"
+    ],
+    "correctIndex": 0,
+    "explanation": "mock.fn et mock.timers permettent aux tests de stubber des collaborateurs et de contrôler le temps sans bibliothèques externes.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1024,
+    "type": "theoretical",
+    "question": "Qu'active un contexte de test (t) passé aux callbacks de test ?",
+    "options": [
+      "Le changement de la bibliothèque globale d'assertions",
+      "Les diagnostics par test, les sous-tests, les hooks de nettoyage et le marquage skip/todo",
+      "Les réessais automatiques après échec",
+      "Des workers parallèles par assertion"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'objet contexte délimite des helpers du cycle de vie comme t.after au test individuel, améliorant l'isolation.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1025,
+    "type": "theoretical",
+    "question": "Comment se comporte par défaut la concurrence des tests pour les tests de premier niveau dans un fichier ?",
+    "options": [
+      "Tous les tests s'exécutent entièrement en parallèle par défaut",
+      "L'ordre est randomisé à chaque exécution",
+      "Les tests d'un même fichier s'exécutent séquentiellement par défaut sauf si la concurrence est demandée",
+      "Les fichiers exécutent toujours les tests concurremment entre processus"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'exécution séquentielle déterministe au sein d'un fichier évite les courses sur un état partagé, tandis que des fichiers différents peuvent s'exécuter dans des processus parallèles.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1026,
+    "type": "theoretical",
+    "question": "Que change --test-reporter=spec ?",
+    "options": [
+      "Les motifs de découverte des tests",
+      "La stricteur des assertions dans node:assert",
+      "La collecte de couverture automatiquement",
+      "La sortie hiérarchique lisible par un humain au lieu du flux TAP par défaut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les rapporteurs affichent les résultats ; la sortie spec convient aux terminaux, TAP aux parseurs CI et à l'outillage.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1027,
+    "type": "theoretical",
+    "question": "À quoi sert un hook before/after de type fixture dans node:test ?",
+    "options": [
+      "La configuration et le nettoyage tels que démarrer des serveurs ou amorcer des données autour d'une suite",
+      "La randomisation de l'ordre des tests à chaque exécution",
+      "Le remplacement des assertions par des instantanés",
+      "Le mock global de l'horloge"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les hooks du cycle de vie garantissent que des ressources coûteuses existent pour une suite et sont libérées même lorsque des tests individuels échouent.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1028,
+    "type": "theoretical",
+    "question": "Que réalise t.skip(reason) à l'intérieur d'un test ?",
+    "options": [
+      "Il lève une erreur spéciale qui fait échouer la suite",
+      "Il marque le test comme ignoré avec une raison, et non échoué",
+      "Il réessaie le test une fois",
+      "Il supprime le test de la découverte"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les skips documentent des lacunes dépendant de l'environnement (services manquants, fonctionnalités de plateforme) sans faire passer la CI au rouge.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1029,
+    "type": "theoretical",
+    "question": "Pourquoi tester explicitement les chemins d'erreur dans les API Node ?",
+    "options": [
+      "Des erreurs ne peuvent pas survenir dans du code testé",
+      "La couverture compte automatiquement les lignes d'erreur",
+      "Les comportements error-first, rejet et throw divergent ; les tests du chemin nominal manquent le contrat",
+      "Node supprime les erreurs non gérées dans les tests"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les suites doivent figer les modes d'échec (codes, messages, settlements) car les appelants branchent précisément sur ces détails.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1030,
+    "type": "theoretical",
+    "question": "Qu'ajoute l'option --experimental-test-coverage aux exécutions node --test ?",
+    "options": [
+      "La génération automatique d'assertions depuis des instantanés",
+      "Le sharding parallèle des tests entre machines",
+      "L'installation de timers mock",
+      "Le rapport de couverture de lignes pour les fichiers exécutés"
+    ],
+    "correctIndex": 3,
+    "explanation": "La couverture intégrée montre quelles lignes les tests exercent, guidant les ajouts là où des branches critiques restent non testées.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing",
+      "debugging"
+    ]
+  },
+  {
+    "id": 1031,
+    "type": "theoretical",
+    "question": "Pourquoi émettre des journaux structurés (JSON) pour les serveurs Node en production ?",
+    "options": [
+      "Les machines peuvent analyser les champs, filtrer par niveau et corréler les identifiants de requête entre services",
+      "Les journaux JSON sont plus petits dans tous les cas",
+      "Les humains ne peuvent pas du tout lire les journaux structurés",
+      "Les méthodes console cessent de fonctionner avec des émetteurs JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un objet JSON par ligne préserve les types et le contexte, permettant des requêtes d'agrégation au lieu d'une archéologie par regex.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 1032,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un identifiant de corrélation/de requête dans la pratique des journaux ?",
+    "options": [
+      "Le port TCP du serveur",
+      "Un identifiant propagé dans les journaux d'une même requête logique à travers les couches",
+      "La chaîne de version du package",
+      "Un hash du nom du fichier journal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Propager un identifiant de requête (souvent via AsyncLocalStorage) permet aux opérateurs de reconstruire le parcours d'une requête à partir de nombreuses lignes de journal.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1033,
+    "type": "theoretical",
+    "question": "Quand les journaux de requête routiniers doivent-ils être au niveau info plutôt que debug ?",
+    "options": [
+      "Info et debug sont des seuils identiques",
+      "Les journaux debug ne peuvent pas être activés en production en toute sécurité",
+      "Info est pour les événements notables du cycle de vie ; le bavardage par requête appartient au debug en production",
+      "Info exclut les horodatages, il est donc moins coûteux"
+    ],
+    "correctIndex": 2,
+    "explanation": "La discipline des niveaux maintient un volume de journaux de production survivable tandis que les interrupteurs debug conservent le détail pour les incidents.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 1034,
+    "type": "theoretical",
+    "question": "Pourquoi expurger les secrets et les données personnelles avant d'écrire les journaux ?",
+    "options": [
+      "L'expurgation est gérée automatiquement par console",
+      "Les secrets compressés dans les journaux deviennent illisibles",
+      "Les bibliothèques de journalisation chiffrent les champs par défaut",
+      "Les journaux sont copiés vers des agrégateurs et des sauvegardes avec un accès plus large que la base de données de l'application"
+    ],
+    "correctIndex": 3,
+    "explanation": "Traitez les destinations de journaux comme un stockage semi-public : retirez mots de passe, jetons et données personnelles avant l'émission.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "security"
+    ]
+  },
+  {
+    "id": 1035,
+    "type": "theoretical",
+    "question": "Qu'est-ce que l'écriture des journaux sur stdout (style 12-factor) simplifie ?",
+    "options": [
+      "Les plateformes capturent et font tourner les flux uniformément sans gestion de fichiers au niveau de l'application",
+      "Les fichiers journaux croissent sans limite en toute sécurité",
+      "Les applications n'ont besoin d'aucun niveau de journal",
+      "Les écritures sur stdout sont automatiquement conservées pour toujours"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les plateformes de conteneurs prennent en charge la collecte et la rétention lorsque les applications émettent sur stdout/stderr, supprimant le code de rotation intégré.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1036,
+    "type": "theoretical",
+    "question": "Pourquoi inclure les piles d'erreur uniquement au niveau de journalisation error ?",
+    "options": [
+      "Les piles ne peuvent pas être sérialisées en JSON",
+      "Les piles sont volumineuses et peu informatives pour des avertissements attendus, mais essentielles pour les échecs",
+      "Les niveaux inférieurs retirent automatiquement les propriétés",
+      "Les piles provoquent elles-mêmes la sortie du processus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une verbosité graduée garde les avertissements routiniers scannables tout en préservant un diagnostic complet lorsque une action est requise.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1037,
+    "type": "theoretical",
+    "question": "À quoi sert l'échantillonnage des journaux dans les services à fort trafic ?",
+    "options": [
+      "Chiffrer les journaux avant l'envoi",
+      "Trier les lignes de journal par horodatage",
+      "Enregistrer une fraction des événements routiniers pour borner le volume et le coût tout en conservant les échecs complets",
+      "Désactiver toutes les erreurs sous charge"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'échantillonnage élagage les succès prévisibles, conservant les erreurs à 100 % pour que le rapport signal/bruit et le stockage restent gérables.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "performance"
+    ]
+  },
+  {
+    "id": 1038,
+    "type": "theoretical",
+    "question": "Comment les loggers enfants avec contexte lié aident-ils le code ?",
+    "options": [
+      "Ils écrivent automatiquement dans des fichiers séparés par module",
+      "Ils désactivent entièrement les niveaux parents",
+      "Ils mettent les messages en tampon jusqu'à la sortie du processus",
+      "Ils portent des champs fixes (module, requestId) pour que les sites d'appel n'ajoutent que les données variables"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les loggers enfants liés réduisent la répétition et l'incohérence, un motif standard dans les usages de pino et winston.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 1039,
+    "type": "theoretical",
+    "question": "Pourquoi éviter console.log d'objets volumineux dans les chemins de requête en production ?",
+    "options": [
+      "Le coût d'inspection et d'E/S croît avec la taille de l'objet et peut bloquer la boucle d'événements",
+      "Console tronque tous les objets à vide",
+      "Les objets ne peuvent pas être journalisés après un await",
+      "La journalisation modifie les prototypes des objets"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le formatage synchrone de charges profondément imbriquées bloque les autres requêtes ; journalisez plutôt des champs sélectionnés.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "performance"
+    ]
+  },
+  {
+    "id": 1040,
+    "type": "theoretical",
+    "question": "Que signifie la distinction santé par rapport à disponibilité pour les journaux ?",
+    "options": [
+      "Les deux doivent toujours journaliser au niveau error",
+      "Les sondes de vivacité sont un bruit attendu ; les échecs de disponibilité méritent des journaux d'erreur déclenchant des alertes",
+      "Les endpoints de santé ne doivent jamais être journalisés",
+      "Les journaux de disponibilité remplacent entièrement les métriques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Séparer le trafic de sondes des véritables échecs de dépendances maintient les alertes concentrées sur les incidents actionnables.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1041,
+    "type": "theoretical",
+    "question": "Quel principe de défense en profondeur s'applique à la configuration d'un serveur Node ?",
+    "options": [
+      "Un mot de passe fort unique suffit partout",
+      "La sécurité n'appartient qu'à la bordure réseau",
+      "Plusieurs couches (TLS, validation, moindre privilège, en-têtes) pour qu'un seul échec ne soit pas une compromission totale",
+      "Les dépendances n'ont pas besoin d'audit lorsque l'application est petite"
+    ],
+    "correctIndex": 2,
+    "explanation": "La défense en profondeur suppose que des contrôles individuels échouent, en superposant les protections de transport, d'entrée et d'exécution.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 1042,
+    "type": "theoretical",
+    "question": "Qu'est-ce que l'écosystème npm audit signatures / provenance aide à vérifier ?",
+    "options": [
+      "Les mots de passe utilisateurs stockés par les applications",
+      "Les dates d'expiration des certificats TLS",
+      "L'exactitude des en-têtes de réponse HTTP",
+      "Que les packages publiés ont été construits par les éditeurs déclarés à partir des sources déclarées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les attestations de provenance lient les artefacts aux identités CI, relevant la barre contre les attaques de publication par prise de contrôle de compte.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "npm"
+    ]
+  },
+  {
+    "id": 1043,
+    "type": "theoretical",
+    "question": "Pourquoi exécuter les serveurs Node avec le moindre privilège (utilisateur non-root) ?",
+    "options": [
+      "Une compromission manque alors de pouvoirs système pour la persistance et les mouvements latéraux",
+      "Les utilisateurs root ne peuvent pas lire les variables d'environnement",
+      "Non-root améliore toujours les performances",
+      "Les privilèges ne sont hérités que par les processus enfants"
+    ],
+    "correctIndex": 0,
+    "explanation": "Supprimer les privilèges contient les brèches au compte de l'application, une pratique fondatrice des conteneurs.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1044,
+    "type": "theoretical",
+    "question": "Que prévient une requête paramétrée dans une application Node adossée à une base de données ?",
+    "options": [
+      "Les plans de requête lents dus aux grandes tables",
+      "L'injection SQL via des valeurs liées comme données plutôt que parsées comme SQL",
+      "L'épuisement du pool de connexions",
+      "Les index manquants sur les clés étrangères"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les placeholders maintiennent les entrées utilisateur hors de la grammaire SQL, éliminant la classe classique d'injection lorsqu'ils sont utilisés systématiquement.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 1045,
+    "type": "theoretical",
+    "question": "Que mitigent les en-têtes de réponse de sécurité tels que Content-Security-Policy ?",
+    "options": [
+      "L'épuisement CPU du serveur",
+      "Les échecs de handshake TLS",
+      "L'exploitation côté navigateur de scripts injectés et les abus de chargement de ressources",
+      "Les interblocages de base de données"
+    ],
+    "correctIndex": 2,
+    "explanation": "CSP contraint les origines de scripts, réduisant l'impact XSS même si une injection contourne l'encodage de sortie.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "http"
+    ]
+  },
+  {
+    "id": 1046,
+    "type": "theoretical",
+    "question": "Contre quoi la limitation de débit protège-t-elle une API Node publique ?",
+    "options": [
+      "L'expiration des certificats TLS",
+      "La résolution DNS lente",
+      "La fragmentation du heap",
+      "Le credential stuffing, le scraping et l'épuisement des ressources par des clients abusifs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des limites par IP ou par compte ralentissent les attaques automatisées et plafonnent le coût, complétées par des limites de taille de corps.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "http"
+    ]
+  },
+  {
+    "id": 1047,
+    "type": "theoretical",
+    "question": "Pourquoi figer et revoir les dépendances plutôt que d'installer aveuglément la dernière version ?",
+    "options": [
+      "La chaîne d'approvisionnement est une exécution de code à l'installation et à l'exécution ; les lockfiles et les audits contrôlent le rayon d'impact",
+      "Les dernières versions sont toujours malveillantes",
+      "Les lockfiles préviennent toutes les vulnérabilités",
+      "Les audits remplacent la nécessité de mises à jour"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque dépendance est du code de confiance, donc des installations reproductibles et une surveillance des avis maintiennent cette confiance explicite.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "npm"
+    ]
+  },
+  {
+    "id": 1048,
+    "type": "theoretical",
+    "question": "Que prévient la validation et le bornage de la taille du corps de requête ?",
+    "options": [
+      "Les attaques de renégociation TLS",
+      "L'épuisement mémoire et les abus de parseur dus à des charges excessives ou profondément imbriquées",
+      "Le tossing de cookies par les navigateurs",
+      "Le slow loris au niveau TCP uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des limites explicites font échouer tôt les corps excessifs, avant que la mise en tampon et l'analyse ne consomment des ressources illimitées.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "http"
+    ]
+  },
+  {
+    "id": 1049,
+    "type": "theoretical",
+    "question": "Comment --experimental-permission (modèle de permissions de Node) aide-t-il à sécuriser les workers ?",
+    "options": [
+      "Il chiffre la boucle d'événements",
+      "Il remplace les vérifications de certificats TLS",
+      "Il restreint l'accès au système de fichiers et aux sous-processus par processus sauf autorisation explicite",
+      "Il désactive les pauses du garbage collector"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le modèle de permissions impose le moindre privilège dans Node lorsqu'il est lancé avec les bons flags et les allowlists.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "process"
+    ]
+  },
+  {
+    "id": 1050,
+    "type": "theoretical",
+    "question": "Pourquoi faire tourner les secrets et les identifiants de base de données périodiquement ?",
+    "options": [
+      "La rotation améliore les performances des requêtes",
+      "Les anciens secrets cessent de toute façon de fonctionner en TLS",
+      "La rotation remplace le hachage des mots de passe",
+      "Elle borne les fenêtres d'exposition après des fuites et permet la révocation du matériel compromis"
+    ],
+    "correctIndex": 3,
+    "explanation": "La rotation suppose une fuite éventuelle ; des identifiants de courte durée ou régulièrement remplacés limitent le temps de présence de l'attaquant.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1051,
+    "type": "theoretical",
+    "question": "En quoi consiste principalement la séparation dev/prod dans les déploiements Node ?",
+    "options": [
+      "Des paramètres d'environnement, dépendances et verbosité différents entre l'ordinateur portable et la production",
+      "Deux bases de code distinctes maintenues en parallèle",
+      "La production doit exécuter un runtime de langage différent",
+      "Le code de dev n'est jamais testé avant promotion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le même artefact s'exécute partout ; les variables d'environnement, les branches NODE_ENV et les devDependencies omises façonnent le comportement par étape.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1052,
+    "type": "theoretical",
+    "question": "Pourquoi installer avec npm ci --omit=dev dans les images de production ?",
+    "options": [
+      "Les dépendances de développement cassent les modules de production à l'exécution",
+      "L'outillage de développement est exclu, réduisant la surface d'attaque et la taille de l'image tout en conservant la fidélité du lockfile",
+      "La production interdit les lockfiles",
+      "Les packages omis sont téléchargés à la demande à l'exécution"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les installations de production ne livrent que les dépendances d'exécution, reproductibles depuis le lockfile, construites une fois et promues inchangées.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "npm"
+    ]
+  },
+  {
+    "id": 1053,
+    "type": "theoretical",
+    "question": "Que doit fermer un gestionnaire gracieux de SIGTERM dans un point d'entrée de conteneur ?",
+    "options": [
+      "Uniquement le titre du processus",
+      "Le runtime du conteneur lui-même",
+      "Les écouteurs HTTP, puis les pools et les fichiers, avant de sortir",
+      "Toutes les variables d'environnement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un arrêt ordonné stoppe le nouveau trafic, draine les requêtes en cours, libère les ressources et sort dans les délais de grâce de l'orchestrateur.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "process"
+    ]
+  },
+  {
+    "id": 1054,
+    "type": "theoretical",
+    "question": "Pourquoi exécuter prudemment les conteneurs avec node comme PID 1 ?",
+    "options": [
+      "PID 1 ne peut pas ouvrir de sockets",
+      "Les conteneurs interdisent entièrement la gestion des signaux",
+      "Node refuse par conception d'être PID 1",
+      "PID 1 doit récolter les zombies et transférer les signaux, sinon les enfants subsistent et les arrêts se bloquent"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sémantique init compte : le transfert de signaux et la récolte de zombies exigent une gestion correcte ou un petit shim init.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "process"
+    ]
+  },
+  {
+    "id": 1055,
+    "type": "theoretical",
+    "question": "Que signalent les sondes de santé et de disponibilité aux orchestrateurs ?",
+    "options": [
+      "Vivacité : redémarrer si bloqué ; disponibilité : router le trafic uniquement lorsque les dépendances sont utilisables",
+      "Les deux redémarrent le conteneur à l'identique",
+      "Seule la disponibilité est implémentée par les plateformes",
+      "Les sondes remplacent la journalisation de l'application"
+    ],
+    "correctIndex": 0,
+    "explanation": "Séparer la vivacité de la disponibilité évite les boucles de redémarrage pendant les pannes de dépendances tout en gardant les processus morts récupérables.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1056,
+    "type": "theoretical",
+    "question": "Pourquoi définir --max-old-space-size explicitement dans les conteneurs ?",
+    "options": [
+      "Pour augmenter le heap au-delà de la RAM physique en toute sécurité",
+      "Pour aligner les limites de heap V8 sur la mémoire du conteneur afin que le GC réponde avant l'OOM-kill",
+      "Pour désactiver le garbage collection",
+      "Pour accélérer les sockets"
+    ],
+    "correctIndex": 1,
+    "explanation": "Faire correspondre les limites de heap à la mémoire cgroup permet au GC de travailler proactivement au lieu que le noyau tue directement le processus.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1057,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le conseil d'infrastructure immuable pour les versions Node ?",
+    "options": [
+      "Se connecter en SSH et patcher les serveurs en cours d'exécution",
+      "Réinstaller les dépendances différemment par environnement",
+      "Construire un artefact une fois, promouvoir l'image identique à travers les environnements",
+      "Modifier directement les fichiers de production pour des correctifs à chaud uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Promouvoir un seul artefact testé élimine la dérive d'environnement, cause racine des échecs « ça marche chez moi ».",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1058,
+    "type": "theoretical",
+    "question": "Que bascule couramment NODE_ENV=production dans les frameworks ?",
+    "options": [
+      "Le système de modules vers CommonJS",
+      "Les pilotes de base de données vers un mode en mémoire",
+      "La vérification TLS désactivée par défaut",
+      "Les assets minifiés, les modèles mis en cache et la verbosité des journaux au niveau warning"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le mode production échange le débogage contre la vitesse et le silence dans de nombreuses bibliothèques, il doit donc être défini délibérément lors des déploiements.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1059,
+    "type": "theoretical",
+    "question": "Pourquoi externaliser les sessions/l'état hors d'un seul processus Node dans les déploiements à l'échelle ?",
+    "options": [
+      "Toute instance doit servir toute requête ; l'état en processus casse avec plusieurs réplicas",
+      "Les stockages externes sont toujours plus rapides",
+      "Les processus ne peuvent pas détenir d'état en toute sécurité",
+      "L'absence d'état interdit les bases de données"
+    ],
+    "correctIndex": 0,
+    "explanation": "La mise à l'échelle horizontale exige des stockages partagés ou un routage sticky ; garder la mémoire de session par processus perd silencieusement des utilisateurs lors des déploiements.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "cluster"
+    ]
+  },
+  {
+    "id": 1060,
+    "type": "theoretical",
+    "question": "Que garantit une commande de démarrage de style twelve-factor ?",
+    "options": [
+      "Les scripts sont cachés aux opérateurs",
+      "Un seul type de processus déclaré lance l'application à l'identique chez tous les fournisseurs",
+      "L'application scale automatiquement sans configuration",
+      "Les dépendances s'installent à chaque démarrage indépendamment du lockfile"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une seule commande de démarrage reproductible (souvent npm start ou node server.js) est le contrat sur lequel les plateformes s'appuient pour exécuter l'application.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "npm"
+    ]
+  },
+  {
+    "id": 1061,
+    "type": "theoretical",
+    "question": "Que signifient les générations V8 (jeune/vieille) pour la stratégie de garbage collection ?",
+    "options": [
+      "Tous les objets vivent également dans un seul espace de heap",
+      "Les objets jeunes ne sont jamais collectés",
+      "La plupart des objets meurent jeunes, donc un GC jeune fréquent est peu coûteux ; les survivants passent en vieille génération",
+      "Les générations ne s'appliquent qu'aux Buffers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le GC générationnel exploite les motifs d'allocation de courte durée, en scavenging souvent le nouvel espace et en collectant rarement l'ancien espace.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1062,
+    "type": "theoretical",
+    "question": "Que représente un backing store ArrayBuffer compté comme mémoire externe ?",
+    "options": [
+      "Des objets immortels exclus de la comptabilité du GC",
+      "Un cache disque géré par l'OS",
+      "Les pages de code du binaire V8",
+      "Des octets hors heap détenus par des Buffers et des tableaux typés, suivis hors du heap JS"
+    ],
+    "correctIndex": 3,
+    "explanation": "La mémoire externe (Buffers, ArrayBuffers) pressionne toujours le RSS et le GC via les limites, même si elle vit hors du heap V8.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1063,
+    "type": "theoretical",
+    "question": "Quel motif crée une fuite classique de rétention par fermeture ?",
+    "options": [
+      "Un émetteur ou un cache longue durée retenant des callbacks qui ferment sur de gros objets par requête",
+      "Le gel d'objets avec Object.freeze",
+      "L'utilisation de WeakMap pour des métadonnées par objet",
+      "Des timers de courte durée qui se terminent normalement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les écouteurs retenus et les caches épinglent leurs fermetures et tout ce qu'elles capturent, donc les durées de vie doivent correspondre aux durées de vie des données.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1064,
+    "type": "theoretical",
+    "question": "Qu'active --expose-gc et pourquoi gc() manuel est-il généralement déconseillé sur les serveurs ?",
+    "options": [
+      "Les instantanés de heap automatiques à chaque requête",
+      "Un handle global.gc ; forcer le GC peut pauser la boucle de façon imprévisible au lieu de laisser les heuristiques travailler",
+      "La désactivation de tout garbage collection",
+      "Le doublement de la limite de heap par défaut"
+    ],
+    "correctIndex": 1,
+    "explanation": "La collecte manuelle est un outil de diagnostic, tandis que le réglage en production relève du dimensionnement du heap et de la discipline d'allocation.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "debugging"
+    ]
+  },
+  {
+    "id": 1065,
+    "type": "theoretical",
+    "question": "Que révèle la comparaison d'instantanés de heap dans une chasse aux fuites ?",
+    "options": [
+      "Les points chauds CPU par fonction",
+      "Les charges réseau par socket",
+      "Les classes/nombres d'objets qui croissent entre instantanés et leurs chemins de rétention",
+      "Les tickets de session TLS émis"
+    ],
+    "correctIndex": 2,
+    "explanation": "Différencier les instantanés isole les types qui s'accumulent et les chemins de rétention les plus courts, convertissant une croissance brute en références actionnables.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "debugging"
+    ]
+  },
+  {
+    "id": 1066,
+    "type": "theoretical",
+    "question": "Pourquoi des caches mémoire illimités peuvent-ils devenir des fuites ?",
+    "options": [
+      "Les caches sont stockés sur disque par le GC",
+      "Les Maps suppriment automatiquement les anciennes clés",
+      "Les clés de cache épinglent la boucle d'événements",
+      "Les entrées s'accumulent sans éviction jusqu'à ce que le RSS atteigne les limites du conteneur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des caches bornés avec TTL ou éviction LRU échangent le taux de succès contre des plafonds mémoire prévisibles.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1067,
+    "type": "theoretical",
+    "question": "Qu'autorise WeakRef qu'une référence forte n'autorise pas ?",
+    "options": [
+      "Référencer un objet sans empêcher sa collecte ; deref() peut renvoyer undefined plus tard",
+      "Maintenir explicitement des objets en vie à travers le GC",
+      "Sérialiser des objets par référence",
+      "Muter en toute sécurité des objets collectés"
+    ],
+    "correctIndex": 0,
+    "explanation": "WeakRef soutient des caches qui disparaissent sous pression, avec FinalizationRegistry pour le nettoyage lorsque les cibles meurent.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1068,
+    "type": "theoretical",
+    "question": "Qu'inclut process.memoryUsage().external ?",
+    "options": [
+      "Uniquement les octets du segment de code",
+      "La mémoire allouée hors des objets JS, notamment les ArrayBuffers et les Buffers",
+      "Les tampons de sockets du noyau",
+      "Le stockage des variables d'environnement"
+    ],
+    "correctIndex": 1,
+    "explanation": "La comptabilité externe explique une croissance du RSS que heapUsed manque lorsque les données binaires dominent le jeu de travail.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "process"
+    ]
+  },
+  {
+    "id": 1069,
+    "type": "theoretical",
+    "question": "Pourquoi de longues chaînes issues du découpage de gros buffers retiennent-elles de la mémoire supplémentaire ?",
+    "options": [
+      "Les chaînes sont toujours copiées dans le heap",
+      "Les chaînes découpées sont stockées sur disque",
+      "Les slices peuvent épingler le backing store ArrayBuffer parent si les vues sont retenues",
+      "La rétention ne s'applique qu'aux Buffers sur des pools de plus de 8 KiB"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les vues subarray partagent des backing stores ; retenir une petite slice peut maintenir en vie une grosse allocation entière.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1070,
+    "type": "theoretical",
+    "question": "Quelle est généralement la bonne première réponse à un OOM-kill dans les conteneurs ?",
+    "options": [
+      "Doubler la limite mémoire à répétition",
+      "Désactiver les flags de garbage collection",
+      "Déplacer toutes les données dans des globales pour la vitesse",
+      "Inspecter la croissance heap/externe et la rétention avant d'augmenter aveuglément les limites"
+    ],
+    "correctIndex": 3,
+    "explanation": "Augmenter les limites sans corriger la rétention ne fait que reporter l'OOM ; les instantanés et les métriques identifient les objets qui s'accumulent.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1071,
+    "type": "theoretical",
+    "question": "Que rapporte performance.eventLoopUtilization() ?",
+    "options": [
+      "La fraction du temps où la boucle d'événements a été occupée par rapport à l'inactivité depuis le démarrage du processus ou le dernier appel",
+      "Le pourcentage CPU de tout l'hôte",
+      "Le nombre de pauses GC par seconde",
+      "Le nombre de promesses en attente"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un ELU proche de 1.0 signale une boucle saturée incapable d'accepter promptement du nouveau travail, une métrique clé de saturation pour les serveurs.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1072,
+    "type": "theoretical",
+    "question": "Qu'estiment les méthodes percentile des histogrammes monitorEventLoopDelay (percentile(99)) ?",
+    "options": [
+      "La latence moyenne des requêtes pour les gestionnaires HTTP",
+      "Le délai de boucle d'événements au 99e percentile en nanosecondes sous charge",
+      "Les percentiles d'occupation du heap",
+      "Les durées de résolution DNS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les percentiles de queue exposent des blocages que les moyennes cachent, guidant si le blocage de boucle ou les pauses GC dominent la latence.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1073,
+    "type": "theoretical",
+    "question": "Que représente performance.mark dans l'API User Timing ?",
+    "options": [
+      "Un point d'arrêt pour le débogueur",
+      "Un marqueur de génération majeur-mineur du GC",
+      "Une entrée d'horodatage nommée dans la chronologie de performance",
+      "Un identifiant de connexion socket"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les marks étiquettent des instants ; les measures entre marks quantifient des phases comme l'analyse, la requête et le rendu.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1074,
+    "type": "theoretical",
+    "question": "Qu'active PerformanceObserver que le polling getEntries n'active pas ?",
+    "options": [
+      "L'optimisation automatique des fonctions lentes",
+      "La capture d'instantanés de heap sur les marks",
+      "L'annulation de timers entre phases",
+      "La notification asynchrone lorsque de nouvelles entrées de performance sont enregistrées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les observateurs diffusent les entrées longtask, mark et resource au fur et à mesure, convenant aux pipelines de métriques.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1075,
+    "type": "theoretical",
+    "question": "Qu'ajoute timerify à une fonction enveloppée ?",
+    "options": [
+      "Il enregistre des entrées de durée dans la chronologie de performance pour chaque appel",
+      "Il mémoïse automatiquement les résultats",
+      "Il exécute la fonction sur un thread worker",
+      "Il convertit les callbacks en promesses"
+    ],
+    "correctIndex": 0,
+    "explanation": "timerify instrumente les fonctions avec des entrées User Timing, exposant les fonctions chaudes dans les profils sans paires de marks manuelles.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1076,
+    "type": "theoretical",
+    "question": "Que représente performance.timeOrigin ?",
+    "options": [
+      "Le premier horodatage de mark jamais enregistré",
+      "L'horodatage epoch auquel la chronologie de performance a commencé",
+      "L'heure de démarrage du serveur selon l'OS",
+      "Le Date.now() à la sortie du processus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ajouter timeOrigin aux valeurs de la chronologie convertit les lectures relatives de performance.now() en époques horloge murale.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance",
+      "process"
+    ]
+  },
+  {
+    "id": 1077,
+    "type": "theoretical",
+    "question": "Pourquoi mesurer avec performance.now() plutôt que Date.now() pour les durées ?",
+    "options": [
+      "Date.now renvoie des nanosecondes dans Node",
+      "performance.now se synchronise entre processus",
+      "performance.now est monotone et haute résolution, immunisé contre les ajustements d'horloge",
+      "Date.now est déprécié dans Node 20"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des horloges monotones donnent des intervalles écoulés fiables même si NTP ajuste l'heure murale en pleine mesure.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1078,
+    "type": "theoretical",
+    "question": "Qu'expose l'ensemble de constantes node:perf_hooks ?",
+    "options": [
+      "Des recommandations de taille de heap par défaut",
+      "Les significations des codes de statut HTTP",
+      "La liste des encodages de caractères pris en charge",
+      "Des constantes numériques pour l'utilisation de la boucle d'événements et les types d'entrées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les constantes nomment des codes internes pour l'instrumentation, évitant les nombres magiques dans l'outillage de performance.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1079,
+    "type": "theoretical",
+    "question": "Qu'indique une entrée de performance longtask ?",
+    "options": [
+      "Une tâche continue bloquant le thread principal au-delà du seuil de rapport",
+      "Un long téléversement de corps de requête HTTP",
+      "Un worker dépassant son quota mémoire",
+      "Une chaîne de résolution DNS lente"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les entrées longtask localisent des goulots synchrones qui retardent les timers et l'interactivité.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1080,
+    "type": "theoretical",
+    "question": "Comment interpréter les résultats de microbenchmarks avant d'optimiser ?",
+    "options": [
+      "Les microbenchmarks prédisent toujours exactement la latence en production",
+      "Ils comparent des coûts relatifs en isolation ; les profils de bout en bout confirment les vrais goulots",
+      "Des microbenchmarks plus rapides garantissent des serveurs plus rapides",
+      "Les effets du GC n'apparaissent jamais dans les microbenchmarks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les boucles isolées omettent les E/S, la pression GC et les effets de démarrage à froid, donc une optimisation pilotée par profils évite un réglage prématuré.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 1081,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(0 ?? 7, 0 || 7, \"\" ?? 7, \"\" || 7);\n```",
+    "options": [
+      "0 0 7 7",
+      "0 7 7 7",
+      "0 7  7",
+      "7 7 7 7"
+    ],
+    "correctIndex": 2,
+    "explanation": "?? ne bascule que sur null/undefined, donc 0 et \"\" y survivent, tandis que || remplace chaque valeur falsy par 7.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1082,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cfg = {};\nconsole.log(cfg?.server?.port ?? 8080);\n```",
+    "options": [
+      "undefined",
+      "TypeError levée",
+      "null",
+      "8080"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'accès optionnel donne undefined lorsque server est absent, puis ?? fournit la valeur par défaut 8080.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1083,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { host = \"localhost\", port = 3000 } = { port: 0 };\nconsole.log(host, port);\n```",
+    "options": [
+      "localhost 0",
+      "undefined 0",
+      "localhost 3000",
+      "localhost undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs par défaut ne s'appliquent que pour undefined ; un host manquant utilise localhost, mais port 0 est présent donc la valeur par défaut est ignorée.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1084,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst a = { n: { v: 1 } };\nconst b = { ...a };\nb.n.v = 9;\nconsole.log(a.n.v, a === b, a.n === b.n);\n```",
+    "options": [
+      "1 true false",
+      "9 false true",
+      "1 false false",
+      "9 false false"
+    ],
+    "correctIndex": 1,
+    "explanation": "La propagation ne copie que le niveau supérieur ; les deux objets partagent le n imbriqué, donc muter b.n.v modifie aussi a, mais a !== b.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1085,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction f(x = 5) { return x; }\nconsole.log(f(), f(undefined), f(null));\n```",
+    "options": [
+      "5 undefined null",
+      "undefined undefined null",
+      "5 5 null",
+      "5 5 undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les valeurs par défaut se déclenchent sur des arguments omis ou explicitement undefined, mais null passe inchangé.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1086,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst m = new Map();\nm.set({}, \"obj\").set(\"k\", 2);\nconsole.log(m.get(\"k\"), m.size);\n```",
+    "options": [
+      "2 1",
+      "undefined 2",
+      "obj 2",
+      "2 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les clés d'une Map peuvent être des objets ; size compte les deux entrées, et la clé chaîne k récupère 2.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1087,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet total = 0;\nfor (const v of [0, \"\", 1]) { if (v) total += 1; }\nconsole.log(total);\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "0"
+    ],
+    "correctIndex": 0,
+    "explanation": "Seul 1 est truthy parmi 0 et \"\" ; le compteur s'incrémente exactement une fois.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1088,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst obj = { count: 1 };\nfunction inc(o) { o.count += 1; }\ninc(obj);\nconsole.log(obj.count);\n```",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "NaN"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les objets sont passés par référence partagée, donc la mutation dans inc est visible pour l'appelant.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1089,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);\n```",
+    "options": [
+      "2 2",
+      "1 1",
+      "2 1",
+      "ReferenceError"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le let interne masque le let externe dans le bloc ; quitter le bloc restaure la visibilité du x externe.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1090,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst counter = () => { let n = 0; return () => ++n; };\nconst next = counter();\nconsole.log(next(), next(), next());\n```",
+    "options": [
+      "1 1 1",
+      "0 1 2",
+      "3 2 1",
+      "1 2 3"
+    ],
+    "correctIndex": 3,
+    "explanation": "La fermeture renvoyée retient et incrémente la même liaison n entre les appels, donnant 1, 2, 3.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Introduction",
+    "topics": [
+      "javascript-fundamentals",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 1091,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nPromise.any([ Promise.reject(\"a\"), Promise.resolve(7), Promise.resolve(8) ]).then(v => console.log(v));\n```",
+    "options": [
+      "7",
+      "8",
+      "a",
+      "[7,8]"
+    ],
+    "correctIndex": 0,
+    "explanation": "Promise.any s'accomplit avec la première valeur accomplie ; le rejet antérieur est ignoré une fois une réalisation arrivée.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1092,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nPromise.any([ Promise.reject(new Error(\"x\")), Promise.reject(\"y\") ]).catch(e => console.log(e.name, e.errors.length));\n```",
+    "options": [
+      "Error 1",
+      "AggregateError 2",
+      "TypeError 0",
+      "undefined undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Toutes les entrées ont rejeté, donc Promise.any rejette avec un AggregateError contenant les deux raisons.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1093,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nPromise.resolve(1).then(() => Promise.resolve(2)).then(v => console.log(v));\n```",
+    "options": [
+      "1",
+      "objet Promise",
+      "2",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Renvoyer une promesse fait que la chaîne l'adopte, de sorte que le second gestionnaire reçoit 2 plutôt qu'un objet promesse.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1094,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nconst p = Promise.resolve(\"done\");\np.then(v => console.log(\"first\", v));\np.then(v => console.log(\"second\", v));\nconsole.log(\"sync\");\n```",
+    "options": [
+      "first done, second done, sync",
+      "sync, second done, first done",
+      "first done, sync, second done",
+      "sync, first done, second done"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les deux gestionnaires sont mis en file comme microtâches dans l'ordre d'attachement, donc le code synchrone journalise d'abord, puis les réactions s'exécutent dans l'ordre.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1095,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nPromise.resolve(5).finally(() => console.log(\"cleanup\")).then(v => console.log(v));\n```",
+    "options": [
+      "cleanup, puis 5",
+      "cleanup uniquement",
+      "5, puis cleanup",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "finally exécute son callback sans argument, puis transmet la réalisation originale 5 au gestionnaire suivant.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1096,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst p = new Promise((resolve) => { resolve(1); resolve(2); });\np.then(v => console.log(v));\n```",
+    "options": [
+      "2",
+      "1",
+      "1 et 2",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le premier resolve règle la promesse ; le second appel est ignoré car le règlement est irréversible.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1097,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nPromise.resolve(Promise.resolve(9)).then(v => console.log(v, typeof v));\n```",
+    "options": [
+      "[object Promise] object",
+      "undefined undefined",
+      "9 number",
+      "9 object"
+    ],
+    "correctIndex": 2,
+    "explanation": "Promise.resolve adopte la promesse interne et s'accomplit avec 9 lui-même, et non avec un objet promesse imbriqué.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1098,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nPromise.reject(new Error(\"boom\"))\n  .catch(() => 42)\n  .then(v => console.log(v));\n```",
+    "options": [
+      "boom",
+      "undefined",
+      "objet Error",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le gestionnaire catch récupère en renvoyant 42, de sorte que la chaîne devient accomplie avec 42 pour le gestionnaire suivant.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1099,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nPromise.all([Promise.resolve(1), 2, Promise.resolve(3)]).then(v => console.log(v.join(\",\")));\n```",
+    "options": [
+      "1,2,3",
+      "1,3",
+      "Promise",
+      "TypeError shebang"
+    ],
+    "correctIndex": 0,
+    "explanation": "Promise.all enveloppe les valeurs simples comme des promesses accomplies, préservant l'ordre d'entrée dans le tableau résolu.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1100,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nconsole.log(\"1\");\nPromise.resolve().then(() => console.log(\"2\"));\nconsole.log(\"3\");\n```",
+    "options": [
+      "1 2 3",
+      "1 3 2",
+      "2 1 3",
+      "3 2 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le callback then est une microtâche, donc les deux journaux synchrones (1 et 3) s'affichent avant l'exécution de la microtâche.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1101,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nasync function f() { console.log(\"a\"); await 1; console.log(\"b\"); }\nf();\nconsole.log(\"c\");\n```",
+    "options": [
+      "a b c",
+      "c a b",
+      "a c b",
+      "b a c"
+    ],
+    "correctIndex": 2,
+    "explanation": "f s'exécute synchronement jusqu'au await, journalise c, puis reprend comme microtâche pour journaliser b.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 1102,
+    "type": "practical",
+    "question": "Qu'affiche ceci dans un module ES utilisant le top-level await ?\n\n```\nconst v = await Promise.resolve(21 * 2);\nconsole.log(v);\n```",
+    "options": [
+      "undefined",
+      "Promise",
+      "TypeError",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le top-level await en ESM met l'évaluation du module en pause jusqu'à ce que la promesse s'accomplisse avec 42.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1103,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nasync function f() { try { return await Promise.reject(new Error(\"nope\")); } catch (e) { return e.message; } }\nf().then(v => console.log(v));\n```",
+    "options": [
+      "nope",
+      "undefined",
+      "Error: nope",
+      "rejet non géré"
+    ],
+    "correctIndex": 0,
+    "explanation": "return await dans un try achemine le rejet vers catch, qui renvoie le message comme valeur accomplie.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1104,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nasync function f() { return 1; }\nconsole.log(typeof f().then);\n```",
+    "options": [
+      "undefined",
+      "function",
+      "object",
+      "number"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les fonctions async renvoient toujours une promesse, dont la propriété then est une fonction.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 1105,
+    "type": "practical",
+    "question": "Quel extrait démarre deux délais indépendants concurremment plutôt que séquentiellement ?\n\n```\nconst wait = (ms) => new Promise(r => setTimeout(r, ms));\n// A: await wait(20); await wait(20);\n// B: await Promise.all([wait(20), wait(20)]);\n```",
+    "options": [
+      "A uniquement",
+      "Ni l'un ni l'autre, les deux sont séquentiels",
+      "B uniquement",
+      "Les deux sont concurremment"
+    ],
+    "correctIndex": 2,
+    "explanation": "Créer d'abord les deux promesses laisse leurs timers se chevaucher, tandis qu'attendre séquentiellement additionne les délais.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 1106,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nasync function f() { const v = await { then(res) { res(8); } }; return v; }\nf().then(console.log);\n```",
+    "options": [
+      "undefined",
+      "objet thenable",
+      "TypeError",
+      "8"
+    ],
+    "correctIndex": 3,
+    "explanation": "await assimile les thenables en appelant leur méthode then, donc le thenable personnalisé se résout avec 8.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 1107,
+    "type": "practical",
+    "question": "Qu'est-ce qui s'affiche lorsque la fonction async est simplement appelée, avant que tout await ne se résolve ?\n\n```\nasync function f() { console.log(\"start\"); await Promise.resolve(); console.log(\"end\"); }\nconst p = f();\nconsole.log(\"called\");\n```",
+    "options": [
+      "start, called, end",
+      "start, end, called",
+      "called, start, end",
+      "end, start, called"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le code avant le premier await s'exécute synchronement (start), l'appelant continue (called), puis la fonction reprise journalise end.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 1108,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nasync function f() { return await 5; }\nf().then(v => console.log(v + 1));\n```",
+    "options": [
+      "5",
+      "6",
+      "Promise",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Attendre une valeur simple l'enveloppe comme accomplie, donc f se résout avec 5 et le gestionnaire affiche 6.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 1109,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nasync function f() { console.log(\"sync throw\"); throw \"bad\"; }\nf().catch(e => console.log(e));\n```",
+    "options": [
+      "Lève synchronement au site d'appel",
+      "sync throw uniquement, non géré",
+      "sync throw, puis bad comme rejet",
+      "Rien ne s'affiche"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le journal s'exécute synchronement, puis le throw devient un rejet de la promesse renvoyée, intercepté par catch.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1110,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nasync function f() { await new Promise(() => {}); return 1; }\nlet done = false;\nf().then(() => { done = true; });\nconsole.log(done);\n```",
+    "options": [
+      "true",
+      "TypeError",
+      "1",
+      "false"
+    ],
+    "correctIndex": 3,
+    "explanation": "La promesse interne ne se règle jamais, donc f reste en attente et done est encore false synchronement après l'appel.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 1111,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet calls = 0;\nfunction once(fn) { return (...a) => { if (calls++ === 0) fn(...a); }; }\nconst done = once(v => console.log(v));\ndone(1); done(2);\n```",
+    "options": [
+      "1 uniquement",
+      "1 et 2",
+      "2 uniquement",
+      "Rien"
+    ],
+    "correctIndex": 0,
+    "explanation": "La garde incrémente calls à chaque invocation mais ne transmet que la première, empêchant les achèvements dupliqués.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks"
+    ]
+  },
+  {
+    "id": 1112,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nfunction load(cb) { setImmediate(() => cb(null, \"data\")); }\nload((err, data) => console.log(err, data));\nconsole.log(\"sync\");\n```",
+    "options": [
+      "data, sync",
+      "sync, puis null data",
+      "null data uniquement",
+      "Lève TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le callback différé s'exécute dans la phase check après le code synchrone, recevant une erreur null et data.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1113,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst out = [];\nfor (const n of [1, 2, 3]) { out.push(n * 10); }\nconsole.log(out.join(\"-\"));\n```",
+    "options": [
+      "1-2-3",
+      "undefined",
+      "10-20-30",
+      "3"
+    ],
+    "correctIndex": 2,
+    "explanation": "La boucle pousse synchronement des valeurs transformées ; aucun callback asynchrone n'intervient dans le résultat.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1114,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction read(cb) { cb(null, 40 + 2); }\nread((err, v) => { if (err) throw err; console.log(v); });\n```",
+    "options": [
+      "40",
+      "undefined",
+      "null",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le callback error-first reçoit null (falsy), donc le gestionnaire continue pour journaliser le résultat 42.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1115,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nasync function work(cb) { cb(null, await Promise.resolve(5)); }\nwork((e, v) => console.log(v));\n```",
+    "options": [
+      "5 après une microtâche",
+      "5 immédiatement et synchronement",
+      "undefined",
+      "objet Promise"
+    ],
+    "correctIndex": 0,
+    "explanation": "await suspend d'abord work, donc le callback recevant 5 s'exécute dans une microtâche ultérieure, et non synchronement.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1116,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst seen = [];\n[1, 2].forEach(async (n) => { seen.push(n); });\nconsole.log(seen.length);\n```",
+    "options": [
+      "0, promesses en attente pour toujours",
+      "2",
+      "1",
+      "TypeError depuis forEach"
+    ],
+    "correctIndex": 1,
+    "explanation": "forEach invoque les callbacks async synchronement jusqu'à leur premier await (ici aucun avant push), donc les deux push ont déjà eu lieu ; les promesses renvoyées sont ignorées.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1117,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction risky(cb) { try { cb(new Error(\"x\")); } catch (e) { console.log(\"caught-sync\"); } }\nrisky((err) => { console.log(err.message); });\n```",
+    "options": [
+      "caught-sync uniquement",
+      "x, puis rien",
+      "x uniquement",
+      "TypeError propagée"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le callback s'exécute synchronement dans risky, affiche x et ne lève pas, donc le catch ne se déclenche jamais.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1118,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { promisify } = require(\"node:util\");\nfunction twice(n, cb) { cb(null, n * 2); }\npromisify(twice)(21).then(v => console.log(v));\n```",
+    "options": [
+      "21",
+      "Promise",
+      "undefined",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "promisify convertit l'API callback error-first en une promesse se résolvant avec le résultat du callback.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "promises",
+      "util"
+    ]
+  },
+  {
+    "id": 1119,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction defer(cb) { queueMicrotask(() => cb(null, \"later\")); }\ndefer((e, v) => console.log(v));\nconsole.log(\"now\");\n```",
+    "options": [
+      "now, later",
+      "later, now",
+      "now uniquement",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "queueMicrotask planifie le callback après le code synchrone, donc \"now\" s'affiche avant \"later\".",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1120,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet n = 0;\nfunction step(cb) { n += 1; if (n < 3) step(cb); else cb(null, n); }\nstep((e, v) => console.log(v));\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "cb appelé trois fois"
+    ],
+    "correctIndex": 1,
+    "explanation": "La récursion continue jusqu'à ce que n atteigne 3, puis la continuation se déclenche une fois avec le compte final.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Callback_function",
+    "topics": [
+      "callbacks"
+    ]
+  },
+  {
+    "id": 1121,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\ntry { throw new RangeError(\"too far\"); } catch (e) { console.log(e instanceof RangeError, e.name); }\n```",
+    "options": [
+      "false RangeError",
+      "true Error",
+      "true RangeError",
+      "false undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les instances RangeError passent instanceof RangeError et rapportent le nom de leur classe via .name.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1122,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst root = new Error(\"root\");\nconst err = new Error(\"wrap\", { cause: root });\nconsole.log(err.cause === root, err.cause.message);\n```",
+    "options": [
+      "false root",
+      "true wrap",
+      "undefined root",
+      "true root"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'option cause stocke l'objet erreur sous-jacent, inspectable via err.cause.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1123,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction f() { try { return \"try\"; } catch (e) { return \"catch\"; } finally { console.log(\"fin\"); } }\nconsole.log(f());\n```",
+    "options": [
+      "fin, puis try",
+      "fin uniquement",
+      "try uniquement",
+      "try, puis fin"
+    ],
+    "correctIndex": 0,
+    "explanation": "finally s'exécute (journalisant fin) à la sortie, mais n'écrase pas la valeur renvoyée depuis try, donc f renvoie \"try\" ensuite.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1124,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\ntry { throw \"plain\"; } catch (e) { console.log(typeof e, e); }\n```",
+    "options": [
+      "object Error",
+      "string plain",
+      "undefined plain",
+      "function plain"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les primitifs levés atteignent catch inchangés ; les gestionnaires ne peuvent pas supposer que des propriétés Error existent.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1125,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nimport fs from \"node:fs\";\ntry { fs.readFileSync(\"/no/such/dir-xyz/file\", \"utf8\"); } catch (e) { console.log(e.code); }\n```",
+    "options": [
+      "EACCES",
+      "SyntaxError",
+      "ENOENT",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les chemins manquants produisent des erreurs système dont le .code stable (ENOENT) est le signal de branchement programmatique.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling",
+      "fs"
+    ]
+  },
+  {
+    "id": 1126,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nclass MyError extends Error { constructor(m) { super(m); this.name = \"MyError\"; } }\nconst e = new MyError(\"bad input\");\nconsole.log(e instanceof Error, e.name, e.message);\n```",
+    "options": [
+      "false Error bad input",
+      "true Error bad input",
+      "false MyError undefined",
+      "true MyError bad input"
+    ],
+    "correctIndex": 3,
+    "explanation": "Étendre Error avec super(message) et définir name donne un type d'erreur personnalisé reconnaissable conforme aux contrats Error.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1127,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst o = {};\nError.captureStackTrace(o);\nconsole.log(typeof o.stack, o.stack.length > 0);\n```",
+    "options": [
+      "string true",
+      "undefined false",
+      "function false",
+      "object true"
+    ],
+    "correctIndex": 0,
+    "explanation": "captureStackTrace attache une chaîne de pile formatée à tout objet sans la lever.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 1128,
+    "type": "practical",
+    "question": "Que se passe-t-il lorsque ceci s'exécute en code module strict ?\n\n```\nfunction f() { try { return 1; } finally { return 2; } }\nconsole.log(f());\n```",
+    "options": [
+      "1",
+      "2",
+      "SyntaxError à l'analyse",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un return dans finally écrase le return en attente depuis try, donc les appelants voient 2 (un cas souvent surprenant).",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1129,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nasync function f() { await Promise.reject(new Error(\"async-boom\")); }\nf().catch(e => console.log(e.message));\n```",
+    "options": [
+      "async-boom levé synchronement",
+      "Rien, non géré",
+      "async-boom via catch",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le rejet attendu rejette la promesse de la fonction async, que l'appelant gère avec catch.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1130,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet cleaned = false;\ntry { throw new Error(\"x\"); } catch (e) { console.log(\"caught\"); } finally { cleaned = true; }\nconsole.log(cleaned);\n```",
+    "options": [
+      "false",
+      "caught",
+      "true puis caught",
+      "caught puis true"
+    ],
+    "correctIndex": 3,
+    "explanation": "catch s'exécute d'abord, finally définit ensuite cleaned, et le journal final affiche true après caught.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1131,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nperformance.mark(\"a\");\nconst t0 = performance.now();\nperformance.mark(\"b\");\nconsole.log(performance.getEntriesByType(\"mark\").length, t0 >= 0);\n```",
+    "options": [
+      "2 true",
+      "1 true",
+      "0 false",
+      "2 false"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deux marks ont été enregistrés, et performance.now() renvoie une durée monotone non négative.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "performance"
+    ]
+  },
+  {
+    "id": 1132,
+    "type": "practical",
+    "question": "Qu'affiche ceci lorsqu'il est exécuté simplement avec node (sans --inspect) ?\n\n```\nconsole.trace(\"here\");\n```",
+    "options": [
+      "Uniquement \"here\" sans pile",
+      "Un libellé Trace plus une pile d'appels sur stderr",
+      "Lève une erreur car aucun débogueur n'est attaché",
+      "Rien du tout"
+    ],
+    "correctIndex": 1,
+    "explanation": "console.trace affiche toujours le message et la pile d'appels, indépendamment d'un débogueur attaché.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "console"
+    ]
+  },
+  {
+    "id": 1133,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.config.variables.node_prefix !== undefined);\n```",
+    "options": [
+      "false",
+      "TypeError",
+      "true sur les builds officiels typiques",
+      "Cela dépend du préfixe de build étant undefined sur tous les builds"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les builds officiels de Node embarquent des variables de configuration dont node_prefix, donc le test est true là, illustrant l'introspection de build.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "process"
+    ]
+  },
+  {
+    "id": 1134,
+    "type": "practical",
+    "question": "Qu'affiche ceci lorsqu'il est exécuté avec NODE_OPTIONS=--trace-warnings (le processus émet un avertissement) ?\n\n```\nprocess.emitWarning(\"careful\", \"MyWarning\");\nconsole.log(\"after\");\n```",
+    "options": [
+      "Uniquement \"after\"",
+      "Le processus sort avec le code 1",
+      "Avertissement avalé silencieusement",
+      "Texte de l'avertissement, une pile d'appels, puis \"after\""
+    ],
+    "correctIndex": 3,
+    "explanation": "--trace-warnings ajoute des piles d'appels aux avertissements émis pour que leur origine soit visible dans la sortie.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "process"
+    ]
+  },
+  {
+    "id": 1135,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconst d = util.debuglog(\"customsection\");\nconsole.log(typeof d);\n```",
+    "options": [
+      "function",
+      "undefined",
+      "object",
+      "string"
+    ],
+    "correctIndex": 0,
+    "explanation": "debuglog renvoie toujours un logger appelable ; il n'écrit que lorsque NODE_DEBUG inclut la section.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "util"
+    ]
+  },
+  {
+    "id": 1136,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet step = 0;\nfunction go() { step += 1; debugger; return step; }\nconsole.log(go());\n```",
+    "options": [
+      "0 lorsqu'aucun inspecteur n'est attaché",
+      "1 lorsqu'aucun inspecteur n'est attaché (debugger est un no-op)",
+      "Pause pour toujours sans inspecteur",
+      "Lève ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sans débogueur attaché, l'instruction debugger est ignorée, donc go() renvoie normalement 1.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 1137,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof process.report?.getReport);\n```",
+    "options": [
+      "undefined",
+      "object",
+      "function",
+      "number"
+    ],
+    "correctIndex": 2,
+    "explanation": "process.report.getReport existe dans Node moderne pour générer des rapports de diagnostic à la demande.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "process"
+    ]
+  },
+  {
+    "id": 1138,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst e = new Error(\"probe\");\nconsole.log(e.stack.split(\"\\n\")[0]);\n```",
+    "options": [
+      "Juste le texte du message sans préfixe Error",
+      "undefined",
+      "Le mot \"stack\"",
+      "Error: probe"
+    ],
+    "correctIndex": 3,
+    "explanation": "La première ligne de la pile est \"Error: probe\" par défaut (nom de classe plus message).",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1139,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.memoryUsage().heapUsed > 0, process.memoryUsage().rss > 0);\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les mesures heapUsed et resident-set sont positives dans tout processus Node en cours d'exécution.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1140,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { AsyncLocalStorage } = require(\"node:async_hooks\");\nconst als = new AsyncLocalStorage();\nconsole.log(als.getStore());\n```",
+    "options": [
+      "{} objet vide",
+      "undefined hors de tout run",
+      "null",
+      "L'objet global"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sans contexte run() actif, getStore() renvoie undefined.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging",
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1141,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify({ a: 1, b: [2, undefined, () => 3] }));\n```",
+    "options": [
+      "{\"a\":1,\"b\":[2]}",
+      "{\"a\":1}",
+      "{\"a\":1,\"b\":[2,null]}",
+      "{\"a\":1,\"b\":[2,undefined]}"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dans les tableaux, undefined et les fonctions se sérialisent en null (positions préservées), tandis que des fonctions dans des objets seraient omises.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1142,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify({ when: new Date(0) }));\n```",
+    "options": [
+      "{\"when\":0}",
+      "{\"when\":{}}",
+      "Lève TypeError",
+      "{\"when\":\"1970-01-01T00:00:00.000Z\"}"
+    ],
+    "correctIndex": 3,
+    "explanation": "Date.prototype.toJSON fait émettre à stringify la chaîne ISO de l'époque.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1143,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\ntry { JSON.stringify({ n: { self: null } }); const o = {}; o.me = o; JSON.stringify(o); } catch (e) { console.log(e.constructor.name); }\n```",
+    "options": [
+      "TypeError",
+      "SyntaxError",
+      "RangeError",
+      "Aucune erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'objet circulaire o.me = o ne peut pas être sérialisé, donc stringify lève une TypeError.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1144,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify({ v: NaN, w: Infinity }, null));\n```",
+    "options": [
+      "{\"v\":\"NaN\",\"w\":\"Infinity\"}",
+      "{\"v\":null,\"w\":null}",
+      "Lève une erreur",
+      "{\"v\":0,\"w\":0}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les nombres non finis se sérialisent en null car les nombres JSON doivent être finis.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1145,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst o = JSON.parse('{\"a\":1,\"b\":2}', (k, v) => k === \"b\" ? undefined : v);\nconsole.log(JSON.stringify(o));\n```",
+    "options": [
+      "{\"a\":1,\"b\":2}",
+      "{\"b\":2}",
+      "{\"a\":1}",
+      "{}"
+    ],
+    "correctIndex": 2,
+    "explanation": "Renvoyer undefined depuis un reviver supprime cette propriété du résultat analysé.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1146,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify({ a: 1, b: 2 }, [\"b\", \"a\"]));\n```",
+    "options": [
+      "{\"a\":1,\"b\":2}",
+      "{\"b\":2}",
+      "Lève une erreur",
+      "{\"b\":2,\"a\":1}"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le tableau replacer met à la fois b et a en whitelist et dicte leur ordre de sortie b puis a.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1147,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify({ a: 1 }, null, 2));\n```",
+    "options": [
+      "{\n  \"a\": 1\n} avec belle impression",
+      "{\"a\":1} toujours sur une ligne",
+      "null",
+      "Lève une erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le troisième argument 2 indente avec deux espaces par niveau pour une belle impression.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1148,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst o = { toJSON(key) { return key === \"\" ? { wrapped: 1 } : 2; } };\nconsole.log(JSON.stringify(o));\n```",
+    "options": [
+      "{}",
+      "{\"wrapped\":1}",
+      "Lève une erreur car toJSON est une propriété fonction",
+      "2"
+    ],
+    "correctIndex": 1,
+    "explanation": "stringify appelle toJSON(\"\") à la racine et sérialise sa valeur renvoyée.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1149,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\ntry { JSON.stringify(10n); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "SyntaxError",
+      "RangeError",
+      "TypeError",
+      "Aucune erreur, affiche \"10\""
+    ],
+    "correctIndex": 2,
+    "explanation": "JSON ne peut pas représenter un BigInt, donc stringify lève une TypeError.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1150,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.parse('{\"x\":1,\"x\":2}').x);\n```",
+    "options": [
+      "1",
+      "Lève SyntaxError",
+      "undefined",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les clés dupliquées ne lèvent pas d'erreur ; la valeur ultérieure écrase la précédente lors de la construction de l'objet.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1151,
+    "type": "practical",
+    "question": "Dans un module ES, qu'affiche ceci ?\n\n```\nimport { fileURLToPath } from \"node:url\";\nconsole.log(typeof fileURLToPath(import.meta.url));\n```",
+    "options": [
+      "string",
+      "undefined",
+      "function",
+      "objet URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "fileURLToPath convertit l'URL du module en une chaîne de chemin de plateforme.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules",
+      "url"
+    ]
+  },
+  {
+    "id": 1152,
+    "type": "practical",
+    "question": "Qu'affiche ceci ? (supposez que other.mjs exporte let count = 0 et function bump() { count++; })\n\n```\nimport { count, bump } from \"./other.mjs\";\nbump(); bump();\nconsole.log(count);\n```",
+    "options": [
+      "0, figé au moment de l'import",
+      "2, la liaison vivante reflète les mises à jour de l'exportateur",
+      "undefined",
+      "TypeError à la réaffectation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les liaisons importées sont des vues vivantes, donc les incréments de l'exportateur sont visibles via le nom importé.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1153,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nimport * as ns from \"node:path\";\nconsole.log(typeof ns.join, ns.default === undefined);\n```",
+    "options": [
+      "undefined true",
+      "function true",
+      "function false",
+      "object false"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les modules CommonJS intégrés exposent des propriétés nommées sur l'espace de noms et un export par défaut, donc ns.default est l'objet module.exports, et non undefined, et ns.join existe via l'interopérabilité de nommage.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1154,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof import.meta.dirname);\n```",
+    "options": [
+      "undefined dans Node 20 ESM toujours",
+      "function",
+      "Lève ReferenceError en CJS uniquement",
+      "string dans le Node ESM récent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les versions récentes de Node fournissent import.meta.dirname comme chaîne du répertoire du module en ESM ; en CJS, import.meta lui-même est une erreur de syntaxe selon le contexte.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1155,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst m = await import(\"node:os\");\nconsole.log(typeof m.platform, typeof m.default.platform);\n```",
+    "options": [
+      "function function",
+      "function undefined",
+      "undefined function",
+      "object object"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les modules intégrés exposent des exports nommés plus un défaut, les deux révélant platform comme une fonction.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules",
+      "os"
+    ]
+  },
+  {
+    "id": 1156,
+    "type": "practical",
+    "question": "Qu'affiche ceci ? (a.mjs : export const order = []; order.push(\"a\"))\n\n```\nimport \"./a.mjs\";\nimport { order } from \"./a.mjs\";\nconsole.log(order.join(\",\"));\n```",
+    "options": [
+      "Vide, les imports à effets secondaires sont paresseux",
+      "a, module évalué une fois au premier import",
+      "a,a dupliqué",
+      "Lève une erreur d'import dupliqué"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les imports à effets secondaires évaluent toujours le module une fois ; l'import nommé ultérieur réutilise la même instance.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1157,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URL(import.meta.url).protocol);\n```",
+    "options": [
+      "https:",
+      "node:",
+      "file:",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les URL de modules sont des URL file: pointant vers le fichier source sur le disque.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules",
+      "url"
+    ]
+  },
+  {
+    "id": 1158,
+    "type": "practical",
+    "question": "Quelle forme d'import est valide pour un export par défaut uniquement en ESM ?\n\n```\n// lib.mjs: export default function greet() { return \"hi\"; }\n```",
+    "options": [
+      "import { greet } from \"./lib.mjs\"",
+      "require(\"./lib.mjs\")",
+      "import greet, { greet as g } from \"./lib.mjs\"",
+      "import greet from \"./lib.mjs\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Les imports par défaut prennent tout nom local sans accolades ; des accolades nommées chercheraient un export nommé inexistant.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1159,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst name = \"node:path\";\nconst m = await import(name);\nconsole.log(typeof m.basename);\n```",
+    "options": [
+      "function",
+      "undefined",
+      "object",
+      "TypeError au moment de l'analyse"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'import dynamique accepte des spécificateurs calculés, chargeant node:path dont basename est une fonction.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1160,
+    "type": "practical",
+    "question": "Que se passe-t-il avec ce code ESM ?\n\n```\nimport { value } from \"./missing.mjs\";\nconsole.log(value);\n```",
+    "options": [
+      "value vaut undefined et le journal s'exécute",
+      "La résolution du module échoue avant l'évaluation avec ERR_MODULE_NOT_FOUND",
+      "value vaut null",
+      "Un avertissement mais le code continue"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des imports statiques impossibles à résoudre interrompent le chargement avant l'exécution de tout code de module.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "es-modules",
+      "node-modules"
+    ]
+  },
+  {
+    "id": 1161,
+    "type": "practical",
+    "question": "Qu'affiche ceci dans un fichier CommonJS ?\n\n```\nmodule.exports = { value: 1 };\nexports.extra = 2;\nconsole.log(require.cache[__filename] !== undefined);\n```",
+    "options": [
+      "false, des exports remplacés cassent le cache",
+      "TypeError sur exports après remplacement",
+      "true, le module est mis en cache par nom de fichier indépendamment",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le module est mis en cache sous son nom de fichier résolu avant les détails d'évaluation ; écrire sur l'alias exports orphelin n'affecte pas la valeur module.exports mise en cache.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1162,
+    "type": "practical",
+    "question": "Qu'affiche ceci ? (supposez que mod.cjs définit exports.a = 1; module.exports = { b: 2 };)\n\n```\nconst m = require(\"./mod.cjs\");\nconsole.log(m.a, m.b);\n```",
+    "options": [
+      "1 2",
+      "1 undefined",
+      "undefined undefined",
+      "undefined 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Réaffecter module.exports rejette les propriétés exports antérieures, donc seul b survit.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1163,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst p1 = require(\"node:path\");\ndelete require.cache[require.resolve(\"node:path\")];\nconst p2 = require(\"node:path\");\nconsole.log(p1 === p2);\n```",
+    "options": [
+      "true, les modules centraux sont des singletons indépendamment",
+      "false, l'éviction du cache force un changement d'identité au rechargement",
+      "Lève une erreur à la suppression du cache central",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les modules centraux ne sont pas des entrées de cache ordinaires évictables de cette façon ; require renvoie le même objet intégré.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1164,
+    "type": "practical",
+    "question": "Qu'affiche ceci dans un module CommonJS ?\n\n```\nconsole.log(typeof __dirname, typeof __filename, __filename.endsWith(\".js\") || __filename.endsWith(\".cjs\") || __filename.endsWith(\".mjs\"));\n```",
+    "options": [
+      "undefined undefined false",
+      "string string true",
+      "object object false",
+      "function function true"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'enveloppe CJS injecte __dirname et __filename comme chaînes de chemin du fichier courant.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs",
+      "globals"
+    ]
+  },
+  {
+    "id": 1165,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(require.resolve(\"node:fs\"));\n```",
+    "options": [
+      "Un chemin de système de fichiers comme /usr/lib/node/fs.js",
+      "undefined",
+      "node:fs",
+      "Lève une erreur pour les modules centraux"
+    ],
+    "correctIndex": 2,
+    "explanation": "require.resolve renvoie le spécificateur lui-même pour les modules centraux.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs",
+      "node-modules"
+    ]
+  },
+  {
+    "id": 1166,
+    "type": "practical",
+    "question": "Qu'affiche ceci ? (a.cjs requiert b.cjs, b.cjs requiert a.cjs en retour et lit a.loaded)\n\n```\nconst a = require(\"./a.cjs\");\nconsole.log(a.done);\n```",
+    "options": [
+      "true de façon déterministe pour tous les cycles",
+      "Lève une erreur de dépendance circulaire",
+      "null",
+      "undefined pendant des états d'achèvement de chargement circulaire variables, les exports finaux peuvent définir done plus tard"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les requires circulaires renvoient des exports partiellement remplis ; que done soit défini dépend de l'ordre d'affectation dans le cycle, donc pas de true universel.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1167,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nexports.fn = function() { return 7; };\nmodule.exports = exports;\nconsole.log(module.exports.fn());\n```",
+    "options": [
+      "7",
+      "undefined",
+      "TypeError fn n'est pas une fonction",
+      "objet exports"
+    ],
+    "correctIndex": 0,
+    "explanation": "Affecter le même objet à module.exports préserve ses propriétés, donc fn() renvoie 7.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1168,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof module.exports, module.exports === exports);\n```",
+    "options": [
+      "function false",
+      "object true au niveau supérieur du module initialement",
+      "undefined true",
+      "object false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Au début du chargement en CJS, exports est un alias de module.exports (un objet vide), donc l'identité est true initialement.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1169,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fsPath = require.resolve(\"fs\");\nconsole.log(fsPath);\n```",
+    "options": [
+      "Chemin E:/(installation node)/fs.js",
+      "node:fs",
+      "fs",
+      "Lève ERR_INVALID_MODULE_SPECIFIER"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les spécificateurs centraux sans le préfixe node: se résolvent aussi en eux-mêmes.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs",
+      "node-modules"
+    ]
+  },
+  {
+    "id": 1170,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nmodule.exports = () => \"callable\";\nconsole.log(typeof require(__filename));\n```",
+    "options": [
+      "object",
+      "string",
+      "undefined",
+      "function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Requérir à nouveau le même fichier renvoie module.exports mis en cache, actuellement la fonction affectée.",
+    "docUrl": "https://nodejs.org/api/modules.html",
+    "topics": [
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1171,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst p = { name: \"app\", private: true, scripts: { start: \"node index.js\" } };\nconsole.log(p.private, p.scripts.start);\n```",
+    "options": [
+      "true node index.js",
+      "undefined node index.js",
+      "true undefined",
+      "Lève une erreur sur private comme mot réservé"
+    ],
+    "correctIndex": 0,
+    "explanation": "private est ici une simple clé JSON ; lire les champs de l'objet analysé fonctionne normalement.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 1172,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst pkg = JSON.parse('{\"exports\":{\".\":\"./main.js\",\"./util\":\"./util.js\"}}');\nconsole.log(Object.keys(pkg.exports).join(\",\"));\n```",
+    "options": [
+      "main.js,util.js",
+      ".,./util",
+      "exports",
+      "Lève une erreur sur la clé point"
+    ],
+    "correctIndex": 1,
+    "explanation": "Object.keys liste les motifs de sous-chemins publics exactement comme déclarés dans la carte exports.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 1173,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst pkg = JSON.parse('{\"type\":\"module\",\"engines\":{\"node\":\">=20\"}}');\nconsole.log(pkg.type, pkg.engines.node);\n```",
+    "options": [
+      "undefined >=20",
+      "module undefined",
+      "module >=20",
+      "commonjs >=20"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les champs se lisent directement depuis le manifeste analysé : type module et la chaîne de plage engines.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 1174,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst pkg = JSON.parse('{\"bin\":{\"mytool\":\"./cli.js\"}}');\nconsole.log(pkg.bin.mytool);\n```",
+    "options": [
+      "mytool",
+      "undefined",
+      "[object Object]",
+      "./cli.js"
+    ],
+    "correctIndex": 3,
+    "explanation": "La carte bin pointe les noms de commande vers des chemins de fichiers exécutables.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 1175,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst pkg = JSON.parse('{\"files\":[\"dist\"],\"sideEffects\":false}');\nconsole.log(pkg.files[0], pkg.sideEffects);\n```",
+    "options": [
+      "dist false",
+      "undefined false",
+      "dist undefined",
+      "Lève une erreur sur le booléen sideEffects"
+    ],
+    "correctIndex": 0,
+    "explanation": "files est un tableau allow-list et sideEffects un flag booléen, tous deux lisibles depuis le JSON analysé.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json"
+    ]
+  },
+  {
+    "id": 1176,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst pkg = JSON.parse('{\"dependencies\":{\"left-pad\":\"^1.3.0\"}}');\nconsole.log(pkg.dependencies[\"left-pad\"]); \n```",
+    "options": [
+      "1.3.0",
+      "^1.3.0",
+      "undefined",
+      "left-pad"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les valeurs de dépendances sont les plages semver déclarées, opérateur caret inclus.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "npm"
+    ]
+  },
+  {
+    "id": 1177,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst pkg = JSON.parse('{\"exports\":{\".\":{\"types\":\"./index.d.ts\",\"import\":\"./index.mjs\",\"require\":\"./index.cjs\"}}}');\nconsole.log(Object.keys(pkg.exports[\".\"]).join(\",\"));\n```",
+    "options": [
+      "index.d.ts,index.mjs,index.cjs",
+      ". uniquement",
+      "types,import,require",
+      "Lève une erreur sur le conditionnel imbriqué"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les exports conditionnels imbriquent des noms de conditions (types, import, require) associés à des fichiers cibles.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1178,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst pkg = JSON.parse('{\"scripts\":{\"pretest\":\"echo pre\",\"test\":\"node --test\"}}');\nconsole.log(\"pretest\" in pkg.scripts, pkg.scripts.test);\n```",
+    "options": [
+      "false node --test",
+      "true echo pre",
+      "SyntaxError",
+      "true node --test"
+    ],
+    "correctIndex": 3,
+    "explanation": "La clé de script du cycle de vie pretest existe à côté de test dans l'objet scripts.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "testing"
+    ]
+  },
+  {
+    "id": 1179,
+    "type": "practical",
+    "question": "Dans un package avec {\"main\":\"lib/index.js\"}, à quoi require du dossier du package se résout-il (lorsqu'il n'existe pas de champ exports) ?\n\n```\nconsole.log(require.resolve(\"./pkg\"));\n```",
+    "options": [
+      "Point d'entrée main pkg/lib/index.js",
+      "pkg/package.json lui-même",
+      "pkg/index.js toujours",
+      "Lève une erreur sans exports"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sans carte exports, le champ main nomme le fichier d'entrée que Node charge pour les requires nus ou de dossier.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "node-modules"
+    ]
+  },
+  {
+    "id": 1180,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst pkg = JSON.parse('{\"type\":\"commonjs\"}');\nconsole.log(pkg.type === \"module\");\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un type commonjs explicite n'est pas module, donc les fichiers .js valent par défaut CommonJS dans ce package.",
+    "docUrl": "https://nodejs.org/api/packages.html",
+    "topics": [
+      "package-json",
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1181,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst semverAllows = (v) => /^1\\./.test(v);\nconsole.log([\"1.2.3\", \"1.9.0\", \"2.0.0\"].filter(semverAllows).join(\",\"));\n```",
+    "options": [
+      "1.2.3,1.9.0,2.0.0",
+      "2.0.0",
+      "1.2.3,1.9.0",
+      "Vide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cela reflète une plage caret ^1.2.3 : les mises à jour mineures/patch dans le majeur 1 passent, le majeur 2 non.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 1182,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log([\"~1.2.3 allows 1.2.9:\", true, \"allows 1.3.0:\", false].join(\" \"));\n```",
+    "options": [
+      "Autorise tous les 1.x",
+      "Épinglage exact uniquement",
+      "Lève une erreur",
+      "~1.2.3 allows 1.2.9: true allows 1.3.0: false"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les plages tilde autorisent des changements au niveau patch dans le même mineur, et non des incréments mineurs.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 1183,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst deps = { dependencies: { a: \"1.0.0\" }, devDependencies: { t: \"2.0.0\" } };\nconsole.log(Object.keys(deps).join(\",\"), deps.devDependencies.t);\n```",
+    "options": [
+      "dependencies,devDependencies 2.0.0",
+      "dependencies 2.0.0",
+      "a,t 1.0.0",
+      "Lève une erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les clés de premier niveau listent les deux sections, et la plage devDependency se lit 2.0.0.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "package-json"
+    ]
+  },
+  {
+    "id": 1184,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(packageJsonNameValid(\"my-pkg\"));\nfunction packageJsonNameValid(n) { return /^[a-z0-9][a-z0-9-_]*$/.test(n); }\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les noms en minuscules avec tirets correspondent au motif simplifié de nom npm utilisé ici.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "package-json"
+    ]
+  },
+  {
+    "id": 1185,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cmd = [\"install\", \"--save-dev\", \"vitest\"].join(\" \");\nconsole.log(cmd);\n```",
+    "options": [
+      "npm install vitest",
+      "undefined",
+      "install --save-dev vitest",
+      "vitest --save-dev install"
+    ],
+    "correctIndex": 2,
+    "explanation": "Joindre les mots par des espaces donne la portion d'arguments de npm install --save-dev vitest.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 1186,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst scripts = { prestart: \"npm run build\", start: \"node server.js\" };\nconsole.log(Object.keys(scripts).join(\">\"));\n```",
+    "options": [
+      "start>prestart",
+      "build>server.js",
+      "Lève une erreur",
+      "prestart>start"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les clés préservent ici l'ordre de déclaration : prestart avant start, correspondant à l'ordre d'exécution du cycle de vie pour npm run start.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "package-json"
+    ]
+  },
+  {
+    "id": 1187,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"^0.2.3 allows 0.2.9:\", /^0\\.2\\./.test(\"0.2.9\"), \"allows 0.3.0:\", /^0\\.2\\./.test(\"0.3.0\"));\n```",
+    "options": [
+      "true, false",
+      "true, true",
+      "false, false",
+      "false, true"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le caret pré-1.0 épingle le mineur, donc 0.2.9 est autorisé mais pas 0.3.0.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 1188,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst audit = [{ severity: \"high\", fixAvailable: true }, { severity: \"low\", fixAvailable: false }];\nconsole.log(audit.filter(v => v.fixAvailable).length);\n```",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un seul avis signale une correction disponible, le type de triage que npm audit met en surface.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "security"
+    ]
+  },
+  {
+    "id": 1189,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log([\"ci\", \"install\"].sort().join(\" \"));\n```",
+    "options": [
+      "install ci",
+      "ciinstall",
+      "ci install",
+      "Lève une erreur sur sort"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le tri alphabétique place ci avant install ; npm ci est la forme de commande exacte du lockfile.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm"
+    ]
+  },
+  {
+    "id": 1190,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst files = [\"dist/index.js\", \"src/dev.js\", \"README.md\"];\nconsole.log(files.filter(f => f.startsWith(\"dist/\")).length);\n```",
+    "options": [
+      "3",
+      "2",
+      "0",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une allow-list files de dist empaqueterait seule l'entrée dist parmi ces chemins.",
+    "docUrl": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+    "topics": [
+      "npm",
+      "package-json"
+    ]
+  },
+  {
+    "id": 1191,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(require.resolve(\"node:path\"), require.resolve(\"path\"));\n```",
+    "options": [
+      "node:path et path",
+      "Les deux se résolvent en un chemin de système de fichiers",
+      "Les deux undefined",
+      "Lève une erreur pour le préfixe node:"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les modules centraux se résolvent en leur propre chaîne de spécificateur, préservant l'orthographe utilisée.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules"
+    ]
+  },
+  {
+    "id": 1192,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require, typeof import.meta);\n```",
+    "options": [
+      "function object en ESM",
+      "undefined object en ESM",
+      "function undefined en CJS",
+      "object function"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dans un module ES il n'existe pas de global require, tandis qu'import.meta est un objet ; l'inverse vaut en CommonJS.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "es-modules",
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1193,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst scoped = \"@scope/pkg\";\nconsole.log(scoped.startsWith(\"@\"), scoped.includes(\"/\"));\n```",
+    "options": [
+      "false false",
+      "true false",
+      "true true",
+      "false true"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les noms de packages scopés commencent par @ et contiennent un slash séparant le scope du nom du package.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "npm"
+    ]
+  },
+  {
+    "id": 1194,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nimport fs from \"node:fs\";\nconsole.log(fs === (await import(\"node:fs\")).default);\n```",
+    "options": [
+      "false, instances séparées",
+      "Lève une erreur en mélangeant les styles d'import",
+      "comparaison undefined",
+      "true, même objet module intégré"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les imports par défaut et dynamiques d'un module intégré partagent le même objet d'espace de noms de module.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1195,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(require(\"node:module\").builtinModules.includes(\"node:fs\"));\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "builtinModules liste les spécificateurs centraux, y compris les formes préfixées node:.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules"
+    ]
+  },
+  {
+    "id": 1196,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(require(\"node:module\").builtinModules.includes(\"fs\"));\n```",
+    "options": [
+      "false, seules les formes node: sont listées",
+      "true, les deux orthographes sont listées dans Node moderne",
+      "undefined",
+      "Lève une erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le builtinModules moderne inclut à la fois les orthographes nues et préfixées node: pour les modules centraux.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules"
+    ]
+  },
+  {
+    "id": 1197,
+    "type": "practical",
+    "question": "Qu'affiche ceci en ESM ?\n\n```\nimport { createRequire } from \"node:module\";\nconst require = createRequire(import.meta.url);\nconsole.log(typeof require(\"./helper.cjs\"));\n```",
+    "options": [
+      "function toujours",
+      "Lève une erreur en ESM",
+      "Dépend du type de module.exports de helper.cjs",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "createRequire permet de charger du CJS depuis l'ESM ; le type résultant est ce que le module requis exporte.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "commonjs",
+      "es-modules"
+    ]
+  },
+  {
+    "id": 1198,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst m = require(\"node:module\");\nconsole.log(typeof m.createRequire, typeof m.Module);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "function undefined",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "node:module expose createRequire et la classe Module utilisée par le chargeur CJS.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1199,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(require(\"node:path\").posix === require(\"path\").posix);\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur en mélangeant les préfixes"
+    ],
+    "correctIndex": 0,
+    "explanation": "node:path et path sont le même module central, donc leurs espaces de noms posix sont des objets identiques.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "path"
+    ]
+  },
+  {
+    "id": 1200,
+    "type": "practical",
+    "question": "Qu'affiche ceci lorsque NODE_PATH vaut la chaîne vide dans l'environnement parent (l'enfant en hérite) ?\n\n```\nconsole.log(typeof process.env.NODE_PATH);\n```",
+    "options": [
+      "undefined toujours",
+      "string (possiblement vide) comme hérité",
+      "object",
+      "number 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les valeurs d'environnement arrivent comme des chaînes ; un NODE_PATH hérité vide est la chaîne vide, et non undefined.",
+    "docUrl": "https://nodejs.org/learn/modules/publishing-node-api-modules",
+    "topics": [
+      "node-modules",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1201,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(globalThis === global, typeof globalThis.setTimeout);\n```",
+    "options": [
+      "false undefined",
+      "true object",
+      "true function",
+      "false function"
+    ],
+    "correctIndex": 2,
+    "explanation": "globalThis est le même objet global, et les fonctions de temporisation y sont copiées.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals"
+    ]
+  },
+  {
+    "id": 1202,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nglobalThis.__quizValue = 41;\nconsole.log(global.__quizValue + 1);\n```",
+    "options": [
+      "NaN",
+      "41",
+      "undefined",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "Affecter via globalThis stocke sur l'objet global partagé, lisible via l'alias global.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals"
+    ]
+  },
+  {
+    "id": 1203,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof Buffer, Buffer.isBuffer(Buffer.from(\"x\")));\n```",
+    "options": [
+      "function true",
+      "object false",
+      "undefined false",
+      "function false"
+    ],
+    "correctIndex": 0,
+    "explanation": "Buffer est une fonction constructeur globale dans Node, et isBuffer reconnaît ses instances.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1204,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nqueueMicrotask(() => console.log(\"micro\"));\nconsole.log(\"sync\");\n```",
+    "options": [
+      "micro, sync",
+      "sync, micro",
+      "sync uniquement",
+      "Lève une erreur queueMicrotask manquant"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les microtâches s'exécutent après l'exécution synchrone courante, donc sync journalise d'abord.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1205,
+    "type": "practical",
+    "question": "Qu'affiche ceci dans un fichier CommonJS ?\n\n```\nconsole.log(typeof __dirname === \"string\" && typeof __filename === \"string\");\n```",
+    "options": [
+      "false",
+      "undefined",
+      "true",
+      "Lève ReferenceError"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'enveloppe CJS fournit les deux locales de chemin comme des chaînes.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "commonjs"
+    ]
+  },
+  {
+    "id": 1206,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst id = setTimeout(() => {}, 1000);\nconsole.log(typeof id, id instanceof Object);\nclearTimeout(id);\n```",
+    "options": [
+      "number false",
+      "string true",
+      "undefined false",
+      "object true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les timers Node renvoient des objets Timeout, et non des nombres à la manière du navigateur.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "timers"
+    ]
+  },
+  {
+    "id": 1207,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Object.getPrototypeOf(globalThis) === null);\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "Lève une erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'objet global a Object.prototype dans sa chaîne (lui-même un objet simple extensible), donc le prototype n'est pas null.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals"
+    ]
+  },
+  {
+    "id": 1208,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\ndelete globalThis.__quizValue;\nconsole.log(globalThis.__quizValue);\n```",
+    "options": [
+      "null",
+      "undefined",
+      "Lève ReferenceError",
+      "\"\" chaîne vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lire une propriété globale supprimée donne undefined.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals"
+    ]
+  },
+  {
+    "id": 1209,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof console, typeof process, typeof setImmediate);\n```",
+    "options": [
+      "function function function",
+      "object undefined function",
+      "object object function",
+      "undefined undefined undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "console et process sont des objets globaux, setImmediate est une fonction globale.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "process",
+      "console"
+    ]
+  },
+  {
+    "id": 1210,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(globalThis.queueMicrotask === queueMicrotask);\n```",
+    "options": [
+      "false",
+      "undefined",
+      "Lève une erreur",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "queueMicrotask est une propriété de l'objet global, identique à l'identifiant nu.",
+    "docUrl": "https://nodejs.org/api/globals.html",
+    "topics": [
+      "globals",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1211,
+    "type": "practical",
+    "question": "Exécuté comme node app.js alpha beta, qu'affiche ceci ?\n\n```\nconsole.log(process.argv[0].endsWith(\"node\"), process.argv[2]);\n```",
+    "options": [
+      "true alpha",
+      "false beta",
+      "true beta",
+      "undefined alpha"
+    ],
+    "correctIndex": 0,
+    "explanation": "argv[0] est l'exécutable node, argv[1] est app.js, donc le premier argument utilisateur alpha est argv[2].",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 1212,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.title = \"quiz-worker\";\nconsole.log(process.title);\n```",
+    "options": [
+      "node",
+      "quiz-worker",
+      "undefined",
+      "Lève une erreur en lecture seule"
+    ],
+    "correctIndex": 1,
+    "explanation": "process.title est inscriptible et reflète le nom affecté dans le listing des processus.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 1213,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof process.pid, typeof process.ppid);\n```",
+    "options": [
+      "string string",
+      "number undefined toujours",
+      "number number sur POSIX, ppid peut être undefined ailleurs",
+      "undefined undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "pid est numérique partout ; ppid est numérique là où il est pris en charge et undefined sur les plateformes dépourvues.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "os"
+    ]
+  },
+  {
+    "id": 1214,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst start = process.hrtime.bigint();\nlet s = 0; for (let i = 0; i < 1000; i++) s += i;\nconsole.log(typeof (process.hrtime.bigint() - start), s > 0);\n```",
+    "options": [
+      "number true",
+      "undefined true",
+      "object true",
+      "bigint true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les différences hrtime.bigint sont des durées en nanosecondes BigInt, toujours au moins zéro après un travail.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "performance"
+    ]
+  },
+  {
+    "id": 1215,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.platform.length > 0, [\"win32\", \"linux\", \"darwin\"].includes(process.platform) || process.platform.length > 0);\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "platform est une chaîne d'OS non vide ; la disjonction est donc true indépendamment.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "os"
+    ]
+  },
+  {
+    "id": 1216,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nprocess.on(\"beforeExit\", () => console.log(\"beforeExit\"));\nconsole.log(\"main\");\n```",
+    "options": [
+      "beforeExit, main",
+      "main, beforeExit",
+      "main uniquement",
+      "Lève une erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "main journalise synchronement ; beforeExit ne se déclenche qu'une fois la boucle drainée ensuite.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1217,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.cwd().length > 0, typeof process.cwd());\n```",
+    "options": [
+      "false number",
+      "true object",
+      "true string",
+      "undefined undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "cwd() renvoie le répertoire de travail courant comme une chaîne non vide.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 1218,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.execPath.includes(\"node\"), process.argv.length >= 2);\n```",
+    "options": [
+      "false false",
+      "true false toujours",
+      "undefined undefined",
+      "true true (lorsqu'exécuté comme un fichier)"
+    ],
+    "correctIndex": 3,
+    "explanation": "execPath pointe vers le binaire node et argv contient au moins l'exécutable plus le script lorsqu'exécuté comme un fichier.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 1219,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.exitCode = 0;\nconsole.log(process.exitCode);\n```",
+    "options": [
+      "0",
+      "undefined",
+      "null",
+      "\"0\" chaîne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Affecter exitCode stocke le code numérique que le processus utilisera à la sortie naturelle.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 1220,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof process.uptime(), process.uptime() >= 0);\n```",
+    "options": [
+      "string true",
+      "number true",
+      "bigint false",
+      "undefined false"
+    ],
+    "correctIndex": 1,
+    "explanation": "uptime() renvoie les secondes de vie du processus comme un nombre, jamais négatif.",
+    "docUrl": "https://nodejs.org/api/process.html",
+    "topics": [
+      "process"
+    ]
+  },
+  {
+    "id": 1221,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.env.QUIZ_PORT = 8080;\nconsole.log(process.env.QUIZ_PORT, typeof process.env.QUIZ_PORT);\n```",
+    "options": [
+      "8080 number",
+      "\"8080\" number",
+      "8080 string",
+      "undefined object"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les affectations d'environnement sont converties en chaînes, donc la valeur stockée se relit comme le texte \"8080\".",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "process"
+    ]
+  },
+  {
+    "id": 1222,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\ndelete process.env.QUIZ_MISSING;\nconsole.log(process.env.QUIZ_MISSING);\n```",
+    "options": [
+      "\"\"",
+      "null",
+      "Lève ReferenceError",
+      "undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les variables absentes se lisent undefined, distinct d'une chaîne vide affectée.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1223,
+    "type": "practical",
+    "question": "Exécuté avec FEATURE_X=false, qu'affiche ceci ?\n\n```\nconsole.log(process.env.FEATURE_X === \"true\", Boolean(process.env.FEATURE_X));\n```",
+    "options": [
+      "false true",
+      "true true",
+      "false false",
+      "true false"
+    ],
+    "correctIndex": 0,
+    "explanation": "La chaîne \"false\" est truthy, donc Boolean() vaut true même si le flag signifie sémantiquement désactivé.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1224,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.env.EMPTY_QUIZ = \"\";\nconsole.log(process.env.EMPTY_QUIZ === \"\", process.env.EMPTY_QUIZ ?? \"fallback\");\n```",
+    "options": [
+      "false fallback",
+      "true ",
+      "true fallback",
+      "false undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "La chaîne vide est présente et non nullish, donc l'égalité tient et ?? conserve la chaîne vide.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1225,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.env.NUM = undefined;\nconsole.log(process.env.NUM);\n```",
+    "options": [
+      "undefined (supprimé)",
+      "null",
+      "La chaîne \"undefined\"",
+      "\"\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Affecter undefined se convertit en la chaîne littérale \"undefined\" sauf si la clé est supprimée.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1226,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Number(process.env.QUIZ_MISSING ?? \"41\") + 1);\n```",
+    "options": [
+      "NaN",
+      "41",
+      "undefined",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "La chaîne de repli \"41\" se convertit en 41, plus un donne 42.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1227,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.env.NODE_ENV = \"production\";\nconsole.log(process.env.NODE_ENV === \"production\");\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur d'env en lecture seule"
+    ],
+    "correctIndex": 0,
+    "explanation": "NODE_ENV est une variable d'environnement inscriptible ordinaire au sein du processus.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1228,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"PATH\" in process.env, typeof process.env.PATH);\n```",
+    "options": [
+      "false undefined",
+      "true string",
+      "true object",
+      "Lève une erreur lorsque PATH est absent"
+    ],
+    "correctIndex": 1,
+    "explanation": "PATH est fourni par l'environnement de l'OS dans les shells normaux comme une chaîne.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "os"
+    ]
+  },
+  {
+    "id": 1229,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst port = Number(process.env.PORT ?? 3000);\nconsole.log(port > 0);\n```",
+    "options": [
+      "false",
+      "NaN",
+      "true",
+      "Lève une erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sans PORT défini, le repli numérique 3000 s'applique et est positif.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1230,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.env.FLAG = \"0\";\nconsole.log(process.env.FLAG === \"0\", Boolean(process.env.FLAG));\n```",
+    "options": [
+      "false false",
+      "true false",
+      "false true",
+      "true true"
+    ],
+    "correctIndex": 3,
+    "explanation": "La chaîne \"0\" est égale à elle-même et est truthy, une raison de plus d'analyser explicitement les flags d'environnement.",
+    "docUrl": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1231,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"%d-%s-%j\", 42, \"x\", { a: 1 });\n```",
+    "options": [
+      "42-x-{\"a\":1}",
+      "42-x-[object Object]",
+      "%d-%s-%j 42 x",
+      "Lève une erreur sur %j"
+    ],
+    "correctIndex": 0,
+    "explanation": "%d formate un nombre, %s une chaîne et %j l'objet en JSON.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "json"
+    ]
+  },
+  {
+    "id": 1232,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.assert(1 === 1, \"same\");\nconsole.assert(1 === 2, \"different\");\nconsole.log(\"continued\");\n```",
+    "options": [
+      "Sort après l'assertion",
+      "Message d'assertion pour different, puis continued",
+      "Rien d'autre",
+      "Lève AssertionError"
+    ],
+    "correctIndex": 1,
+    "explanation": "console.assert journalise les échecs sur stderr sans lever d'erreur, donc l'exécution continue jusqu'au journal final.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "assert"
+    ]
+  },
+  {
+    "id": 1233,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.count(\"jobs\");\nconsole.count(\"jobs\");\nconsole.countReset(\"jobs\");\nconsole.count(\"jobs\");\n```",
+    "options": [
+      "jobs: 1, jobs: 2, jobs: 3",
+      "jobs: 2 uniquement",
+      "jobs: 1, jobs: 2, jobs: 1",
+      "Avertissement et aucun compte"
+    ],
+    "correctIndex": 2,
+    "explanation": "count incrémente et affiche à chaque fois ; reset ramène le libellé à zéro pour que le compte suivant affiche 1.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console"
+    ]
+  },
+  {
+    "id": 1234,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.dir({ nested: { deep: { value: 9 } } }, { depth: 1 });\n```",
+    "options": [
+      "Objet deep imbriqué complet",
+      "Chaîne JSON",
+      "Lève une erreur option depth non prise en charge",
+      "Tronqué après depth 1 (nested montré, deep comme [Object])"
+    ],
+    "correctIndex": 3,
+    "explanation": "console.dir honore la depth de util.inspect ; depth 1 replie les niveaux plus profonds.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "util"
+    ]
+  },
+  {
+    "id": 1235,
+    "type": "practical",
+    "question": "Quel flux reçoit ceci par défaut ?\n\n```\nconsole.warn(\"careful\");\n```",
+    "options": [
+      "stderr",
+      "stdout",
+      "Un fichier journal",
+      "Nulle part, warn est silencieux dans Node"
+    ],
+    "correctIndex": 0,
+    "explanation": "console.warn écrit sur stderr comme console.error, séparant les diagnostics des données stdout.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console"
+    ]
+  },
+  {
+    "id": 1236,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"%o\", { a: 1 });\n```",
+    "options": [
+      "%o littéral",
+      "Inspection de l'objet { a: 1 }",
+      "Lève une erreur placeholder inconnu",
+      "JSON {\"a\":1}"
+    ],
+    "correctIndex": 1,
+    "explanation": "%o formate les valeurs via util.inspect, montrant la structure de l'objet.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "util"
+    ]
+  },
+  {
+    "id": 1237,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.time(\"op\");\nconsole.timeLog(\"op\", \"mid\");\nconsole.timeEnd(\"op\");\n```",
+    "options": [
+      "Uniquement la ligne timeEnd, timeLog silencieux",
+      "Lève une erreur timer dupliqué",
+      "op: durée avec données mid, puis op: durée",
+      "op: mid uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "timeLog rapporte le temps écoulé avec des données supplémentaires sans terminer le timer ; timeEnd rapporte ensuite la durée finale.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "performance"
+    ]
+  },
+  {
+    "id": 1238,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.table([{ n: \"a\", v: 1 }, { n: \"b\", v: 2 }]);\n```",
+    "options": [
+      "Tableau JSON brut",
+      "Rien sans TTY",
+      "Lève une erreur en non-TTY",
+      "Un tableau rendu avec colonnes index, n et v"
+    ],
+    "correctIndex": 3,
+    "explanation": "console.table rend des tableaux d'objets en colonnes alignées dans la sortie terminal.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console"
+    ]
+  },
+  {
+    "id": 1239,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"a\", \"b\");\n```",
+    "options": [
+      "a b",
+      "ab",
+      "a,b",
+      "[\"a\",\"b\"]"
+    ],
+    "correctIndex": 0,
+    "explanation": "Plusieurs arguments non-format sont inspectés et joints par des espaces.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console"
+    ]
+  },
+  {
+    "id": 1240,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.group(\"outer\");\nconsole.log(\"inside\");\nconsole.groupEnd();\nconsole.log(\"outside\");\n```",
+    "options": [
+      "Toutes les lignes indentées définitivement",
+      "inside indenté, outside non indenté",
+      "Lève une erreur groupe non pris en charge",
+      "Rien n'est affiché"
+    ],
+    "correctIndex": 1,
+    "explanation": "group augmente l'indentation, groupEnd la restaure pour les lignes suivantes.",
+    "docUrl": "https://nodejs.org/api/console.html",
+    "topics": [
+      "console",
+      "logging"
+    ]
+  },
+  {
+    "id": 1241,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { setTimeout: wait } = require(\"node:timers/promises\");\nwait(0, \"done\").then(v => console.log(v));\n```",
+    "options": [
+      "undefined",
+      "objet Timeout",
+      "done",
+      "Lève une erreur argument valeur manquant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le timer promesse se résout avec la valeur fournie après le délai.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "promises"
+    ]
+  },
+  {
+    "id": 1242,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nconsole.log(\"start\");\nsetTimeout(() => console.log(\"timer\"), 10);\nconsole.log(\"end\");\n```",
+    "options": [
+      "start, timer, end",
+      "timer, start, end",
+      "end, start, timer",
+      "start, end, timer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les journaux synchrones se terminent avant que le callback du timer ne se déclenche environ 10 ms plus tard au minimum.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1243,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet n = 0;\nconst t = setInterval(() => { n++; if (n === 3) { clearInterval(t); console.log(n); } }, 1);\n```",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "Ne s'arrête jamais, affiche pour toujours"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'intervalle ticque trois fois, se supprimant à n===3 après avoir journalisé 3.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1244,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst id = setTimeout(() => console.log(\"never\"), 5);\nid.refresh();\nclearTimeout(id);\nconsole.log(\"cleared\");\n```",
+    "options": [
+      "never se déclenche",
+      "cleared uniquement",
+      "never, puis cleared",
+      "Lève une erreur refresh sur un timer supprimé"
+    ],
+    "correctIndex": 1,
+    "explanation": "refresh réarme le timer, puis clearTimeout l'annule avant qu'il ne puisse se déclencher, donc seul cleared s'affiche.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1245,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst id = setInterval(() => {}, 1000);\nid.unref();\nconsole.log(id.hasRef());\nid.ref();\nconsole.log(id.hasRef());\nclearInterval(id);\n```",
+    "options": [
+      "true, true",
+      "false, false",
+      "false, true",
+      "Lève une erreur hasRef manquant"
+    ],
+    "correctIndex": 2,
+    "explanation": "unref supprime la référence keep-alive, ref() la restaure, comme le reflète hasRef().",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1246,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction later(v) { console.log(v); }\nsetTimeout(later, 1, \"passed-arg\");\n```",
+    "options": [
+      "undefined",
+      "Lève une erreur arguments supplémentaires interdits",
+      "Identifiant Timeout",
+      "passed-arg"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les arguments après le délai sont transmis au callback lorsqu'il s'exécute.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 1247,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { setTimeout: wait } = require(\"node:timers/promises\");\nconst ac = new AbortController();\nac.abort();\nwait(10, \"x\", { signal: ac.signal }).catch(e => console.log(e.name));\n```",
+    "options": [
+      "AbortError",
+      "x",
+      "TimeoutError",
+      "Aucune sortie, blocage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un signal déjà aborté rejette le timer promesse avec une erreur nommée AbortError.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "promises"
+    ]
+  },
+  {
+    "id": 1248,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof setTimeout(() => {}, 1));\n```",
+    "options": [
+      "number",
+      "object (Timeout)",
+      "function",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dans Node, le handle renvoyé est un objet Timeout ; il est ici supprimé en ligne par le timing de sortie du processus dans ce fragment.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1249,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie dans un callback I/O ?\n\n```\nrequire(\"node:fs\").readFile(__filename, () => {\n  setTimeout(() => console.log(\"timeout\"), 0);\n  setImmediate(() => console.log(\"immediate\"));\n});\n```",
+    "options": [
+      "timeout, immediate",
+      "Ordre indéfini même ici",
+      "immediate, timeout",
+      "immediate uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Depuis poll, la phase check (immediate) précède l'attente de la phase timers à l'itération suivante.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1250,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet count = 0;\nfunction tick() { count++; if (count < 3) setTimeout(tick, 1); else console.log(count); }\ntick();\n```",
+    "options": [
+      "0",
+      "1",
+      "S'exécute pour toujours",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le timeout récursif planifie chaque exécution suivante après la précédente, journalisant 3 lorsque la chaîne se termine.",
+    "docUrl": "https://nodejs.org/api/timers.html",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1251,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie exact ?\n\n```\nconsole.log(\"a\");\nprocess.nextTick(() => console.log(\"tick\"));\nPromise.resolve().then(() => console.log(\"promise\"));\nsetImmediate(() => console.log(\"imm\"));\n```",
+    "options": [
+      "a, tick, promise, imm",
+      "a, promise, tick, imm",
+      "tick, promise, imm, a",
+      "a, imm, tick, promise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sync d'abord, puis la file nextTick, puis les microtâches de promesse, puis l'immediate de la phase check.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1252,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nsetTimeout(() => console.log(\"t0\"), 0);\nqueueMicrotask(() => console.log(\"micro\"));\nconsole.log(\"sync\");\n```",
+    "options": [
+      "micro, sync, t0",
+      "sync, micro, t0",
+      "sync, t0, micro",
+      "t0, sync, micro"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les microtâches se drainent après le code synchrone mais avant la phase macrotâche des timers.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 1253,
+    "type": "practical",
+    "question": "Que deviennent les timers pendant l'exécution de ceci ?\n\n```\nconst end = Date.now() + 50;\nwhile (Date.now() < end) {}\nconsole.log(\"done\");\nsetTimeout(() => console.log(\"timer\"), 0);\n```",
+    "options": [
+      "Le timer se déclenche concurremment pendant la boucle",
+      "Le timer est annulé par la boucle",
+      "La boucle bloque, le callback du timer s'exécute après la planification du journal done",
+      "Le processus sort avant le timer"
+    ],
+    "correctIndex": 2,
+    "explanation": "La boucle occupée monopolise le thread principal, donc même un timer de 0 ms ne peut pas s'exécuter tant qu'elle ne cède pas.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 1254,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nPromise.resolve().then(() => console.log(\"p1\")).then(() => console.log(\"p2\"));\nqueueMicrotask(() => console.log(\"qm\"));\nconsole.log(\"s\");\n```",
+    "options": [
+      "s, qm, p1, p2",
+      "qm, p1, p2, s",
+      "s, p1, p2, qm",
+      "s, p1, qm, p2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Après sync, la réaction de promesse p1 a été mise en file en premier, puis queueMicrotask qm, puis p2 enchaîné après p1.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "promises"
+    ]
+  },
+  {
+    "id": 1255,
+    "type": "practical",
+    "question": "Qu'affiche ceci (en supposant que le callback de lecture s'exécute) ?\n\n```\nrequire(\"node:fs\").readFile(__filename, () => {\n  Promise.resolve().then(() => console.log(\"micro\"));\n  setImmediate(() => console.log(\"imm\"));\n  console.log(\"io\");\n});\n```",
+    "options": [
+      "io, micro, imm",
+      "io, imm, micro",
+      "micro, io, imm",
+      "imm, io, micro"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dans le callback I/O, io journalise synchronement, les microtâches se drainent ensuite, puis la phase check exécute imm.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1256,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet order = [];\norder.push(\"1\");\nprocess.nextTick(() => order.push(\"2\"));\norder.push(\"3\");\nPromise.resolve().then(() => console.log(order.join(\"\")));\n```",
+    "options": [
+      "132",
+      "123",
+      "321",
+      "13 uniquement (nextTick perdu)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sync pousse 1 et 3, nextTick pousse 2 avant les microtâches de promesse, donc le gestionnaire de promesse voit 123.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1257,
+    "type": "practical",
+    "question": "Qu'est-ce qui s'affiche lorsque le processus n'a pas d'autre travail ?\n\n```\nconsole.log(\"only\");\n```",
+    "options": [
+      "only répété pour toujours",
+      "Rien, la boucle continue de tourner",
+      "only, puis le processus sort à mesure que la boucle se draine",
+      "Erreur aucun handle"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sans handles référencés ni files restantes, Node sort après l'achèvement du script synchrone.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "process"
+    ]
+  },
+  {
+    "id": 1258,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nsetImmediate(() => console.log(\"imm\"));\nsetTimeout(() => console.log(\"timeout\"), 0);\nconsole.log(\"sync\");\n```",
+    "options": [
+      "sync, imm, timeout garanti",
+      "sync, timeout, imm garanti",
+      "imm, timeout, sync",
+      "sync, puis ordre jamais garanti entre imm/timeout au niveau supérieur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Depuis le module principal, l'ordre relatif d'un timer de 0 ms et d'un immediate est non déterministe.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 1259,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction spin() { process.nextTick(spin); }\ntry { spin(); } catch (e) { console.log(\"caught\"); }\nconsole.log(\"unreachable\");\n```",
+    "options": [
+      "Affame : la récursion nextTick empêche la boucle d'avancer, les timers ne s'exécutent jamais",
+      "unreachable uniquement, puis se termine normalement",
+      "caught puis unreachable",
+      "Overflow de pile immédiat"
+    ],
+    "correctIndex": 0,
+    "explanation": "La récursion nextTick se remets en file pour toujours sans céder aux autres phases, donc les timers et les E/S affament pendant que spin continue.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1260,
+    "type": "practical",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nconsole.log(\"1\");\nsetImmediate(() => console.log(\"2\"));\nPromise.resolve().then(() => console.log(\"3\"));\n```",
+    "options": [
+      "1, 2, 3",
+      "1, 3, 2",
+      "3, 1, 2",
+      "2, 3, 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sync 1, la microtâche de promesse 3 se draine avant l'immediate 2 de la phase check.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1261,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require(\"node:os\").cpus, require(\"node:os\").availableParallelism() > 0);\n```",
+    "options": [
+      "undefined false",
+      "object true",
+      "function true",
+      "function 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "cpus est une fonction et le parallélisme disponible est un nombre de cœurs positif.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "os"
+    ]
+  },
+  {
+    "id": 1262,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.env.UV_THREADPOOL_SIZE ?? \"default\");\n```",
+    "options": [
+      "Toujours \"4\"",
+      "Lève une erreur à la lecture de l'env",
+      "undefined number",
+      "default lorsqu'il n'est pas défini (valeur choisie en interne)"
+    ],
+    "correctIndex": 3,
+    "explanation": "La variable d'environnement du pool de threads n'est présente que si définie explicitement ; sinon libuv choisit sa taille par défaut en interne.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1263,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nfs.readFile(__filename, (err) => console.log(err === null));\n```",
+    "options": [
+      "true (lecture async réussie via le pool)",
+      "false",
+      "Lève une erreur synchronement",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lire le fichier courant réussit hors du thread principal dans libuv, rapportant une erreur null.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "fs"
+    ]
+  },
+  {
+    "id": 1264,
+    "type": "practical",
+    "question": "Quel extrait bloque le thread principal (le pool libuv ne peut pas aider) ?\n\n```\n// A: let s=0; for (let i=0;i<1e8;i++) s+=i;\n// B: fs.readFile(big, () => {});\n```",
+    "options": [
+      "B uniquement",
+      "A uniquement : une boucle CPU ne cède jamais pour déléguer le travail",
+      "Les deux également déchargés",
+      "Aucun ne bloque"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un calcul JavaScript pur occupe le thread principal ; le travail fs asynchrone est du type déchargé par libuv.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "performance"
+    ]
+  },
+  {
+    "id": 1265,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(typeof dns.lookup, typeof dns.resolve);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "function function",
+      "function undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "lookup (résolveur système) et resolve (protocole DNS) sont tous deux des fonctions sur node:dns.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "dns"
+    ]
+  },
+  {
+    "id": 1266,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.env.UV_THREADPOOL_SIZE);\n```",
+    "options": [
+      "\"4\" toujours",
+      "Number 4",
+      "Lève une erreur",
+      "Valeur si définie avant le démarrage du processus, sinon undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "libuv lit la variable au démarrage ; JavaScript observe la chaîne héritée, ou undefined lorsqu'elle n'est pas définie.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1267,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { scrypt } = require(\"node:crypto\");\nconsole.log(typeof scrypt);\n```",
+    "options": [
+      "function (KDF async adossé au pool)",
+      "undefined",
+      "object",
+      "Lève une erreur flag requis"
+    ],
+    "correctIndex": 0,
+    "explanation": "scrypt asynchrone est une API callback dont la dérivation coûteuse peut s'exécuter sur le pool de threads libuv.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "crypto"
+    ]
+  },
+  {
+    "id": 1268,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(require(\"node:os\").availableParallelism() >= 1);\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "Lève une erreur vérification cgroup"
+    ],
+    "correctIndex": 1,
+    "explanation": "Au moins un cœur logique est disponible pour tout processus en cours d'exécution.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "os"
+    ]
+  },
+  {
+    "id": 1269,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet done = false;\nrequire(\"node:fs\").readFile(__filename, () => { done = true; });\nconsole.log(done);\n```",
+    "options": [
+      "true synchronement",
+      "Lève une erreur",
+      "false, le callback s'exécute plus tard via la boucle",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'achèvement de fichier asynchrone est renvoyé à la boucle, donc done est encore false immédiatement après la planification.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1270,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconsole.log(net.isIP(\"127.0.0.1\") === 4);\n```",
+    "options": [
+      "false",
+      "undefined",
+      "Lève une erreur la vérification IP requiert un serveur",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "La disponibilité des sockets utilise des mécanismes de l'OS dans libuv ; isIP confirme ici que la détection IPv4 renvoie 4.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+    "topics": [
+      "libuv",
+      "net"
+    ]
+  },
+  {
+    "id": 1271,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\nconsole.log(e.on(\"x\", () => {}).listenerCount(\"x\"));\n```",
+    "options": [
+      "1",
+      "0",
+      "undefined",
+      "Lève une erreur sur le chaînage on()"
+    ],
+    "correctIndex": 0,
+    "explanation": "on() renvoie l'émetteur pour le chaînage, et listenerCount rapporte le gestionnaire unique enregistré.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1272,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst t = new EventTarget();\nlet hits = 0;\nt.addEventListener(\"ping\", () => hits++, { once: true });\nt.dispatchEvent(new Event(\"ping\"));\nt.dispatchEvent(new Event(\"ping\"));\nconsole.log(hits);\n```",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "Lève une erreur once non pris en charge"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'écouteur once est retiré après sa première invocation.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 1273,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { once } = require(\"node:events\");\nconst { EventEmitter } = require(\"node:events\");\n(async () => { const e = new EventEmitter(); const p = once(e, \"go\"); e.emit(\"go\", 5); console.log(await p); })();\n```",
+    "options": [
+      "undefined",
+      "[ 5 ]",
+      "true",
+      "Rejette avec l'erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "events.once se résout avec un tableau des arguments émis, ici [ 5 ].",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1274,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst t = new EventTarget();\nconst ac = new AbortController();\nlet n = 0;\nt.addEventListener(\"x\", () => n++, { signal: ac.signal });\nac.abort();\nt.dispatchEvent(new Event(\"x\"));\nconsole.log(n);\n```",
+    "options": [
+      "1",
+      "Lève une erreur sur un écouteur aborté",
+      "2",
+      "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "Aborter le signal retire l'écouteur avant la diffusion, donc il ne s'exécute jamais.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 1275,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\nconst fn = () => {};\ne.on(\"x\", fn);\ne.off(\"x\", fn);\nconsole.log(e.listenerCount(\"x\"));\n```",
+    "options": [
+      "0",
+      "1",
+      "undefined",
+      "Lève une erreur off requiert once"
+    ],
+    "correctIndex": 0,
+    "explanation": "off retire exactement la référence de fonction qui était enregistrée.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1276,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst t = new EventTarget();\nconsole.log(t.dispatchEvent(new Event(\"nothing\")));\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "Lève une erreur aucun écouteur"
+    ],
+    "correctIndex": 1,
+    "explanation": "dispatchEvent renvoie true lorsque l'événement n'a pas été annulé (preventDefault non appelé).",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 1277,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconsole.log(EventEmitter.defaultMaxListeners);\n```",
+    "options": [
+      "0",
+      "Infinity",
+      "10",
+      "100"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le seuil d'avertissement par défaut à l'échelle du processus commence à 10 écouteurs par événement.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1278,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\ne.setMaxListeners(0);\nconsole.log(e.getMaxListeners());\n```",
+    "options": [
+      "10",
+      "undefined",
+      "-1",
+      "0 (illimité)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Définir le max d'écouteurs à 0 désactive le seuil d'avertissement pour cet émetteur.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1279,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst ev = new Event(\"custom\");\nconsole.log(ev.type, ev.bubbles);\n```",
+    "options": [
+      "custom false",
+      "undefined true",
+      "custom true",
+      "Lève une erreur cible requise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les objets Event portent leur type ; bubbles vaut false par défaut sauf configuration contraire.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 1280,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\ne.on(\"x\", () => {});\ne.removeAllListeners(\"x\");\nconsole.log(e.eventNames().length);\n```",
+    "options": [
+      "1",
+      "0",
+      "undefined",
+      "Lève une erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Après suppression de tous les écouteurs x, aucun nom d'événement ne reste enregistré.",
+    "docUrl": "https://nodejs.org/api/events.html",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 1281,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\nconst order = [];\ne.on(\"x\", () => order.push(1));\ne.prependListener(\"x\", () => order.push(0));\ne.emit(\"x\");\nconsole.log(order.join(\",\"));\n```",
+    "options": [
+      "1,0",
+      "0",
+      "0,1",
+      "1"
+    ],
+    "correctIndex": 2,
+    "explanation": "prependListener place son gestionnaire en premier, donc l'ordre est 0 puis 1 malgré l'ordre d'enregistrement.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1282,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\nlet seen = [];\ne.on(\"newListener\", (name) => seen.push(name));\ne.on(\"later\", () => {});\nconsole.log(seen.join(\",\"));\n```",
+    "options": [
+      "newListener uniquement (son propre enregistrement exclu)",
+      "later,newListener",
+      "Vide",
+      "later"
+    ],
+    "correctIndex": 3,
+    "explanation": "newListener se déclenche pour les enregistrements ultérieurs (pas pour newListener lui-même), capturant \"later\".",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter",
+      "events"
+    ]
+  },
+  {
+    "id": 1283,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\nconsole.log(e.emit(\"no-listeners\"));\n```",
+    "options": [
+      "false",
+      "Lève une erreur",
+      "true",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "emit renvoie false lorsqu'aucun écouteur n'a été invoqué pour cet événement.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1284,
+    "type": "practical",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\ntry { e.emit(\"error\", new Error(\"oops\")); } catch (err) { console.log(err.message); }\n```",
+    "options": [
+      "Rien ne s'affiche, erreur avalée",
+      "oops",
+      "Le processus sort en non intercepté",
+      "Renvoie false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Émettre \"error\" sans écouteur d'erreur lève l'Error passé, interceptée ici.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1285,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\nlet log = [];\ne.on(\"x\", () => { log.push(\"first\"); e.on(\"x\", () => log.push(\"late\")); });\ne.emit(\"x\");\nconsole.log(log.join(\",\"));\n```",
+    "options": [
+      "first,late",
+      "late,first",
+      "first",
+      "first,first"
+    ],
+    "correctIndex": 2,
+    "explanation": "emit itère sur un instantané des écouteurs, donc un écouteur ajouté en pleine émission ne s'exécute pas pour cette émission.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1286,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\ne.once(\"go\", () => { console.log(\"once-run\"); e.emit(\"go\"); });\ne.emit(\"go\");\n```",
+    "options": [
+      "once-run deux fois (récursion)",
+      "Overflow de pile",
+      "Rien",
+      "once-run une fois (retiré avant invocation)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les écouteurs once se désinscrivent avant l'appel, donc l'émission réentrante ne trouve aucun écouteur.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1287,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nclass Door extends EventEmitter {}\nconst d = new Door();\nd.on(\"open\", () => console.log(\"opened\"));\nd.emit(\"open\");\n```",
+    "options": [
+      "opened",
+      "Lève une erreur pas un émetteur",
+      "undefined",
+      "Dump de l'instance Door"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hériter de EventEmitter donne aux objets métier le comportement standard on/emit.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1288,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\ne.on(\"x\", () => {});\nconsole.log(e.listeners(\"x\").length, e.listenerCount(\"x\"));\n```",
+    "options": [
+      "0 0",
+      "1 1",
+      "undefined 1",
+      "1 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les deux accesseurs reflètent l'unique écouteur enregistré.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1289,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\nfor (let i = 0; i < 3; i++) e.on(\"tick\", () => {});\nconsole.log(e.eventNames(), e.listenerCount(\"tick\"));\n```",
+    "options": [
+      "[] 0",
+      "[tick,tick,tick] 3",
+      "[tick] 3",
+      "Lève une erreur max d'écouteurs à 3"
+    ],
+    "correctIndex": 2,
+    "explanation": "eventNames liste les noms uniques une fois chacun ; listenerCount totalise trois gestionnaires.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1290,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\nconst out = [];\ne.on(\"error\", (err) => out.push(err.message));\ne.emit(\"error\", new Error(\"handled\"));\nconsole.log(out.join(\",\"));\n```",
+    "options": [
+      "Lève une erreur malgré l'écouteur",
+      "Vide",
+      "false",
+      "handled"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avec un écouteur d'erreur enregistré, émettre error délivre l'erreur au lieu de la lever.",
+    "docUrl": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter",
+    "topics": [
+      "event-emitter",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1291,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { AsyncLocalStorage } = require(\"node:async_hooks\");\nconst als = new AsyncLocalStorage();\nals.run({ id: 7 }, () => console.log(als.getStore().id));\n```",
+    "options": [
+      "7",
+      "undefined",
+      "{}",
+      "Lève une erreur hors contexte"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dans run(), getStore renvoie l'objet store fourni.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1292,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { AsyncLocalStorage } = require(\"node:async_hooks\");\nconst als = new AsyncLocalStorage();\nals.run(\"ctx\", () => setTimeout(() => console.log(als.getStore()), 0));\n```",
+    "options": [
+      "undefined (perdu au timer)",
+      "ctx (capturé à la création)",
+      "null",
+      "Lève une erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "La ressource du timer capture le contexte du créateur et le restaure lorsque le callback se déclenche.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks",
+      "timers"
+    ]
+  },
+  {
+    "id": 1293,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst ah = require(\"node:async_hooks\");\nconsole.log(ah.executionAsyncId() > 0, ah.triggerAsyncId() >= 0);\n```",
+    "options": [
+      "false false",
+      "true false sur trigger",
+      "true true",
+      "Lève une erreur hors hook"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les deux identifiants sont des nombres non négatifs en exécution normale (trigger peut valoir 0 à la racine).",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1294,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { AsyncLocalStorage } = require(\"node:async_hooks\");\nconst als = new AsyncLocalStorage();\nals.run(1, () => als.run(2, () => console.log(als.getStore())));\nconsole.log(als.getStore());\n```",
+    "options": [
+      "2, puis 1",
+      "1, puis undefined",
+      "undefined, puis 2",
+      "2, puis undefined hors des runs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le run imbriqué masque avec 2 à l'intérieur ; après la sortie des deux runs, le contexte externe a disparu dans cet extrait synchrone de niveau supérieur.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1295,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { AsyncLocalStorage } = require(\"node:async_hooks\");\nconst als = new AsyncLocalStorage();\nals.enterWith(\"entered\");\nconsole.log(als.getStore());\n```",
+    "options": [
+      "entered",
+      "undefined",
+      "null",
+      "Lève une erreur enterWith requiert run"
+    ],
+    "correctIndex": 0,
+    "explanation": "enterWith définit le store pour le reste du flux asynchrone courant.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1296,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst hook = require(\"node:async_hooks\").createHook({ init() {} });\nconsole.log(typeof hook.enable, typeof hook.disable);\n```",
+    "options": [
+      "undefined undefined",
+      "function function",
+      "object object",
+      "Lève une erreur createHook"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les hooks créés exposent des contrôles de cycle de vie enable/disable.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1297,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { AsyncResource } = require(\"node:async_hooks\");\nconst r = new AsyncResource(\"TEST\");\nr.runInAsyncScope(() => console.log(require(\"node:async_hooks\").executionAsyncId() === r.asyncId()));\n```",
+    "options": [
+      "false",
+      "undefined",
+      "true",
+      "Lève une erreur AsyncResource"
+    ],
+    "correctIndex": 2,
+    "explanation": "runInAsyncScope fait de cette ressource le contexte d'exécution courant pendant le callback.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1298,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { AsyncLocalStorage } = require(\"node:async_hooks\");\nconst als = new AsyncLocalStorage();\nals.run({ user: \"sam\" }, async () => { await Promise.resolve(); console.log(als.getStore().user); });\n```",
+    "options": [
+      "undefined après await",
+      "Lève une erreur",
+      "null",
+      "sam (le contexte survit à await)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le contexte AsyncLocalStorage se propage à travers les awaits dans la portée du run.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1299,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require(\"node:async_hooks\").AsyncLocalStorage);\n```",
+    "options": [
+      "function",
+      "object",
+      "undefined",
+      "Lève une erreur en CJS"
+    ],
+    "correctIndex": 0,
+    "explanation": "AsyncLocalStorage est une classe (fonction constructeur) exportée depuis async_hooks.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks"
+    ]
+  },
+  {
+    "id": 1300,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst ids = [];\nconst hook = require(\"node:async_hooks\").createHook({ init(id, type) { if (type === \"Timeout\") ids.push(type); } });\nhook.enable();\nsetTimeout(() => {}, 1);\nhook.disable();\nconsole.log(ids.length >= 1);\n```",
+    "options": [
+      "false",
+      "true (une init de ressource Timeout a été observée)",
+      "Lève une erreur types de hook",
+      "1 exactement toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "Activer le hook avant la planification observe la création de la ressource async Timeout.",
+    "docUrl": "https://nodejs.org/api/async_hooks.html",
+    "topics": [
+      "async-hooks",
+      "timers"
+    ]
+  },
+  {
+    "id": 1301,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\nconst ctx = vm.createContext({ n: 10 });\nconsole.log(vm.runInContext(\"n + 5\", ctx));\n```",
+    "options": [
+      "10",
+      "undefined",
+      "15",
+      "Lève une erreur n non défini"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le sandbox contextifié fournit n, donc le script évalue 10 + 5.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1302,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\nconsole.log(vm.runInNewContext(\"typeof process\"));\n```",
+    "options": [
+      "object",
+      "function",
+      "Lève ReferenceError",
+      "undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un contexte frais n'injecte pas de globales hôtes comme process.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1303,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\nconst fn = vm.compileFunction(\"return a * b;\", [\"a\", \"b\"]);\nconsole.log(fn(6, 7));\n```",
+    "options": [
+      "42",
+      "13",
+      "undefined",
+      "Lève une erreur a non défini"
+    ],
+    "correctIndex": 0,
+    "explanation": "compileFunction construit une fonction appelable avec les paramètres nommés a et b.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1304,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\nconst script = new vm.Script(\"1 + 2\");\nconsole.log(script.runInNewContext());\n```",
+    "options": [
+      "\"1 + 2\"",
+      "3",
+      "undefined",
+      "Lève une erreur contexte requis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un Script précompilé peut s'exécuter dans un nouveau contexte, s'évaluant à 3.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1305,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\nconsole.log(vm.isContext({}), vm.isContext(vm.createContext({})));\n```",
+    "options": [
+      "true true",
+      "false false",
+      "false true",
+      "true false"
+    ],
+    "correctIndex": 2,
+    "explanation": "Seuls les objets contextifiés rapportent true depuis isContext.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1306,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\nconst ctx = vm.createContext({});\nvm.runInContext(\"globalThis.added = 9;\", ctx);\nconsole.log(ctx.added);\n```",
+    "options": [
+      "undefined",
+      "null",
+      "Lève une erreur affectation stricte",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les affectations au global du contexte aboutissent sur l'objet sandbox.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1307,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\ntry { vm.runInNewContext(\"while (true) {}\", { timeout: 10 }); } catch (e) { console.log(e.code); }\n```",
+    "options": [
+      "ERR_SCRIPT_EXECUTION_TIMEOUT",
+      "Aucune erreur, boucle infinie échappée",
+      "Renvoie undefined",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'option timeout interrompt les longs scripts synchrones avec une erreur de timeout vm.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1308,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\nconsole.log(vm.runInThisContext(\"1 + 1\"));\n```",
+    "options": [
+      "\"1 + 1\"",
+      "2",
+      "undefined",
+      "Lève une erreur contexte requis"
+    ],
+    "correctIndex": 1,
+    "explanation": "runInThisContext évalue dans le contexte hôte en renvoyant 2.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1309,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst vm = require(\"node:vm\");\nconst ctx = vm.createContext({ result: null }, { codeGeneration: { strings: false, wasm: false } });\ntry { vm.runInContext(\"eval('1')\", ctx); } catch (e) { console.log(e.constructor.name); }\n```",
+    "options": [
+      "Aucune erreur, eval autorisé",
+      "SyntaxError",
+      "EvalError",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "Désactiver la génération de code par chaînes fait lever à eval dans le contexte une EvalError.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm",
+      "security"
+    ]
+  },
+  {
+    "id": 1310,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nimport vm from \"node:vm\";\nconsole.log(vm.runInNewContext(\"[1,2,3].length\"));\n```",
+    "options": [
+      "undefined",
+      "Lève une erreur syntaxe de tableau",
+      "NaN",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des intrinsèques du langage comme Array sont disponibles dans un contexte frais.",
+    "docUrl": "https://nodejs.org/api/vm.html",
+    "topics": [
+      "vm"
+    ]
+  },
+  {
+    "id": 1311,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst repl = require(\"node:repl\");\nconsole.log(typeof repl.start);\n```",
+    "options": [
+      "function",
+      "object",
+      "undefined",
+      "Lève une erreur TTY requis"
+    ],
+    "correctIndex": 0,
+    "explanation": "repl.start est la fonction qui crée un serveur interactif.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1312,
+    "type": "practical",
+    "question": "Quel est le résultat de la saisie de ceci à l'invite du REPL Node puis de _ ?\n\n```\n5 * 5\n```",
+    "options": [
+      "undefined",
+      "25",
+      "Lève une erreur _ non déclaré",
+      "5"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le REPL stocke la dernière évaluation dans _, donc _ vaut 25 après l'expression.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1313,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough(); const output = new PassThrough();\nconst server = require(\"node:repl\").start({ input, output, terminal: false });\noutput.write(\"1+1\\n\");\nsetImmediate(() => console.log(output.read()?.toString().includes(\"2\")));\n```",
+    "options": [
+      "false",
+      "Lève une erreur TTY requis",
+      "true (le REPL a évalué la ligne et affiché 2)",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Avec des flux pipés, un serveur REPL évalue les lignes d'entrée et écrit les résultats sur output.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl",
+      "streams"
+    ]
+  },
+  {
+    "id": 1314,
+    "type": "practical",
+    "question": "Que fait la commande point .help du REPL ?\n\n```\n.help\n```",
+    "options": [
+      "Quitte le REPL",
+      "Affiche uniquement la version de Node",
+      "Lève une erreur commande inconnue",
+      "Liste les commandes point disponibles"
+    ],
+    "correctIndex": 3,
+    "explanation": ".help affiche les commandes point disponibles dans le REPL.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1315,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst repl = require(\"node:repl\");\nconsole.log(typeof repl.REPLServer);\n```",
+    "options": [
+      "function (constructeur)",
+      "object uniquement",
+      "undefined",
+      "Lève une erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "REPLServer est le constructeur/la classe derrière les instances de repl.start.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1316,
+    "type": "practical",
+    "question": "Que se passe-t-il lorsque vous saisissez ceci dans le REPL ?\n\n```\n.exit\n```",
+    "options": [
+      "S'évalue en la chaîne \"exit\"",
+      "Quitte le REPL (et le processus pour le REPL terminal par défaut)",
+      "Lève SyntaxError",
+      "Efface l'historique"
+    ],
+    "correctIndex": 1,
+    "explanation": ".exit est une commande point intégrée terminant la session.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1317,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst out = new PassThrough();\nconst s = require(\"node:repl\").start({ input, output: out, terminal: false });\ns.defineCommand(\"hello\", () => console.log(\"custom\"));\nconsole.log(typeof s.defineCommand);\n```",
+    "options": [
+      "undefined",
+      "Lève une erreur defineCommand manquant",
+      "function",
+      "string"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les instances REPLServer exposent defineCommand pour ajouter des commandes point.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1318,
+    "type": "practical",
+    "question": "Que fait .load dans le REPL ?\n\n```\n.load ./setup.js\n```",
+    "options": [
+      "Télécharge setup.js depuis npm",
+      "Enregistre la session comme setup.js",
+      "Redémarre Node avec setup.js",
+      "Évalue le contenu de setup.js dans le contexte du REPL"
+    ],
+    "correctIndex": 3,
+    "explanation": ".load exécute un fichier dans le contexte partagé du REPL.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1319,
+    "type": "practical",
+    "question": "Que fait .save dans le REPL ?\n\n```\n.save ./session.js\n```",
+    "options": [
+      "Écrit les lignes d'historique saisies dans le fichier",
+      "Instantane le heap dans le fichier",
+      "Enregistre tous les modules sur disque",
+      "Sort après l'enregistrement"
+    ],
+    "correctIndex": 0,
+    "explanation": ".save persiste l'historique de saisie de la session comme un script réutilisable.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1320,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require(\"node:repl\").start({ terminal: false }));\n```",
+    "options": [
+      "string",
+      "Objet instance REPLServer (avec stdin par défaut lorsqu'il est attaché)",
+      "undefined",
+      "Lève une erreur sans entrée dans tous les cas"
+    ],
+    "correctIndex": 1,
+    "explanation": "start renvoie un REPLServer ; avec terminal false et des flux par défaut, il construit toujours une instance dans les contextes attachés.",
+    "docUrl": "https://nodejs.org/api/repl.html",
+    "topics": [
+      "repl"
+    ]
+  },
+  {
+    "id": 1321,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconst cbify = util.callbackify(async (n) => n * 3);\ncbify(14, (err, v) => console.log(err, v));\n```",
+    "options": [
+      "undefined 14",
+      "Error 42",
+      "null 42",
+      "Lève une erreur callbackify"
+    ],
+    "correctIndex": 2,
+    "explanation": "callbackify adapte la fonction async aux callbacks error-first, délivrant une erreur null et 42.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 1322,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.isDeepStrictEqual({ a: [1, 2] }, { a: [1, 2] }));\n```",
+    "options": [
+      "false (références différentes)",
+      "undefined",
+      "Lève une erreur assert requis",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "isDeepStrictEqual compare les structures en profondeur et renvoie un booléen au lieu de lever une erreur.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "assert"
+    ]
+  },
+  {
+    "id": 1323,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconst p = new Proxy({}, {});\nconsole.log(util.types.isProxy(p), util.types.isPromise(Promise.resolve(1)));\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "false true"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les prédicats util.types reconnaissent de façon fiable les instances Proxy et les promesses natives.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util"
+    ]
+  },
+  {
+    "id": 1324,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.inspect({ deep: { deeper: { x: 1 } } }, { depth: 1 }));\n```",
+    "options": [
+      "{ deep: { deeper: { x: 1 } } } complet",
+      "{ deep: { deeper: [Object] } } tronqué",
+      "Lève une erreur depth doit être null",
+      "Chaîne JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "Depth 1 montre le premier niveau imbriqué et replie les objets plus profonds.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util"
+    ]
+  },
+  {
+    "id": 1325,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.getSystemErrorName(-2));\n```",
+    "options": [
+      "EACCES",
+      "undefined",
+      "ENOENT",
+      "Lève une erreur pour des codes négatifs"
+    ],
+    "correctIndex": 2,
+    "explanation": "getSystemErrorName prend la forme errno négative utilisée par libuv ; -2 correspond à ENOENT.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1326,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconst fn = util.deprecate(() => 5, \"old api\");\nconsole.log(fn());\n```",
+    "options": [
+      "undefined plus avertissement",
+      "Lève une erreur déprécié",
+      "Dépréciation toujours réduite au silence",
+      "5 (avertissement émis sur stderr au premier appel)"
+    ],
+    "correctIndex": 3,
+    "explanation": "deprecate enveloppe la fonction de sorte qu'elle s'exécute toujours mais émet un avertissement de dépréciation.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util"
+    ]
+  },
+  {
+    "id": 1327,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.types.isDate(new Date()), util.types.isRegExp(/x/));\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "false true"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les prédicats de types internes identifient les instances Date et RegExp entre realms.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util"
+    ]
+  },
+  {
+    "id": 1328,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nfunction read(cb) { cb(null, \"data\"); }\nread[util.promisify.custom] = async () => \"custom\";\nutil.promisify(read)().then(v => console.log(v));\n```",
+    "options": [
+      "data",
+      "custom",
+      "undefined",
+      "Lève une erreur symbole custom"
+    ],
+    "correctIndex": 1,
+    "explanation": "promisify préfère l'implémentation fournie sous util.promisify.custom lorsqu'elle est présente.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "promises"
+    ]
+  },
+  {
+    "id": 1329,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.format(\"%j\", { ok: true }));\n```",
+    "options": [
+      "[object Object]",
+      "Lève une erreur %j non pris en charge dans format",
+      "{\"ok\":true}",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "util.format prend en charge le placeholder JSON %j comme le formatage console.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "json"
+    ]
+  },
+  {
+    "id": 1330,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconsole.log(util.types.isAnyArrayBuffer(new ArrayBuffer(8)), util.types.isAnyArrayBuffer(new SharedArrayBuffer(8)));\n```",
+    "options": [
+      "false false",
+      "true false",
+      "false true",
+      "true true"
+    ],
+    "correctIndex": 3,
+    "explanation": "isAnyArrayBuffer couvre ArrayBuffer et SharedArrayBuffer.",
+    "docUrl": "https://nodejs.org/api/util.html",
+    "topics": [
+      "util",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1331,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Readable } = require(\"node:stream\");\nconst r = Readable.from([1, 2, 3]);\nlet total = 0;\nr.on(\"data\", (n) => { total += n; });\nr.on(\"end\", () => console.log(total));\n```",
+    "options": [
+      "6",
+      "3",
+      "123",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les événements data somment les morceaux numériques 1+2+3 avant le déclenchement de end.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1332,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Readable, Writable } = require(\"node:stream\");\nconst { pipeline } = require(\"node:stream/promises\");\nconst chunks = [];\nconst w = new Writable({ write(c, e, cb) { chunks.push(c.toString()); cb(); } });\npipeline(Readable.from([\"a\", \"b\", \"c\"]), w).then(() => console.log(chunks.join(\"\")));\n```",
+    "options": [
+      "cba",
+      "abc",
+      "Vide",
+      "Lève une erreur pipeline requiert des fichiers"
+    ],
+    "correctIndex": 1,
+    "explanation": "pipeline transmet les morceaux dans l'ordre et se résout après la fin du writable.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1333,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Transform } = require(\"node:stream\");\nconst t = new Transform({ transform(c, e, cb) { cb(null, c.toString().length); } });\nlet out = \"\";\nt.on(\"data\", (n) => { out += n; });\nt.end(\"hello\");\nt.on(\"end\", () => console.log(out));\n```",
+    "options": [
+      "hello",
+      "0",
+      "5",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "La transformation émet la longueur 5 pour le morceau \"hello\".",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1334,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Writable } = require(\"node:stream\");\nconst w = new Writable({ write(c, e, cb) { cb(); } });\nw.cork();\nw.write(\"x\");\nconsole.log(w.writableCorked);\nw.uncork();\n```",
+    "options": [
+      "0",
+      "undefined",
+      "Lève une erreur cork sur Writable",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Après un appel cork(), le compteur de cork vaut 1 jusqu'à ce que uncork() l'équilibre.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1335,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Readable } = require(\"node:stream\");\n(async () => { const parts = []; for await (const c of Readable.from([\"x\", \"y\"])) parts.push(c); console.log(parts.join(\"\")); })();\n```",
+    "options": [
+      "xy",
+      "yx",
+      "undefined",
+      "Lève une erreur itération async non prise en charge"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les flux Readable sont itérables async, cédant les morceaux un par un dans l'ordre.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1336,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { finished } = require(\"node:stream\");\nconst { Readable } = require(\"node:stream\");\nconst r = Readable.from([\"only\"]);\nfinished(r, (err) => console.log(err === null));\nr.on(\"data\", () => {});\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined err",
+      "Lève une erreur finished"
+    ],
+    "correctIndex": 1,
+    "explanation": "finished rappelle avec null lorsque le flux se termine sans erreur.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1337,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Readable } = require(\"node:stream\");\nconst r = new Readable({ objectMode: true, read() { this.push({ v: 1 }); this.push(null); } });\nr.on(\"data\", (o) => console.log(o.v));\n```",
+    "options": [
+      "null",
+      "[object Object]",
+      "1",
+      "Lève une erreur push d'objet en mode octets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le mode objet délivre des objets entiers, donc le gestionnaire data reçoit { v: 1 }.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1338,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst pt = new PassThrough();\npt.on(\"data\", (c) => console.log(c.toString()));\npt.end(\"through\");\n```",
+    "options": [
+      "Rien, PassThrough requiert un pipe",
+      "Lève une erreur end avec données",
+      "undefined",
+      "through"
+    ],
+    "correctIndex": 3,
+    "explanation": "PassThrough transmet les données écrites vers son côté lisible où l'écouteur data les reçoit.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1339,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Readable } = require(\"node:stream\");\nconst r = Readable.from([\"a\", \"b\"]);\nconsole.log(r.readableObjectMode);\nr.resume();\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur propriété"
+    ],
+    "correctIndex": 0,
+    "explanation": "Readable.from vaut par défaut le mode objet pour les itérables, donc readableObjectMode est true même pour des morceaux chaînes.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1340,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Writable } = require(\"node:stream\");\nlet out = \"\";\nconst w = new Writable({ write(c, e, cb) { out += c.toString(); cb(); } });\nw.end(\"tail\", () => console.log(out));\n```",
+    "options": [
+      "Vide",
+      "tail",
+      "Lève une erreur morceau end",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Terminer avec un morceau final l'écrit avant que le callback finish ne journalise l'accumulateur.",
+    "docUrl": "https://nodejs.org/api/stream.html",
+    "topics": [
+      "streams"
+    ]
+  },
+  {
+    "id": 1341,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.byteLength(\"héllo\", \"utf8\"), \"héllo\".length);\n```",
+    "options": [
+      "5 5",
+      "5 6",
+      "6 5",
+      "6 6"
+    ],
+    "correctIndex": 2,
+    "explanation": "é requiert deux octets UTF-8, donc la longueur en octets est 6 tandis que la longueur de chaîne compte 5 unités de code.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers",
+      "encoding"
+    ]
+  },
+  {
+    "id": 1342,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst b = Buffer.from(\"abcd\");\nb.fill(90, 1, 3);\nconsole.log(b.toString());\n```",
+    "options": [
+      "ZZZZ",
+      "abcd",
+      "Lève une erreur plage fill",
+      "aZZd"
+    ],
+    "correctIndex": 3,
+    "explanation": "fill remplace les décalages d'octets 1 et 2 par 90 (\"Z\"), laissant a et d intacts.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1343,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst b = Buffer.from([1, 2, 3, 4]);\nb.swap16();\nconsole.log(b.toString(\"hex\"));\n```",
+    "options": [
+      "02010403",
+      "01020304",
+      "04030201",
+      "Lève une erreur paires paires requises"
+    ],
+    "correctIndex": 0,
+    "explanation": "swap16 échange les octets dans chaque paire de 16 bits : 01<->02 et 03<->04.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1344,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst a = Buffer.from(\"hello world\");\nconsole.log(a.includes(\"o w\"), a.indexOf(\"o\", 5));\n```",
+    "options": [
+      "false undefined",
+      "true 7",
+      "true 4",
+      "true 5"
+    ],
+    "correctIndex": 1,
+    "explanation": "\"o w\" apparaît en traversant l'espace, et une recherche depuis le décalage 5 trouve le \"o\" de world à l'indice 7.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1345,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst target = Buffer.alloc(4);\nconst copied = Buffer.from(\"abcdef\").copy(target, 1, 2, 5);\nconsole.log(copied, target.toString(\"hex\"));\n```",
+    "options": [
+      "6 00646365",
+      "6 61626364",
+      "3 00636465",
+      "0 00000000"
+    ],
+    "correctIndex": 2,
+    "explanation": "copy renvoie les octets copiés (3 pour cde) et les écrit au décalage 1 de la cible : hex 00 63 64 65 avec un octet final 00.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1346,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst ab = new ArrayBuffer(4);\nconst view = Buffer.from(ab);\nview[0] = 65;\nconsole.log(new Uint8Array(ab)[0]);\n```",
+    "options": [
+      "0 (sémantique de copie)",
+      "undefined",
+      "Lève une erreur détaché",
+      "65 (vue ArrayBuffer partagée)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Buffer.from(arrayBuffer) crée une vue partagée, donc les écritures sont visibles via le Uint8Array.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1347,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.alloc(3).equals(Buffer.from([0, 0, 0])));\n```",
+    "options": [
+      "true (mêmes octets zéro)",
+      "false (allocations différentes)",
+      "undefined",
+      "Lève une erreur equals requiert un pool"
+    ],
+    "correctIndex": 0,
+    "explanation": "equals compare le contenu en octets, et les deux buffers sont trois octets zéro.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1348,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.compare(Buffer.from(\"b\"), Buffer.from(\"a\")));\n```",
+    "options": [
+      "-1",
+      "1",
+      "0",
+      "NaN"
+    ],
+    "correctIndex": 1,
+    "explanation": "\"b\" est lexicographiquement supérieur à \"a\", donc compare renvoie 1.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1349,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.poolSize);\n```",
+    "options": [
+      "1024",
+      "16384",
+      "8192",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le slab de pool partagé par défaut fait 8 KiB (8192 octets).",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1350,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst b = Buffer.from(\"hello\");\nconsole.log(b.subarray(5).length, b.length);\n```",
+    "options": [
+      "5 5",
+      "Lève une erreur hors limites",
+      "undefined 5",
+      "0 5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un subarray commençant à la fin est vide et ne modifie pas la longueur du parent.",
+    "docUrl": "https://nodejs.org/api/buffer.html",
+    "topics": [
+      "buffers"
+    ]
+  },
+  {
+    "id": 1351,
+    "type": "practical",
+    "question": "Qu'affiche ceci ? (exécuté dans un répertoire temporaire frais)\n\n```\nconst fs = require(\"node:fs/promises\");\n(async () => { await fs.writeFile(\"note.txt\", \"hello\"); console.log(await fs.readFile(\"note.txt\", \"utf8\")); })();\n```",
+    "options": [
+      "hello",
+      "Dump hex du Buffer",
+      "undefined",
+      "Lève une erreur read des promesses requiert un callback"
+    ],
+    "correctIndex": 0,
+    "explanation": "writeFile de fs/promises se résout après l'écriture, et readFile avec utf8 se résout avec le texte.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1352,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nfs.mkdirSync(\"nested/deep\", { recursive: true });\nconsole.log(fs.existsSync(\"nested/deep\"));\n```",
+    "options": [
+      "false",
+      "true",
+      "Lève une erreur existsSync déprécié toujours false",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "mkdir récursif crée les parents, donc le répertoire profond existe ensuite.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1353,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"data.txt\", \"12345\");\nfs.appendFileSync(\"data.txt\", \"6\");\nconsole.log(fs.readFileSync(\"data.txt\", \"utf8\"));\n```",
+    "options": [
+      "12345",
+      "6",
+      "123456",
+      "Lève une erreur append requiert un flag"
+    ],
+    "correctIndex": 2,
+    "explanation": "appendFileSync ajoute à la fin sans tronquer le contenu existant.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1354,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\ntry { fs.writeFileSync(\"out.txt\", \"x\", { flag: \"wx\" }); fs.writeFileSync(\"out.txt\", \"y\", { flag: \"wx\" }); } catch (e) { console.log(e.code); }\n```",
+    "options": [
+      "Aucune erreur, wx écrase",
+      "ENOENT",
+      "EISDIR",
+      "EEXIST"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le flag x échoue lorsque le fichier existe, donc la seconde écriture exclusive lève EEXIST.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1355,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconsole.log(fs.statSync(__filename).isFile());\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur stat requiert await"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le fichier source courant est staté comme un fichier ordinaire.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1356,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconst dir = fs.mkdtempSync(\"tmp-\");\nconsole.log(dir.startsWith(\"tmp-\"), fs.statSync(dir).isDirectory());\n```",
+    "options": [
+      "false false",
+      "true true",
+      "true false",
+      "Lève une erreur mkdtemp requiert les promesses"
+    ],
+    "correctIndex": 1,
+    "explanation": "mkdtempSync crée un répertoire avec un suffixe unique et le préfixe donné.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1357,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nfs.readdirSync(\".\", { withFileTypes: true }).every((d) => typeof d.isFile === \"function\");\nconsole.log(\"checked\");\n```",
+    "options": [
+      "Lève une erreur withFileTypes non pris en charge",
+      "Rien, readdir requiert un callback",
+      "checked (les Dirents exposent isFile())",
+      "false uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "withFileTypes renvoie des objets Dirent dont le prédicat isFile est une fonction pour chaque entrée.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1358,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"copy-src.txt\", \"payload\");\nfs.copyFileSync(\"copy-src.txt\", \"copy-dst.txt\");\nconsole.log(fs.readFileSync(\"copy-dst.txt\", \"utf8\"));\n```",
+    "options": [
+      "Vide",
+      "copy-src.txt",
+      "Lève une erreur copyFileSync requiert async",
+      "payload"
+    ],
+    "correctIndex": 3,
+    "explanation": "copyFileSync duplique les octets source vers le fichier destination.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1359,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconsole.log(fs.readFileSync(__filename, \"utf8\").length > 0);\n```",
+    "options": [
+      "true",
+      "false (fichier vide)",
+      "undefined",
+      "Lève une erreur lecture de son propre fichier"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le fichier script en cours d'exécution a du contenu, donc sa longueur utf8 est positive.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs"
+    ]
+  },
+  {
+    "id": 1360,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconst s = fs.createReadStream(__filename, { highWaterMark: 16 });\nconsole.log(s.readableHighWaterMark);\n```",
+    "options": [
+      "16384 par défaut toujours",
+      "16",
+      "0",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'option highWaterMark définit le seuil de tampon du flux rapporté sur l'instance.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "fs",
+      "streams"
+    ]
+  },
+  {
+    "id": 1361,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.normalize(\"a//b/./c/../d\"));\n```",
+    "options": [
+      "a/b/c/../d inchangé",
+      "a//b/d",
+      "a/b/d",
+      "/a/b/d"
+    ],
+    "correctIndex": 2,
+    "explanation": "normalize replie les séparateurs dupliqués et résout . et .. lexicalement en a/b/d.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1362,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.relative(\"/data/a\", \"/data/b/c.txt\"));\n```",
+    "options": [
+      "/b/c.txt",
+      "b/c.txt",
+      "a/b/c.txt",
+      "../b/c.txt"
+    ],
+    "correctIndex": 3,
+    "explanation": "Depuis /data/a, il faut remonter à /data puis redescendre dans b/c.txt.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1363,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.isAbsolute(\"/x\"), path.posix.isAbsolute(\"x/y\"), path.posix.isAbsolute(\"\"));\n```",
+    "options": [
+      "true false false",
+      "true false true",
+      "false false false",
+      "Lève une erreur chemin vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Seul /x enraciné est absolu ; les chemins relatifs et vides ne le sont pas.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1364,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconst p = path.posix.parse(\"/srv/app/index.js\");\nconsole.log(p.dir, p.base, p.ext, p.name);\n```",
+    "options": [
+      "/srv index.js js app",
+      "/srv/app index.js .js index",
+      "srv/app/index.js.js index.js",
+      "Lève une erreur objet parse"
+    ],
+    "correctIndex": 1,
+    "explanation": "parse décompose en dir, base (nom de fichier), ext (avec point) et name (sans ext).",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1365,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.format({ dir: \"/a/b\", base: \"c.txt\" }));\n```",
+    "options": [
+      "c.txt",
+      "/a/b",
+      "/a/b/c.txt",
+      "Lève une erreur format requiert ext"
+    ],
+    "correctIndex": 2,
+    "explanation": "format réassemble dir et base en le chemin complet.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1366,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.resolve(\"/root\", \"a\", \"/abs\", \"b\"));\n```",
+    "options": [
+      "/root/a/abs/b",
+      "/root/abs/b",
+      "Lève une erreur absolu mixte",
+      "/abs/b"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un segment absolu rejette tout ce qui a été résolu avant lui.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1367,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.dirname(\"/a/b/c/\"));\n```",
+    "options": [
+      "/a/b",
+      "/a/b/c",
+      "/",
+      "c"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les barres finales sont ignorées pour le dernier composant, donc le parent de c est /a/b.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1368,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.win32.join(\"C:\\\\srv\", \"app\"));\n```",
+    "options": [
+      "C:\\srv/app",
+      "C:\\srv\\app",
+      "srv\\\\app",
+      "Lève une erreur win32 sur posix"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'espace de noms win32 joint avec des antislashs et conserve la racine du lecteur, même sur des hôtes POSIX.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1369,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.sep, path.posix.delimiter);\n```",
+    "options": [
+      "\\ ; (windows)",
+      "/ ;",
+      "/ :",
+      "\\ :"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le séparateur POSIX est / et le délimiteur PATH est deux-points.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1370,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconsole.log(path.posix.basename(\"/a/b/\"));\n```",
+    "options": [
+      "a",
+      "",
+      "Lève une erreur barre finale",
+      "b"
+    ],
+    "correctIndex": 3,
+    "explanation": "basename renvoie le dernier composant non vide, b, en ignorant la barre finale.",
+    "docUrl": "https://nodejs.org/api/path.html",
+    "topics": [
+      "path"
+    ]
+  },
+  {
+    "id": 1371,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconst w = fs.watch(\".\", { persistent: false });\nconsole.log(typeof w.close);\nw.close();\n```",
+    "options": [
+      "function",
+      "undefined (aucun handle)",
+      "object",
+      "Lève une erreur watch requiert recursive"
+    ],
+    "correctIndex": 0,
+    "explanation": "fs.watch renvoie un FSWatcher dont la méthode close est une fonction.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "fs"
+    ]
+  },
+  {
+    "id": 1372,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nfs.watchFile(\"no-such-watch-target.txt\", { interval: 10 }, () => {});\nconsole.log(typeof fs.unwatchFile);\nfs.unwatchFile(\"no-such-watch-target.txt\");\n```",
+    "options": [
+      "undefined",
+      "function",
+      "object",
+      "Lève une erreur surveillance d'un fichier manquant"
+    ],
+    "correctIndex": 1,
+    "explanation": "unwatchFile est la fonction associée à l'enregistrement par polling de watchFile.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 1373,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconst w = fs.watch(\".\", () => {});\nconsole.log(typeof w.ref, typeof w.unref);\nw.close();\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "function function",
+      "Lève une erreur ref manquant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handles FSWatcher exposent ref/unref comme les autres handles de boucle.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "timers"
+    ]
+  },
+  {
+    "id": 1374,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst ev = [\"rename\", \"change\"];\nconsole.log(ev.includes(\"change\"), ev.length);\n```",
+    "options": [
+      "false 2",
+      "true 1",
+      "Lève une erreur types d'événements",
+      "true 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les écouteurs fs.watch reçoivent l'une de ces deux chaînes de type d'événement.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 1375,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nfs.writeFileSync(\"watched.txt\", \"a\");\nlet fired = false;\nconst w = fs.watchFile(\"watched.txt\", { interval: 20 }, () => { fired = true; });\nsetTimeout(() => { fs.writeFileSync(\"watched.txt\", \"ab\"); }, 30);\nsetTimeout(() => { console.log(fired); w.close?.(); fs.unwatchFile(\"watched.txt\"); }, 200);\n```",
+    "options": [
+      "true (le polling par intervalle a détecté le changement de taille)",
+      "false (le polling a manqué le changement)",
+      "Lève une erreur intervalle watchFile",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le polling de stats détecte l'écriture ultérieure dans la fenêtre d'intervalle, invoquant l'écouteur.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching",
+      "fs"
+    ]
+  },
+  {
+    "id": 1376,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconsole.log(typeof fs.watch, typeof fs.watchFile);\n```",
+    "options": [
+      "object object",
+      "function function",
+      "undefined function",
+      "function undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les deux API de surveillance sont des fonctions sur node:fs.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 1377,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconst w = fs.watch(\".\", { persistent: false });\nw.unref();\nconsole.log(\"watcher set up\");\n```",
+    "options": [
+      "Le processus se bloque pour toujours à cause du watcher",
+      "Lève une erreur unref sur watcher",
+      "watcher set up, le processus peut sortir (unref avec persistent false)",
+      "Rien ne s'affiche"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un watcher non persistant dé-référencé ne maintient pas le processus en vie après les journaux de configuration.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 1378,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nlet events = 0;\nconst w = fs.watch(\".\", () => events++);\nw.close();\nconsole.log(events);\n```",
+    "options": [
+      "1",
+      "Lève une erreur close deux fois",
+      "undefined",
+      "0 (fermé avant tout événement)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fermer immédiatement empêche la délivrance de toute notification de changement.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 1379,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst opts = { persistent: false, recursive: true };\nconsole.log(opts.recursive);\n```",
+    "options": [
+      "true là où la plateforme prend en charge la surveillance d'arborescence",
+      "undefined (non pris en charge partout)",
+      "Lève une erreur option recursive invalide",
+      "false"
+    ],
+    "correctIndex": 0,
+    "explanation": "La surveillance récursive est honorée sur les plateformes qui la prennent en charge (macOS, Windows, Linux récent) et rapportée selon l'objet d'options ici.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 1380,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst fs = require(\"node:fs\");\nconst cb = (curr, prev) => {};\nfs.watchFile(\"poll-target.txt\", cb);\nconsole.log(fs.watchFile.toString().includes(\"function\") || typeof fs.watchFile === \"function\");\nfs.unwatchFile(\"poll-target.txt\", cb);\n```",
+    "options": [
+      "false",
+      "true",
+      "Lève une erreur watchFile avec callback uniquement",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "watchFile est une fonction acceptant un écouteur avec les arguments stats curr/prev.",
+    "docUrl": "https://nodejs.org/api/fs.html",
+    "topics": [
+      "file-watching"
+    ]
+  },
+  {
+    "id": 1381,
+    "type": "practical",
+    "question": "Qu'affiche ceci ? (serveur écoutant sur un port éphémère)\n\n```\nconst http = require(\"node:http\");\nconst s = http.createServer((req, res) => { console.log(req.httpVersion, req.method); res.end(\"ok\"); });\nconsole.log(typeof s.listen);\n```",
+    "options": [
+      "undefined",
+      "Lève une erreur createServer requiert des options",
+      "function",
+      "objet propriété listen uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "http.createServer renvoie un Server dont la méthode listen commence à accepter les connexions.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 1382,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http = require(\"node:http\");\nconsole.log(http.STATUS_CODES[201], http.STATUS_CODES[500]);\n```",
+    "options": [
+      "OK Not Found",
+      "Codes indéfinis",
+      "Lève une erreur STATUS_CODES privé",
+      "Created Internal Server Error"
+    ],
+    "correctIndex": 3,
+    "explanation": "STATUS_CODES associe les codes numériques à leurs phrases de raison standard.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 1383,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http = require(\"node:http\");\nconst agent = new http.Agent({ keepAlive: true, maxSockets: 5 });\nconsole.log(agent.keepAlive, agent.maxSockets);\n```",
+    "options": [
+      "true 5",
+      "false Infinity",
+      "true Infinity",
+      "Lève une erreur options de l'agent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les options de l'agent se reflètent en propriétés : keepAlive true et le plafond de sockets configuré.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 1384,
+    "type": "practical",
+    "question": "Que se passe-t-il ? \n\n```\nconst http = require(\"node:http\");\nconst res = { setHeader() { throw Object.assign(new Error(\"sent\"), { code: \"ERR_HTTP_HEADERS_SENT\" }); }, writeHead() {} };\ntry { res.writeHead(200); res.setHeader(\"x-a\", \"1\"); } catch (e) { console.log(e.code); }\n```",
+    "options": [
+      "Aucune erreur enregistrée",
+      "ERR_HTTP_HEADERS_SENT (setHeader simulé après writeHead)",
+      "SyntaxError",
+      "L'en-tête remplace le bloc envoyé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un vrai ServerResponse lève ERR_HTTP_HEADERS_SENT pour setHeader après writeHead, modélisé ici par le stub.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 1385,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log([\"GET\", \"POST\", \"PATCH\"].includes(\"PATCH\"));\n```",
+    "options": [
+      "false",
+      "undefined",
+      "true",
+      "Lève une erreur includes sur les méthodes"
+    ],
+    "correctIndex": 2,
+    "explanation": "http.METHODS inclut PATCH parmi les verbes standard ; le test littéral reflète cette appartenance.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 1386,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http = require(\"node:http\");\ntry { http.validateHeaderName(\"Bad Name\"); } catch (e) { console.log(e.code); }\n```",
+    "options": [
+      "Aucune sortie, valide",
+      "ERR_INVALID_CHAR",
+      "TypeError générique",
+      "ERR_INVALID_HTTP_TOKEN"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les espaces sont invalides dans les noms d'en-têtes, rejetés avec ERR_INVALID_HTTP_TOKEN.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http",
+      "security"
+    ]
+  },
+  {
+    "id": 1387,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http = require(\"node:http\");\nconsole.log(http.METHODS.includes(\"CONNECT\"));\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur METHODS privé"
+    ],
+    "correctIndex": 0,
+    "explanation": "CONNECT fait partie des méthodes HTTP standard listées par Node.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 1388,
+    "type": "practical",
+    "question": "Qu'affiche ceci ? (avec une requête vers un gestionnaire)\n\n```\nconst http = require(\"node:http\");\nconst s = http.createServer((req, res) => res.end(req.url));\nconsole.log(typeof s.timeout, s.maxHeadersCount > 0);\n```",
+    "options": [
+      "number false",
+      "number true",
+      "undefined true",
+      "Lève une erreur maxHeadersCount"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le timeout du serveur vaut par défaut un nombre de millisecondes et maxHeadersCount est une borne positive.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 1389,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http = require(\"node:http\");\nconsole.log(typeof http.request, typeof http.get);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "function function",
+      "Lève une erreur API client dans le serveur uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "node:http fournit à la fois request et la fonction client de commodité get.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http"
+    ]
+  },
+  {
+    "id": 1390,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst chunks = [];\nconst fakeReq = { on(ev, cb) { if (ev === \"data\") cb(\"chunk\"); if (ev === \"end\") cb(); } };\nfakeReq.on(\"data\", (c) => chunks.push(c));\nfakeReq.on(\"end\", () => console.log(chunks.join(\",\")));\n```",
+    "options": [
+      "Vide",
+      "Lève une erreur le gestionnaire data requiert un Buffer",
+      "undefined",
+      "chunk"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les gestionnaires accumulent les événements data jusqu'à end, journalisant le morceau joint : ceci modélise la lecture d'un corps de requête.",
+    "docUrl": "https://nodejs.org/api/http.html",
+    "topics": [
+      "http",
+      "streams"
+    ]
+  },
+  {
+    "id": 1391,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst https = require(\"node:https\");\nconsole.log(typeof https.createServer, typeof https.globalAgent);\n```",
+    "options": [
+      "function object",
+      "undefined undefined",
+      "object function",
+      "Lève une erreur certificats requis pour importer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Importer le module est sûr sans certificats ; createServer est une fonction et globalAgent un objet.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https"
+    ]
+  },
+  {
+    "id": 1392,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst https = require(\"node:https\");\nconst a = new https.Agent({ keepAlive: false, maxSockets: 3 });\nconsole.log(a.keepAlive, a.maxSockets);\n```",
+    "options": [
+      "true 3",
+      "false 3",
+      "false Infinity",
+      "Lève une erreur agent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les propriétés d'un agent personnalisé reflètent les options fournies.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "http"
+    ]
+  },
+  {
+    "id": 1393,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URL(\"https://example.com:8443/x\").origin);\n```",
+    "options": [
+      "https://example.com",
+      "example.com:8443",
+      "https://example.com:8443",
+      "Lève une erreur origin pour https"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'origin inclut un port non par défaut lorsqu'il est présent.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "url"
+    ]
+  },
+  {
+    "id": 1394,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(typeof tls.createSecureContext().context);\n```",
+    "options": [
+      "undefined",
+      "function",
+      "Lève une erreur fichiers cert requis",
+      "object"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un contexte sécurisé vide peut être créé et expose son objet de contexte natif.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "tls"
+    ]
+  },
+  {
+    "id": 1395,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URL(\"wss://example.com/chat\").protocol);\n```",
+    "options": [
+      "wss:",
+      "ws:",
+      "https:",
+      "Lève une erreur schéma wss"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les WebSockets sécurisés utilisent le schéma wss sur TLS, analogue à https.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "websockets"
+    ]
+  },
+  {
+    "id": 1396,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst https = require(\"node:https\");\nconsole.log(https.globalAgent.keepAlive);\n```",
+    "options": [
+      "false",
+      "true dans les valeurs par défaut de Node moderne",
+      "undefined",
+      "Lève une erreur globalAgent privé"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'agent HTTPS global partagé active le keep-alive par défaut dans les versions actuelles de Node.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https"
+    ]
+  },
+  {
+    "id": 1397,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require(\"node:https\").request);\n```",
+    "options": [
+      "undefined",
+      "object",
+      "function",
+      "Lève une erreur serveur en cours requis"
+    ],
+    "correctIndex": 2,
+    "explanation": "https.request est la fonction constructeur de requête client, utilisable sans serveur en écoute.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https"
+    ]
+  },
+  {
+    "id": 1398,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst opts = { rejectUnauthorized: false };\nconsole.log(opts.rejectUnauthorized === false);\n```",
+    "options": [
+      "false",
+      "undefined",
+      "Lève une erreur option non sécurisée",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "La valeur de l'option se lit telle que fournie ; la définir contourne la vérification des certificats dans les vrais clients.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "security"
+    ]
+  },
+  {
+    "id": 1399,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URL(\"https://EXAMPLE.com/Path\").hostname);\n```",
+    "options": [
+      "example.com",
+      "EXAMPLE.com",
+      "https://example.com",
+      "Lève une erreur hôte en majuscules"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'analyse URL met le hostname en minuscules tout en préservant la casse du chemin.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "url"
+    ]
+  },
+  {
+    "id": 1400,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(tls.DEFAULT_MAX_VERSION);\n```",
+    "options": [
+      "TLSv1.2",
+      "TLSv1.3",
+      "SSLv3",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Node moderne vaut par défaut la version TLS maximale à 1.3.",
+    "docUrl": "https://nodejs.org/api/https.html",
+    "topics": [
+      "https",
+      "tls"
+    ]
+  },
+  {
+    "id": 1401,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http2 = require(\"node:http2\");\nconsole.log(http2.constants.HTTP2_HEADER_CONTENT_TYPE);\n```",
+    "options": [
+      ":status",
+      ":method",
+      "content-type",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les en-têtes ordinaires conservent des noms en minuscules dans la représentation en trames HTTP/2.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 1402,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http2 = require(\"node:http2\");\nconsole.log(typeof http2.connect, typeof http2.createSecureServer);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur certificats TLS chargés requis",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les usines client connect et serveur sécurisé sont toutes deux des fonctions sur node:http2.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 1403,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http2 = require(\"node:http2\");\nconsole.log(http2.constants.NGHTTP2_NO_ERROR, http2.constants.NGHTTP2_CANCEL);\n```",
+    "options": [
+      "0 8",
+      "8 0",
+      "0 0",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Codes d'erreur nghttp2 : NO_ERROR vaut 0 et CANCEL vaut 8.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 1404,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http2 = require(\"node:http2\");\nconsole.log(http2.constants.HTTP2_HEADER_PATH, http2.constants.HTTP2_HEADER_AUTHORITY);\n```",
+    "options": [
+      "path authority",
+      ":path :authority",
+      ":method :scheme",
+      "Lève une erreur constantes privées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les pseudo-en-têtes portent des deux-points initiaux en HTTP/2.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 1405,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http2 = require(\"node:http2\");\nconsole.log(typeof http2.sensitiveHeaders);\n```",
+    "options": [
+      "string",
+      "symbol",
+      "function",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "http2.sensitiveHeaders est le symbole bien connu marquant les champs d'en-tête sensibles.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 1406,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http2 = require(\"node:http2\");\nconsole.log(http2.constants.HTTP2_METHOD_GET);\n```",
+    "options": [
+      "get",
+      "undefined",
+      "Lève une erreur constantes de méthode manquantes",
+      "GET"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les constantes de méthode contiennent les chaînes de jetons HTTP en majuscules.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2",
+      "http"
+    ]
+  },
+  {
+    "id": 1407,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URL(\"https://x.test/p\").origin);\n```",
+    "options": [
+      "https://x.test",
+      "https://x.test:443",
+      "x.test",
+      "Lève une erreur origin http2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les ports par défaut sont omis de la sérialisation de l'origin.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2",
+      "url"
+    ]
+  },
+  {
+    "id": 1408,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http2 = require(\"node:http2\");\nconst id = http2.constants.HTTP2_HEADER_STATUS;\nconsole.log(id.startsWith(\":\"));\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "Lève une erreur startsWith sur constante"
+    ],
+    "correctIndex": 1,
+    "explanation": ":status est un pseudo-en-tête, donc il commence par deux-points.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 1409,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require(\"node:http2\").createServer);\n```",
+    "options": [
+      "undefined",
+      "object",
+      "function",
+      "Lève une erreur clair non pris en charge"
+    ],
+    "correctIndex": 2,
+    "explanation": "createServer existe pour les serveurs h2c en clair aux côtés de la variante sécurisée.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2"
+    ]
+  },
+  {
+    "id": 1410,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst http2 = require(\"node:http2\");\nconsole.log(http2.constants.DEFAULT_SETTINGS_INITIAL_WINDOW_SIZE);\n```",
+    "options": [
+      "0",
+      "65535",
+      "undefined",
+      "Lève une erreur chargement des constantes"
+    ],
+    "correctIndex": 1,
+    "explanation": "La taille par défaut de la fenêtre initiale de contrôle de flux HTTP/2 est 65535 octets.",
+    "docUrl": "https://nodejs.org/api/http2.html",
+    "topics": [
+      "http2",
+      "streams"
+    ]
+  },
+  {
+    "id": 1411,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst r = new Response(JSON.stringify({ ok: true }), { status: 200, headers: { \"content-type\": \"application/json\" } });\nconsole.log(r.ok, await r.json().then(v => v.ok));\n```",
+    "options": [
+      "true true",
+      "false true",
+      "true false",
+      "Lève une erreur json sur le stub Response"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le statut 200 est ok, et le corps JSON s'analyse en un objet dont ok vaut true (le second await déballage).",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1412,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst h = new Headers();\nh.set(\"X-Mode\", \"test\");\nh.append(\"x-mode\", \"extra\");\nconsole.log(h.get(\"X-MODE\"));\n```",
+    "options": [
+      "test",
+      "test, extra",
+      "extra",
+      "null"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les noms sont insensibles à la casse ; append combine les valeurs par une virgule.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1413,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst r = new Response(\"body\");\nconst clone = r.clone();\nconsole.log(await r.text(), await clone.text());\n```",
+    "options": [
+      "body une fois puis TypeError",
+      "Vide deux fois",
+      "body body",
+      "Lève une erreur clone après construction"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cloner avant consommation tee le corps pour que les deux copies se lisent indépendamment.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch",
+      "streams"
+    ]
+  },
+  {
+    "id": 1414,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst req = new Request(\"https://example.com/api\", { method: \"POST\", body: \"payload\" });\nconsole.log(req.method, await req.text());\n```",
+    "options": [
+      "GET payload",
+      "POST undefined",
+      "Lève une erreur body sur Request",
+      "POST payload"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les requêtes POST peuvent porter un corps lisible via text().",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1415,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst r = new Response(null, { status: 404 });\nconsole.log(r.ok, r.status);\n```",
+    "options": [
+      "false 404",
+      "true 404",
+      "false 200",
+      "Lève une erreur Response 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "404 est hors de la plage 2xx, donc ok vaut false alors que fetch se résoudrait quand même.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1416,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst h = new Headers({ \"x-a\": \"1\" });\nconsole.log(h.has(\"X-A\"), h.get(\"missing\"));\n```",
+    "options": [
+      "false x",
+      "true null",
+      "true undefined",
+      "Lève une erreur has"
+    ],
+    "correctIndex": 1,
+    "explanation": "has vaut true insensiblement à la casse, et lire un en-tête manquant donne null.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1417,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\ntry { new Request(\"https://example.com\", { method: \"GET\", body: \"x\" }); } catch (e) { console.log(e.constructor.name); }\n```",
+    "options": [
+      "Aucune erreur",
+      "SyntaxError",
+      "TypeError",
+      "RangeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les requêtes GET/HEAD ne peuvent pas avoir de corps ; la construction lève une TypeError.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1418,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst data = await new Response(\"42\").text();\nconsole.log(typeof data, Number(data) + 1);\n```",
+    "options": [
+      "number 43",
+      "string 421",
+      "undefined NaN",
+      "string 43"
+    ],
+    "correctIndex": 3,
+    "explanation": "text() renvoie une chaîne ; une conversion Number puis une arithmétique donne 43.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1419,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst ac = new AbortController();\nconsole.log(ac.signal.aborted);\nac.abort();\nconsole.log(ac.signal.aborted);\n```",
+    "options": [
+      "false true",
+      "true true",
+      "false false",
+      "Lève une erreur signal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les signaux commencent non abortés et basculent à true après abort().",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1420,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst r = new Response(\"x\", { headers: { \"content-type\": \"text/plain\" } });\nconsole.log(r.headers.get(\"Content-Type\"));\n```",
+    "options": [
+      "application/json",
+      "text/plain",
+      "null",
+      "Lève une erreur casse des en-têtes"
+    ],
+    "correctIndex": 1,
+    "explanation": "La recherche d'en-tête est insensible à la casse et renvoie la valeur stockée.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API",
+    "topics": [
+      "fetch",
+      "http"
+    ]
+  },
+  {
+    "id": 1421,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(dns.getDefaultResultOrder());\n```",
+    "options": [
+      "ipv4first",
+      "verbatim",
+      "ipv6first",
+      "Lève une erreur lookup requis d'abord"
+    ],
+    "correctIndex": 1,
+    "explanation": "Node moderne vaut par défaut l'ordre de résultats DNS à verbatim sauf si setDefaultResultOrder le change.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 1422,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(typeof dns.promises.lookup, typeof dns.promises.resolve4);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur sous-module promises",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'espace de noms promises reflète lookup et resolve4 comme des fonctions async.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns",
+      "promises"
+    ]
+  },
+  {
+    "id": 1423,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(dns.ADDRCONFIG > 0, dns.V4MAPPED > 0);\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ces constantes sont des flags de bits positifs pour les options de lookup.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 1424,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\").promises;\nconst r = new dns.Resolver();\nconsole.log(typeof r.resolve4, typeof r.getServers);\n```",
+    "options": [
+      "undefined undefined",
+      "function function",
+      "object object",
+      "Lève une erreur Resolver requiert des serveurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les instances Resolver exposent les mêmes méthodes de requête liées à leur configuration.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 1425,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\ndns.setServers([\"1.1.1.1\"]);\nconsole.log(dns.getServers().includes(\"1.1.1.1\"));\n```",
+    "options": [
+      "false",
+      "Lève une erreur setServers privé",
+      "true",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Définir les serveurs met à jour la liste du résolveur rapportée par getServers (restaurez les valeurs par défaut dans le vrai code ensuite).",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 1426,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(typeof dns.reverse, typeof dns.resolveTxt);\n```",
+    "options": [
+      "undefined undefined",
+      "object function",
+      "Lève une erreur TXT non pris en charge",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les résolveurs reverse et d'enregistrements typés sont tous deux des fonctions du module.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 1427,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(dns.ALL, dns.ADDRCONFIG, dns.V4MAPPED);\n```",
+    "options": [
+      "256 1024 2048",
+      "0 0 0",
+      "undefined undefined undefined",
+      "Lève une erreur constantes retirées"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ces flags d'options de lookup ont des valeurs numériques stables sur les plateformes prises en charge.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 1428,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { setDefaultResultOrder, getDefaultResultOrder } = require(\"node:dns\");\nsetDefaultResultOrder(\"ipv4first\");\nconsole.log(getDefaultResultOrder());\nsetDefaultResultOrder(\"ipv6first\");\n```",
+    "options": [
+      "ipv6first",
+      "ipv4first",
+      "verbatim",
+      "Lève une erreur setter"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le getter reflète la valeur setDefaultResultOrder la plus récente.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns"
+    ]
+  },
+  {
+    "id": 1429,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(typeof dns.lookup(\"localhost\", () => {}));\n```",
+    "options": [
+      "undefined",
+      "object (GetAddrInfoReqWrap)",
+      "string",
+      "Lève une erreur lookup requiert await"
+    ],
+    "correctIndex": 1,
+    "explanation": "dns.lookup en style callback renvoie immédiatement l'objet de requête async ; les résultats arrivent via son callback.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 1430,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst dns = require(\"node:dns\");\nconsole.log(typeof dns.promises.resolve, typeof dns.promises.reverse);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur reverse promises",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des formes promesse existent pour les lookups resolve générique et reverse.",
+    "docUrl": "https://nodejs.org/api/dns.html",
+    "topics": [
+      "dns",
+      "promises"
+    ]
+  },
+  {
+    "id": 1431,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconsole.log(net.isIPv4(\"256.0.0.1\"), net.isIPv6(\"::1\"));\n```",
+    "options": [
+      "false true",
+      "true true",
+      "false false",
+      "Lève une erreur IP invalide"
+    ],
+    "correctIndex": 0,
+    "explanation": "256 est hors de la plage d'un octet donc la validation IPv4 échoue, tandis que ::1 est un IPv6 valide.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 1432,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconsole.log(typeof net.createServer, typeof net.connect);\n```",
+    "options": [
+      "undefined undefined",
+      "function function",
+      "object object",
+      "Lève une erreur TCP requiert un port"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les usines de connexion serveur et client sont toutes deux des fonctions.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 1433,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconsole.log(net.isIP(\"127.0.0.1\"), net.isIP(\"2001:db8::1\"), net.isIP(\"not-an-ip\"));\n```",
+    "options": [
+      "true true false",
+      "6 4 0",
+      "4 6 0",
+      "0 0 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "isIP renvoie le numéro de famille (4 ou 6) ou 0 pour une entrée invalide.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 1434,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconst s = new net.Socket();\nconsole.log(typeof s.write, typeof s.setNoDelay);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur constructeur Socket privé",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les instances Socket exposent des écritures de flux et des contrôles Nagle.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net",
+      "streams"
+    ]
+  },
+  {
+    "id": 1435,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconst server = net.createServer(() => {});\nconsole.log(typeof server.listen, server.maxConnections === Infinity || typeof server.maxConnections === \"number\");\n```",
+    "options": [
+      "function true",
+      "false false",
+      "undefined true",
+      "Lève une erreur maxConnections"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un Server net a listen, et maxConnections vaut par défaut illimité (Infinity) qui est de type number.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 1436,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconsole.log(net.isIPv4(\"10.0.0.1\"), net.isIPv4(\"::1\"));\n```",
+    "options": [
+      "true true",
+      "true false",
+      "false true",
+      "false false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Seul un IPv4 en notation pointée satisfait isIPv4.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 1437,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconst s = net.connect({ path: \"/nonexistent-quiz.sock\" });\ns.on(\"error\", (e) => console.log(e.code === \"ENOENT\" || e.code === \"ECONNREFUSED\"));\n```",
+    "options": [
+      "Aucune erreur émise",
+      "Lève une erreur synchronement",
+      "true (la connexion au socket manquant échoue)",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Se connecter à un chemin de socket Unix inexistant rapporte une erreur de connexion async.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net",
+      "fs"
+    ]
+  },
+  {
+    "id": 1438,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconsole.log(net.isIP(\"\"), net.isIP(\"1.2.3.4.5\"));\n```",
+    "options": [
+      "4 6",
+      "undefined undefined",
+      "Lève une erreur IP vide",
+      "0 0"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les chaînes vides et pointées excessives ne sont pas des IP valides, renvoyant 0.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 1439,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconst s = new net.Socket();\ns.setTimeout(100);\nconsole.log(typeof s.setEncoding);\ns.destroy();\n```",
+    "options": [
+      "function",
+      "Lève une erreur timeout sur un socket non connecté",
+      "undefined",
+      "object"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les méthodes de configuration du socket existent indépendamment de l'état de connexion.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net",
+      "encoding"
+    ]
+  },
+  {
+    "id": 1440,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst net = require(\"node:net\");\nconsole.log(typeof net.Socket, typeof net.Server);\n```",
+    "options": [
+      "undefined undefined",
+      "function function",
+      "object object",
+      "Lève une erreur classes privées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Socket et Server sont des fonctions constructeurs exposées.",
+    "docUrl": "https://nodejs.org/api/net.html",
+    "topics": [
+      "net"
+    ]
+  },
+  {
+    "id": 1441,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(tls.DEFAULT_MIN_VERSION, tls.DEFAULT_MAX_VERSION);\n```",
+    "options": [
+      "TLSv1 TLSv1.2",
+      "SSLv3 TLSv1.3",
+      "TLSv1.2 TLSv1.3",
+      "undefined undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les valeurs par défaut modernes couvrent TLS 1.2 à 1.3.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls"
+    ]
+  },
+  {
+    "id": 1442,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(typeof tls.connect, typeof tls.createServer);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur TLS requiert des certificats pour importer",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les usines TLS client et serveur sont toutes deux des fonctions.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls"
+    ]
+  },
+  {
+    "id": 1443,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(tls.getCiphers().length > 0);\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur listage des chiffrement"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'OpenSSL lié annonce une liste non vide de suites de chiffrement.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls"
+    ]
+  },
+  {
+    "id": 1444,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(typeof tls.createSecureContext);\n```",
+    "options": [
+      "undefined",
+      "function",
+      "object",
+      "Lève une erreur contexte sécurisé requiert une clé"
+    ],
+    "correctIndex": 1,
+    "explanation": "createSecureContext est une fonction usine ; elle peut être appelée avec des options minimales.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls"
+    ]
+  },
+  {
+    "id": 1445,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(tls.rootCertificates.length > 0);\n```",
+    "options": [
+      "false",
+      "undefined",
+      "true",
+      "Lève une erreur accès au magasin racine"
+    ],
+    "correctIndex": 2,
+    "explanation": "Node livre une liste d'AC racines intégrée pour la vérification par défaut.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "https"
+    ]
+  },
+  {
+    "id": 1446,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(typeof tls.TLSSocket);\n```",
+    "options": [
+      "undefined",
+      "object",
+      "Lève une erreur TLSSocket privé",
+      "function"
+    ],
+    "correctIndex": 3,
+    "explanation": "TLSSocket est exposé comme une fonction constructeur.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "net"
+    ]
+  },
+  {
+    "id": 1447,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URL(\"https://example.com/a/../b\").pathname);\n```",
+    "options": [
+      "/b",
+      "/a/../b",
+      "/",
+      "Lève une erreur segments point dans l'URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'analyse URL résout les segments point par rapport au chemin de base.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "url"
+    ]
+  },
+  {
+    "id": 1448,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconst ctx = tls.createSecureContext();\nconsole.log(typeof ctx.context);\n```",
+    "options": [
+      "undefined",
+      "object",
+      "function",
+      "Lève une erreur contexte vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les contextes sécurisés exposent leur objet de contexte natif.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls"
+    ]
+  },
+  {
+    "id": 1449,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log([\"TLSv1.2\", \"TLSv1.3\"].includes(\"TLSv1.3\"));\n```",
+    "options": [
+      "false",
+      "undefined",
+      "true",
+      "Lève une erreur includes"
+    ],
+    "correctIndex": 2,
+    "explanation": "La liste des protocoles pris en charge inclut TLS 1.3 dans Node/OpenSSL moderne.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls"
+    ]
+  },
+  {
+    "id": 1450,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tls = require(\"node:tls\");\nconsole.log(typeof tls.checkServerIdentity);\n```",
+    "options": [
+      "undefined",
+      "object",
+      "Lève une erreur helpers d'identité privés",
+      "function"
+    ],
+    "correctIndex": 3,
+    "explanation": "checkServerIdentity est le helper exporté de vérification du hostname.",
+    "docUrl": "https://nodejs.org/api/tls.html",
+    "topics": [
+      "tls",
+      "https"
+    ]
+  },
+  {
+    "id": 1451,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst u = new URL(\"https://user:pass@host.test:8443/p?q=1#frag\");\nconsole.log(u.username, u.password, u.port, u.hash);\n```",
+    "options": [
+      "user pass 8443 #frag",
+      "vide vide 443 frag",
+      "user pass \"\" #frag",
+      "Lève une erreur userinfo déprécié"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les composants URL exposent distinctement les identifiants, le port non par défaut et le fragment.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 1452,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst u = new URL(\"https://x.test/a/b?x=1\");\nu.searchParams.append(\"x\", \"2\");\nconsole.log(u.search);\n```",
+    "options": [
+      "?x=1",
+      "?x=1&x=2",
+      "?x=2",
+      "Lève une erreur searchParams en lecture seule"
+    ],
+    "correctIndex": 1,
+    "explanation": "append ajoute une seconde paire, reflétée lors de la sérialisation de u.search.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 1453,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(URL.canParse(\"not a url\"), URL.canParse(\"https://x.test\"));\n```",
+    "options": [
+      "true true",
+      "false true",
+      "Lève une erreur au premier appel",
+      "false false"
+    ],
+    "correctIndex": 1,
+    "explanation": "URL.canParse rapporte false pour une entrée inanalysable au lieu de lever une erreur.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 1454,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nimport { domainToASCII } from \"node:url\";\nconsole.log(domainToASCII(\"münchen.example\"));\n```",
+    "options": [
+      "münchen.example inchangé",
+      "munchen.example (translittéré)",
+      "Lève une erreur domaines non-ASCII",
+      "xn--mnchen-3ya.example"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les étiquettes internationalisées se convertissent en A-labels punycode pour le format filaire DNS.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 1455,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst u = new URL(\"https://x.test/p\");\nu.pathname = \"/new path\";\nconsole.log(u.href);\n```",
+    "options": [
+      "https://x.test/new%20path",
+      "https://x.test/new path (espace brut)",
+      "Lève une erreur setter pathname",
+      "https://x.test/ inchangé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les setters percent-encodent les espaces pour que le href sérialisé reste une URL valide.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url",
+      "encoding"
+    ]
+  },
+  {
+    "id": 1456,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst u = new URL(\"?a=1\", \"https://x.test/base\");\nconsole.log(u.href);\n```",
+    "options": [
+      "https://x.test/?a=1",
+      "https://x.test/base?a=1",
+      "Lève une erreur relatif query-only",
+      "?a=1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une référence query-only fusionne avec le chemin de base.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 1457,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst params = new URLSearchParams(\"a=1&a=2&b=3\");\nparams.sort();\nconsole.log(params.toString());\n```",
+    "options": [
+      "b=3&a=1&a=2",
+      "a=2&a=1&b=3",
+      "a=1&a=2&b=3",
+      "Lève une erreur sort sur params"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clés étaient déjà triées ; sort stabilise l'ordre des noms sans changer les valeurs.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url",
+      "querystring"
+    ]
+  },
+  {
+    "id": 1458,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nimport { pathToFileURL, fileURLToPath } from \"node:url\";\nconst u = pathToFileURL(\"/tmp/a b.txt\");\nconsole.log(u.href.includes(\"%20\"), fileURLToPath(u).includes(\" \"));\n```",
+    "options": [
+      "false false",
+      "true false",
+      "Lève une erreur espace dans le chemin",
+      "true true"
+    ],
+    "correctIndex": 3,
+    "explanation": "pathToFileURL percent-encode les espaces, et fileURLToPath décode vers le chemin avec espace.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url",
+      "path"
+    ]
+  },
+  {
+    "id": 1459,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst u = new URL(\"https://x.test/#section\");\nconsole.log(u.hash, u.pathname);\n```",
+    "options": [
+      "#section /",
+      "section /",
+      "#section",
+      "Lève une erreur accès au fragment"
+    ],
+    "correctIndex": 0,
+    "explanation": "hash inclut le # initial, pathname est la barre racine.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 1460,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst u = new URL(\"https://x.test/p\", \"https://ignored.test/base\");\nconsole.log(u.origin);\n```",
+    "options": [
+      "https://ignored.test",
+      "https://x.test",
+      "Lève une erreur absolu avec base",
+      "x.test"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les URL absolues ignorent entièrement la base.",
+    "docUrl": "https://nodejs.org/api/url.html",
+    "topics": [
+      "url"
+    ]
+  },
+  {
+    "id": 1461,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(JSON.stringify(qs.parse(\"flag&x=1\")));\n```",
+    "options": [
+      "{\"flag\":\"1\"}",
+      "{\"x\":\"1\"}",
+      "{\"flag\":\"\",\"x\":\"1\"}",
+      "Lève une erreur = manquant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une clé nue s'analyse avec une valeur chaîne vide.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 1462,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(qs.unescape(\"a%20b+c\"));\n```",
+    "options": [
+      "a b c",
+      "a%20b+c inchangé",
+      "Lève une erreur escape",
+      "a b+c"
+    ],
+    "correctIndex": 3,
+    "explanation": "unescape décode %20 en espace mais laisse un plus littéral tel quel (contrairement au décodage de formulaire).",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "encoding"
+    ]
+  },
+  {
+    "id": 1463,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(qs.stringify({ q: \"a b\", tag: [\"x\", \"y\"] }));\n```",
+    "options": [
+      "q=a%20b&tag=x&tag=y",
+      "q=a+b&tag=x&tag=y",
+      "q=a b&tag=x,y",
+      "Lève une erreur tableaux dans stringify"
+    ],
+    "correctIndex": 0,
+    "explanation": "querystring encode les espaces en %20 et étend les tableaux en clés répétées.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 1464,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(qs.parse(\"a=1;b=2\", \";\", \"=\").b);\n```",
+    "options": [
+      "undefined",
+      "2",
+      "1;b=2",
+      "Lève une erreur séparateurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des séparateurs personnalisés analysent des paires délimitées par point-virgule.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 1465,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconst parsed = qs.parse(\"a=1&a=2&a=3\", null, null, { maxKeys: 1 });\nconsole.log(Object.keys(parsed).length);\n```",
+    "options": [
+      "3",
+      "0",
+      "1",
+      "Lève une erreur maxKeys"
+    ],
+    "correctIndex": 2,
+    "explanation": "maxKeys plafonne les clés distinctes retenues lors de l'analyse.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "security"
+    ]
+  },
+  {
+    "id": 1466,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(qs.escape(\"a+b\"));\n```",
+    "options": [
+      "a+b",
+      "a b",
+      "Lève une erreur escape plus",
+      "a%2Bb"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le plus est percent-encodé par querystring.escape (orienté RFC 3986).",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "encoding"
+    ]
+  },
+  {
+    "id": 1467,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(qs.stringify({ n: 42, ok: true }));\n```",
+    "options": [
+      "n=42&ok=true",
+      "Lève une erreur valeurs non-chaînes",
+      "n=&ok=",
+      "Chaîne vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les nombres et booléens sont convertis en leurs formes chaînes.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 1468,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(qs.parse(\"?a=1\").a);\n```",
+    "options": [
+      "1",
+      "undefined (? devient partie de la clé)",
+      "Lève une erreur ? initial ",
+      "null"
+    ],
+    "correctIndex": 1,
+    "explanation": "querystring.parse ne retire pas un ? initial ; la clé devient \"?a\".",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "url"
+    ]
+  },
+  {
+    "id": 1469,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URLSearchParams(\"q=a+b\").get(\"q\"));\n```",
+    "options": [
+      "a+b",
+      "undefined",
+      "a b",
+      "Lève une erreur décodage +"
+    ],
+    "correctIndex": 2,
+    "explanation": "URLSearchParams suit l'encodage de formulaire où + se décode en espace.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring",
+      "url"
+    ]
+  },
+  {
+    "id": 1470,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconsole.log(JSON.stringify(qs.parse(\"a=1&a=2&b=\")));\n```",
+    "options": [
+      "{\"a\":\"1\",\"b\":\"\"}",
+      "{\"a\":[\"1\",\"2\"]}",
+      "Lève une erreur valeur vide",
+      "{\"a\":[\"1\",\"2\"],\"b\":\"\"}"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les clés répétées deviennent des tableaux, et un = final donne une chaîne vide.",
+    "docUrl": "https://nodejs.org/api/querystring.html",
+    "topics": [
+      "querystring"
+    ]
+  },
+  {
+    "id": 1471,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst crypto = require(\"node:crypto\");\nconst key = crypto.randomBytes(16);\nconsole.log(key.length, typeof crypto.randomUUID);\n```",
+    "options": [
+      "16 function",
+      "32 function",
+      "undefined function",
+      "Lève une erreur randomBytes synchrone manquant"
+    ],
+    "correctIndex": 0,
+    "explanation": "randomBytes(16) renvoie un Buffer de 16 octets et randomUUID est une fonction.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "crypto"
+    ]
+  },
+  {
+    "id": 1472,
+    "type": "practical",
+    "question": "Qu'affiche ceci (recherche de code de statut) ?\n\n```\nconsole.log(require(\"node:http\").STATUS_CODES[101]);\n```",
+    "options": [
+      "Upgrade Required",
+      "Switching Protocols",
+      "OK",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "101 est le statut Switching Protocols utilisé par les upgrades WebSocket.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "http"
+    ]
+  },
+  {
+    "id": 1473,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst u = new URL(\"wss://chat.example.test:9000/room\");\nconsole.log(u.protocol, u.port);\n```",
+    "options": [
+      "ws: 80",
+      "https: 9000",
+      "wss: 9000",
+      "Lève une erreur port wss"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le schéma WebSocket sécurisé et le port explicite s'analysent comme montré.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "url"
+    ]
+  },
+  {
+    "id": 1474,
+    "type": "practical",
+    "question": "Qu'affiche ceci si un WebSocket global refuse une mauvaise URL ici (aucun serveur) ? Ce fragment construit uniquement les types d'objets :\n\n```\nconsole.log(typeof WebSocket);\n```",
+    "options": [
+      "undefined dans Node 20",
+      "object",
+      "Lève ReferenceError dans les modules",
+      "function dans Node moderne (client WebSocket global)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Node moderne expose un constructeur client WebSocket global compatible avec les navigateurs.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 1475,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst headers = { upgrade: \"websocket\", \"sec-websocket-key\": \"dGhlIHNhbXBsZSBub25jZQ==\" };\nconsole.log(headers.upgrade === \"websocket\", headers[\"sec-websocket-key\"].length > 0);\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "Lève une erreur noms d'en-têtes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le jeton upgrade et une clé client non vide caractérisent une requête de handshake.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "http"
+    ]
+  },
+  {
+    "id": 1476,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst crypto = require(\"node:crypto\");\nconst accept = crypto.createHash(\"sha1\").update(\"x3JJHMbDL1EzLkh9GBhXDw==\" + \"258EAFA5-E914-47DA-95CA-C5AB0DC85B11\").digest(\"base64\");\nconsole.log(accept);\n```",
+    "options": [
+      "dGVzdA==",
+      "HSmrc0sMlYUkAGmm5OPpG2HaGWk=",
+      "Lève une erreur hash update",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le SHA-1 de cette clé client plus le GUID du protocole, encodé en base64, donne la valeur accept documentée pour ce nonce.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "crypto"
+    ]
+  },
+  {
+    "id": 1477,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URL(\"ws://example.com\").protocol);\n```",
+    "options": [
+      "wss:",
+      "http:",
+      "ws:",
+      "Lève une erreur schéma ws dans l'URL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les URL WebSocket simples utilisent le schéma ws.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "url"
+    ]
+  },
+  {
+    "id": 1478,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst codes = { 1000: \"normal\", 1001: \"going away\" };\nconsole.log(codes[1000], codes[1001]);\n```",
+    "options": [
+      "undefined undefined",
+      "1000 1001",
+      "Lève une erreur clés numériques",
+      "normal going away"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les codes de fermeture bien connus correspondent à leurs significations comme montré.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 1479,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log([\"ws\", \"wss\"].includes(new URL(\"wss://x.test\").protocol.slice(0, -1)));\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur slice sur protocol"
+    ],
+    "correctIndex": 0,
+    "explanation": "Retirer les deux-points laisse wss, qui est dans l'ensemble des schémas sécurisé/simple.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "url"
+    ]
+  },
+  {
+    "id": 1480,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst wsUrl = \"wss://chat.test/room?user=sam\";\nconst u = new URL(wsUrl);\nconsole.log(u.searchParams.get(\"user\"));\n```",
+    "options": [
+      "undefined",
+      "sam",
+      "chat.test",
+      "Lève une erreur query sur ws"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les paramètres de requête s'analysent de la même façon sur les URL WebSocket.",
+    "docUrl": "https://nodejs.org/learn/getting-started/websocket",
+    "topics": [
+      "websockets",
+      "url"
+    ]
+  },
+  {
+    "id": 1481,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst crypto = require(\"node:crypto\");\nconsole.log(crypto.randomInt(5, 6));\n```",
+    "options": [
+      "Aléatoire 5 ou 6",
+      "Lève une erreur min doit être inférieur au max exclusif",
+      "Toujours 5",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "randomInt(min, max) exclut max, donc [5,6) donne uniquement 5.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 1482,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { createHash } = require(\"node:crypto\");\nconsole.log(createHash(\"sha256\").update(\"abc\").digest(\"base64\").length);\n```",
+    "options": [
+      "32",
+      "64",
+      "88",
+      "44"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un digest de 32 octets s'encode en base64 sur 44 caractères, remplissage inclus.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 1483,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { timingSafeEqual } = require(\"node:crypto\");\nconsole.log(timingSafeEqual(Buffer.from(\"same\"), Buffer.from(\"same\")));\n```",
+    "options": [
+      "true",
+      "false",
+      "Lève une erreur buffers égaux interdits",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des buffers identiques de même longueur se comparent true en temps constant.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto",
+      "security"
+    ]
+  },
+  {
+    "id": 1484,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { scryptSync, randomBytes } = require(\"node:crypto\");\nconst salt = randomBytes(16);\nconst hash = scryptSync(\"password\", salt, 32);\nconsole.log(hash.length, salt.length);\n```",
+    "options": [
+      "64 16",
+      "32 16",
+      "16 32",
+      "Lève une erreur scryptSync"
+    ],
+    "correctIndex": 1,
+    "explanation": "La longueur de sortie de scryptSync est la longueur de clé demandée (32), le sel est les 16 octets aléatoires fournis.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto",
+      "security"
+    ]
+  },
+  {
+    "id": 1485,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst crypto = require(\"node:crypto\");\nconsole.log(crypto.randomUUID().split(\"-\").length);\n```",
+    "options": [
+      "4",
+      "36",
+      "5",
+      "Lève une erreur randomUUID"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une chaîne UUID a cinq groupes séparés par des tirets (8-4-4-4-12 chiffres hex).",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 1486,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { createHmac } = require(\"node:crypto\");\nconst a = createHmac(\"sha256\", \"key\").update(\"msg\").digest(\"hex\");\nconst b = createHmac(\"sha256\", \"key\").update(\"msg\").digest(\"hex\");\nconsole.log(a === b);\n```",
+    "options": [
+      "false (aléatoire à chaque fois)",
+      "Lève une erreur digest deux fois",
+      "undefined",
+      "true (déterministe pour même clé/données)"
+    ],
+    "correctIndex": 3,
+    "explanation": "HMAC est déterministe : même clé et même message produisent le même MAC.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 1487,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { getHashes } = require(\"node:crypto\");\nconsole.log(getHashes().includes(\"sha256\"));\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur getHashes"
+    ],
+    "correctIndex": 0,
+    "explanation": "sha256 est universellement disponible dans la liste de hachages de l'OpenSSL lié.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 1488,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst crypto = require(\"node:crypto\");\nconst ecdh = crypto.createECDH(\"prime256v1\");\nconsole.log(ecdh.getPublicKey().length > 0);\n```",
+    "options": [
+      "false",
+      "true",
+      "Lève une erreur courbe ECDH non prise en charge",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Après génération de clé à la demande via getPublicKey, un tampon de clé publique non vide existe pour P-256.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 1489,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { createCipheriv, decipheriv } = require(\"node:crypto\");\nconsole.log(typeof createCipheriv, typeof decipheriv);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "function function",
+      "Lève une erreur API de chiffrement dépréciées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les deux usines modernes de chiffrement à clé/IV explicites sont des fonctions.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 1490,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { createSign, createVerify } = require(\"node:crypto\");\nconsole.log(typeof createSign, typeof createVerify);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur sign requiert d'abord une clé",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fonctions usines de signature et de vérification sont exposées pour les flux asymétriques.",
+    "docUrl": "https://nodejs.org/api/crypto.html",
+    "topics": [
+      "crypto"
+    ]
+  },
+  {
+    "id": 1491,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.from(\"hello\", \"utf8\").toString(\"base64url\"));\n```",
+    "options": [
+      "aGVsbG8",
+      "aGVsbG8=",
+      "aGVsbG8%3D",
+      "Lève une erreur base64url"
+    ],
+    "correctIndex": 0,
+    "explanation": "Base64url omet le remplissage, donc hello sur 5 octets s'encode sans = final.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1492,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst d = new TextDecoder(\"utf-8\", { fatal: true });\ntry { d.decode(new Uint8Array([0xff])); } catch (e) { console.log(e.constructor.name); }\n```",
+    "options": [
+      "Aucune erreur, caractère de remplacement",
+      "TypeError",
+      "SyntaxError",
+      "RangeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un décodage fatal lève une TypeError sur des octets invalides au lieu de substituer U+FFFD.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding"
+    ]
+  },
+  {
+    "id": 1493,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst d = new TextDecoder();\nconsole.log(d.decode(new Uint8Array([0xc3])), d.decode(new Uint8Array([0xa9])));\n```",
+    "options": [
+      "é é",
+      "Lève une erreur séquence incomplète",
+      "Un caractère de remplacement à chaque appel sans mode stream",
+      "Chaînes vides"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sans { stream: true }, chaque appel est indépendant, donc des octets de continuation/de tête solitaires deviennent des caractères de remplacement.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "streams"
+    ]
+  },
+  {
+    "id": 1494,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"e\\u0301\".normalize(\"NFC\").length);\n```",
+    "options": [
+      "2",
+      "0",
+      "Lève une erreur normalize non pris en charge",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFC compose e plus l'accent aigu combinant en le point de code unique é.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding"
+    ]
+  },
+  {
+    "id": 1495,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.from(\"é\", \"latin1\").toString(\"hex\"));\n```",
+    "options": [
+      "e9",
+      "c3a9 (octets utf8)",
+      "Lève une erreur encodage latin1",
+      "00e9"
+    ],
+    "correctIndex": 0,
+    "explanation": "Latin1 encode U+00E9 comme l'octet unique e9.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1496,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst bytes = new TextEncoder().encode(\"héllo\");\nconsole.log(bytes.length);\n```",
+    "options": [
+      "5",
+      "6",
+      "10",
+      "Lève une erreur TextEncoder manquant"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'encodage UTF-8 de é prend deux octets, six au total.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding"
+    ]
+  },
+  {
+    "id": 1497,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.from([0xef, 0xbb, 0xbf, 0x61]).toString(\"utf8\").length);\n```",
+    "options": [
+      "2 (BOM conservé comme U+FEFF plus a)",
+      "1 (BOM retiré)",
+      "0",
+      "Lève une erreur octets BOM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le décodage utf8 de Buffer conserve U+FEFF, donnant une longueur de 2 ; TextDecoder retirerait le BOM à la place.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1498,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.byteLength(\"😀\", \"utf8\"));\n```",
+    "options": [
+      "2 (unités UTF-16)",
+      "1",
+      "Lève une erreur caractères astraux",
+      "4 (octets UTF-8)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les points de code astraux s'encodent en quatre octets UTF-8 (et deux unités de code UTF-16).",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding"
+    ]
+  },
+  {
+    "id": 1499,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst d = new TextDecoder();\nconst first = d.decode(new Uint8Array([0xc3]), { stream: true });\nconst second = d.decode(new Uint8Array([0xa9]), { stream: true });\nconsole.log(first.length, second);\n```",
+    "options": [
+      "0 é",
+      "1 é retenu puis complété",
+      "Remplacement puis é",
+      "Lève une erreur réutilisation du décodage stream"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le mode stream retient l'octet de tête incomplet (première longueur 0) et complète é au morceau suivant.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "streams"
+    ]
+  },
+  {
+    "id": 1500,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Buffer.from(\"hi\").toString(\"hex\"));\n```",
+    "options": [
+      "aGk=",
+      "6869",
+      "104105",
+      "Lève une erreur encodage hex"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaque octet ASCII se rend en deux chiffres hex : h=68, i=69.",
+    "docUrl": "https://developer.mozilla.org/fr/docs/Glossary/Character_encoding",
+    "topics": [
+      "encoding",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1501,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\ntry { assert.partialDeepStrictEqual({ a: 1, b: 2 }, { a: 1 }); console.log(\"pass\"); } catch (e) { console.log(e.code); }\n```",
+    "options": [
+      "Lève ERR_ASSERTION (l'API partielle diffère)",
+      "undefined uniquement",
+      "pass (seules les propriétés attendues listées sont comparées)",
+      "SyntaxError partialDeepStrictEqual manquant"
+    ],
+    "correctIndex": 2,
+    "explanation": "partialDeepStrictEqual ne vérifie que les propriétés présentes dans le sous-ensemble attendu.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 1502,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.ifError(null);\nconsole.log(\"no error\");\n```",
+    "options": [
+      "Lève une erreur",
+      "undefined",
+      "AssertionError uniquement affichée",
+      "no error"
+    ],
+    "correctIndex": 3,
+    "explanation": "ifError passe pour des valeurs d'erreur falsy comme null.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 1503,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\ntry { assert.ifError(new Error(\"bad\")); } catch (e) { console.log(e.code, e instanceof assert.AssertionError); }\n```",
+    "options": [
+      "ERR_ASSERTION true",
+      "Aucun throw",
+      "SyntaxError false",
+      "undefined false"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une erreur truthy fait échouer ifError avec une AssertionError.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1504,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.doesNotThrow(() => 42);\nconsole.log(\"ok differ\");\n```",
+    "options": [
+      "Lève une erreur",
+      "ok differ",
+      "undefined",
+      "42 affiché par assert"
+    ],
+    "correctIndex": 1,
+    "explanation": "doesNotThrow passe lorsque le callback renvoie normalement.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 1505,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.strictEqual(NaN, NaN);\ntry { assert.strictEqual(-0, 0); console.log(\"zero passed\"); } catch (e) { console.log(\"minuszero differs\"); }\n```",
+    "options": [
+      "zero passed",
+      "Lève une erreur sur NaN d'abord",
+      "minuszero differs",
+      "Seule la première assertion s'exécute"
+    ],
+    "correctIndex": 2,
+    "explanation": "strictEqual suit la sémantique Object.is : NaN est égal à NaN, mais -0 et 0 sont distincts, donc la seconde assertion est interceptée.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1506,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\ntry { assert.strictEqual(1, \"1\", \"numbers only\"); } catch (e) { console.log(e.message); }\n```",
+    "options": [
+      "Texte généré 1 == \"1\"",
+      "undefined",
+      "Aucun throw égalité lâche",
+      "numbers only"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le message personnalisé devient le message de l'AssertionError en mode strict.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 1507,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\ntry { assert.throws(() => { throw new TypeError(\"nope\"); }, /nope/); console.log(\"matched\"); } catch (e) { console.log(\"failed\"); }\n```",
+    "options": [
+      "matched",
+      "failed",
+      "TypeError propagée",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un matcher regex passe lorsqu'il correspond au message de l'erreur levée.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1508,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\ntry { assert.match(\"abc\", /z/); } catch (e) { console.log(e.operator); }\n```",
+    "options": [
+      "==",
+      "match",
+      "throws",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le champ operator de l'AssertionError nomme l'assertion en échec, ici match.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 1509,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\n(async () => { await assert.rejects(Promise.reject(new RangeError(\"out\")), RangeError); console.log(\"rejected ok\"); })();\n```",
+    "options": [
+      "Rejet non géré",
+      "Lève une erreur synchronement",
+      "rejected ok",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "assert.rejects passe lorsque la promesse attendue rejette avec une classe d'erreur correspondante.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert",
+      "promises"
+    ]
+  },
+  {
+    "id": 1510,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\ntry { assert.deepStrictEqual([1, [2]], [1, [2]]); console.log(\"deep ok\"); } catch (e) { console.log(e.code); }\n```",
+    "options": [
+      "ERR_ASSERTION",
+      "undefined",
+      "Lève une erreur deepStrictEqual manquant",
+      "deep ok"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des tableaux imbriqués structurellement égaux passent deepStrictEqual.",
+    "docUrl": "https://nodejs.org/api/assert.html",
+    "topics": [
+      "assert"
+    ]
+  },
+  {
+    "id": 1511,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.arch().length > 0, os.platform().length > 0);\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les chaînes d'architecture et de plateforme sont toutes deux non vides sur tout hôte.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 1512,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(Array.isArray(os.loadavg()), os.loadavg().length);\n```",
+    "options": [
+      "false 0",
+      "true 3 sur POSIX, true 0 sur Windows",
+      "true 3 partout",
+      "Lève une erreur loadavg sur Windows"
+    ],
+    "correctIndex": 1,
+    "explanation": "loadavg renvoie trois nombres sur POSIX et un tableau vide sur Windows.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 1513,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(typeof os.hostname(), os.hostname().length >= 0);\n```",
+    "options": [
+      "number true",
+      "undefined false",
+      "string true",
+      "Lève une erreur hostname"
+    ],
+    "correctIndex": 2,
+    "explanation": "hostname() renvoie une chaîne (possiblement vide dans des environnements exotiques), donc le test de longueur passe.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 1514,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.EOL.length >= 1, typeof os.EOL);\n```",
+    "options": [
+      "false number",
+      "true object",
+      "undefined undefined",
+      "true string"
+    ],
+    "correctIndex": 3,
+    "explanation": "EOL est la chaîne de fin de ligne de la plateforme (\\n ou \\r\\n).",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 1515,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconst info = os.userInfo();\nconsole.log(typeof info.username, typeof info.homedir);\n```",
+    "options": [
+      "string string",
+      "undefined undefined",
+      "number number",
+      "Lève une erreur userInfo sur Windows"
+    ],
+    "correctIndex": 0,
+    "explanation": "userInfo fournit toujours des chaînes username et homedir pour l'utilisateur courant.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 1516,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.cpus().length === os.availableParallelism() || os.cpus().length > 0);\n```",
+    "options": [
+      "false (jamais égaux)",
+      "true (au moins la seconde clause tient)",
+      "Lève une erreur comparaison de comptes",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "availableParallelism peut différer sous quotas, mais cpus() est non vide donc la disjonction est true.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os",
+      "performance"
+    ]
+  },
+  {
+    "id": 1517,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.devNull.includes(\"dev\") || os.devNull.includes(\"NUL\"));\n```",
+    "options": [
+      "false",
+      "Lève une erreur accès devNull",
+      "true (/dev/null ou NUL)",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le chemin du périphérique null est /dev/null sur POSIX et NUL sur Windows.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os",
+      "fs"
+    ]
+  },
+  {
+    "id": 1518,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(typeof os.release(), os.release().length > 0);\n```",
+    "options": [
+      "number false",
+      "object true",
+      "undefined false",
+      "string true"
+    ],
+    "correctIndex": 3,
+    "explanation": "release renvoie la chaîne de version du noyau non vide.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 1519,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.uptime() >= 0, typeof os.uptime());\n```",
+    "options": [
+      "true number",
+      "false string",
+      "true string",
+      "Lève une erreur uptime"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'uptime système est un nombre non négatif de secondes.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 1520,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst os = require(\"node:os\");\nconsole.log(os.totalmem() > 0, os.freemem() >= 0);\n```",
+    "options": [
+      "false false",
+      "true true",
+      "true false",
+      "undefined undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "La mémoire totale est positive et les lectures de mémoire libre sont non négatives.",
+    "docUrl": "https://nodejs.org/api/os.html",
+    "topics": [
+      "os"
+    ]
+  },
+  {
+    "id": 1521,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false });\nconst lines = [];\nrl.on(\"line\", (l) => lines.push(l));\ninput.end(\"one\\ntwo\\n\");\nrl.on(\"close\", () => console.log(lines.join(\",\")));\n```",
+    "options": [
+      "one",
+      "Vide",
+      "one,two",
+      "Lève une erreur timing de close"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les deux lignes complètes sont émises avant close, jointes en one,two.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 1522,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false });\nrl.setPrompt(\"Name: \");\nconsole.log(rl.getPrompt());\nrl.close();\n```",
+    "options": [
+      "> ",
+      "undefined",
+      "Lève une erreur getPrompt manquant",
+      "Name: "
+    ],
+    "correctIndex": 3,
+    "explanation": "setPrompt change la chaîne d'invite renvoyée par getPrompt().",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 1523,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst readline = require(\"node:readline\");\nconsole.log(typeof readline.createInterface, typeof readline.Interface);\n```",
+    "options": [
+      "function function",
+      "undefined undefined",
+      "object object",
+      "Lève une erreur Interface privé"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'usine et la classe Interface sont toutes deux des fonctions.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 1524,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false });\n(async () => { const seen = []; for await (const line of rl) seen.push(line); console.log(seen.join(\"-\")); })();\ninput.end(\"a\\nb\\n\");\n```",
+    "options": [
+      "Itération vide",
+      "a-b",
+      "ab",
+      "Lève une erreur itérateur async"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les interfaces itèrent async les lignes dans l'ordre jusqu'à la fermeture de l'entrée.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1525,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false });\nrl.pause();\nconsole.log(input.isPaused());\nrl.resume();\nrl.close();\n```",
+    "options": [
+      "false",
+      "undefined",
+      "true",
+      "Lève une erreur pause sur l'interface"
+    ],
+    "correctIndex": 2,
+    "explanation": "pause() met le flux d'entrée sous-jacent en pause, rapporté par input.isPaused() jusqu'à resume().",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "streams"
+    ]
+  },
+  {
+    "id": 1526,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false, crlfDelay: Infinity });\nlet count = 0;\nrl.on(\"line\", () => count++);\ninput.end(\"a\\r\\nb\\r\\n\");\nrl.on(\"close\", () => console.log(count));\n```",
+    "options": [
+      "1 (CRLF séparé)",
+      "0",
+      "Lève une erreur option crlfDelay",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les terminateurs CRLF sont traités comme des sauts de ligne uniques, donnant deux lignes.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 1527,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst out = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, output: out, terminal: false });\nrl.question(\"Pick: \", (ans) => console.log(ans));\ninput.write(\"blue\\n\");\n```",
+    "options": [
+      "blue",
+      "undefined jamais répondu",
+      "Pick: blue affiché uniquement sur out",
+      "Lève une erreur question requiert un TTY"
+    ],
+    "correctIndex": 0,
+    "explanation": "question() consomme la ligne suivante et invoque son callback avec le texte de la réponse.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 1528,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require(\"node:readline/promises\").createInterface);\n```",
+    "options": [
+      "undefined",
+      "function",
+      "object",
+      "Lève une erreur readline/promises manquant"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le sous-module promises expose une usine createInterface basée sur les promesses.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline",
+      "promises"
+    ]
+  },
+  {
+    "id": 1529,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false });\nrl.on(\"line\", (l) => console.log(l.length));\ninput.end(\"abcd\\nxy\\n\");\nsetImmediate(() => rl.close());\n```",
+    "options": [
+      "6 uniquement",
+      "1 et 1",
+      "4 et 2",
+      "Rien"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les événements line portent chaque ligne sans son terminateur, donc les longueurs sont 4 puis 2.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 1530,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { PassThrough } = require(\"node:stream\");\nconst input = new PassThrough();\nconst rl = require(\"node:readline\").createInterface({ input, terminal: false });\nconsole.log(typeof rl.question, typeof rl.prompt);\nrl.close();\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur méthodes manquantes",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les instances d'Interface exposent les méthodes question et prompt.",
+    "docUrl": "https://nodejs.org/api/readline.html",
+    "topics": [
+      "readline"
+    ]
+  },
+  {
+    "id": 1531,
+    "type": "practical",
+    "question": "Qu'affiche ceci dans une exécution de test non-TTY ?\n\n```\nconst tty = require(\"node:tty\");\nconsole.log(tty.isatty(1), process.stdout.isTTY);\n```",
+    "options": [
+      "false undefined/false lorsqu'il est pipé",
+      "true true toujours",
+      "Lève une erreur isatty fd 1",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lorsqu'il est pipé, stdout n'est pas un TTY, donc isatty(1) vaut false et isTTY est falsy.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 1532,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tty = require(\"node:tty\");\nconsole.log(typeof tty.ReadStream, typeof tty.WriteStream);\n```",
+    "options": [
+      "undefined undefined",
+      "function function",
+      "object object",
+      "Lève une erreur classes tty"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le module tty exporte les constructeurs ReadStream et WriteStream.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 1533,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.stdin.isTTY === undefined || typeof process.stdin.isTTY === \"boolean\");\n```",
+    "options": [
+      "false lève toujours une erreur",
+      "undefined",
+      "true",
+      "Lève une erreur lecture des flags stdin"
+    ],
+    "correctIndex": 2,
+    "explanation": "isTTY est soit un booléen lorsqu'il est attaché à un terminal, soit undefined pour les pipes, satisfaisant la disjonction.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "process"
+    ]
+  },
+  {
+    "id": 1534,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tty = require(\"node:tty\");\nconsole.log(tty.isatty(\"not-a-number\"));\n```",
+    "options": [
+      "true",
+      "Lève TypeError fd requis",
+      "undefined",
+      "false"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les entrées non descripteurs rapportent simplement false au lieu de lever une erreur.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 1535,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof process.stdout.getColorDepth);\n```",
+    "options": [
+      "function",
+      "undefined sur les pipes toujours",
+      "object",
+      "Lève une erreur getColorDepth sur stdout"
+    ],
+    "correctIndex": 0,
+    "explanation": "WriteStream (y compris process.stdout) expose getColorDepth comme une méthode.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "console"
+    ]
+  },
+  {
+    "id": 1536,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tty = require(\"node:tty\");\nconst { Readable } = require(\"node:stream\");\nconst r = new Readable({ read() {} });\nconsole.log(tty.isatty(r.fd));\n```",
+    "options": [
+      "true",
+      "false",
+      "Lève une erreur fd manquant",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un Readable synthétique n'a pas de fd TTY, donc isatty rapporte false.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "streams"
+    ]
+  },
+  {
+    "id": 1537,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof process.stdout.columns);\n```",
+    "options": [
+      "number toujours",
+      "string",
+      "number sur TTY, undefined lorsqu'il est pipé",
+      "Lève une erreur accès columns"
+    ],
+    "correctIndex": 2,
+    "explanation": "columns n'existe que pour un stdout lié à un terminal ; une sortie pipée le laisse undefined.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "console"
+    ]
+  },
+  {
+    "id": 1538,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst tty = require(\"node:tty\");\nconsole.log(tty.isatty(-1), tty.isatty(99999));\n```",
+    "options": [
+      "true true",
+      "Lève une erreur fd invalide",
+      "undefined undefined",
+      "false false"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les descripteurs invalides rapportent false.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 1539,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require(\"node:tty\").ReadStream.prototype.setRawMode);\n```",
+    "options": [
+      "function",
+      "undefined",
+      "object",
+      "Lève une erreur accès au prototype"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le prototype de ReadStream fournit setRawMode pour le contrôle du mode terminal.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty",
+      "readline"
+    ]
+  },
+  {
+    "id": 1540,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.stdout.isTTY ? \"tty\" : \"notty\");\n```",
+    "options": [
+      "tty toujours dans Node",
+      "Dépend du rattachement : tty lorsqu'un terminal, notty lorsqu'il est pipé",
+      "Lève une erreur isTTY",
+      "Chaîne vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "isTTY reflète le rattachement réel de stdout à l'exécution.",
+    "docUrl": "https://nodejs.org/api/tty.html",
+    "topics": [
+      "tty"
+    ]
+  },
+  {
+    "id": 1541,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cp = require(\"node:child_process\");\nconst r = cp.spawnSync(process.execPath, [\"-p\", \"6*7\"], { encoding: \"utf8\" });\nconsole.log(r.stdout.trim(), r.status);\n```",
+    "options": [
+      "6*7 null",
+      "Vide 1",
+      "42 0",
+      "Lève une erreur spawnSync"
+    ],
+    "correctIndex": 2,
+    "explanation": "spawnSync exécute node -p 6*7, capturant stdout \"42\" et un statut de réussite 0.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process"
+    ]
+  },
+  {
+    "id": 1542,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { execFileSync } = require(\"node:child_process\");\nconst out = execFileSync(process.execPath, [\"-e\", \"process.stdout.write(process.argv[1])\", \"hello-arg\"], { encoding: \"utf8\" });\nconsole.log(out);\n```",
+    "options": [
+      "Chaîne vide",
+      "node",
+      "Texte du script -e",
+      "hello-arg"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pour les fichiers node, argv[1] après le script -e est le premier argument supplémentaire passé après le corps du script.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "process"
+    ]
+  },
+  {
+    "id": 1543,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cp = require(\"node:child_process\");\nconst child = cp.spawn(process.execPath, [\"-p\", \"1\"], { stdio: \"pipe\" });\nconsole.log(typeof child.kill, typeof child.pid);\nchild.kill();\n```",
+    "options": [
+      "function number",
+      "undefined undefined",
+      "object string",
+      "Lève une erreur kill avant la sortie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les enfants spawnés exposent kill() et un pid numérique immédiatement.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "process"
+    ]
+  },
+  {
+    "id": 1544,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { spawnSync } = require(\"node:child_process\");\nconst r = spawnSync(process.execPath, [\"-e\", \"process.exit(3)\"], { encoding: \"utf8\" });\nconsole.log(r.status);\n```",
+    "options": [
+      "0",
+      "3",
+      "null",
+      "undefined signal uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'enfant sort avec le code 3, rapporté sur le statut du résultat synchrone.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process"
+    ]
+  },
+  {
+    "id": 1545,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cp = require(\"node:child_process\");\nconsole.log(typeof cp.exec, typeof cp.execFile, typeof cp.fork);\n```",
+    "options": [
+      "undefined undefined undefined",
+      "object object object",
+      "function function function",
+      "Lève une erreur fork requiert cluster"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les trois usines child_process sont des fonctions.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process"
+    ]
+  },
+  {
+    "id": 1546,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { execSync } = require(\"node:child_process\");\nconst out = execSync(process.execPath + \" -p \\\"2+2\\\"\", { encoding: \"utf8\" });\nconsole.log(out.trim());\n```",
+    "options": [
+      "2+2 littéral",
+      "Vide (guillemets shell)",
+      "Lève une erreur shell execSync",
+      "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "execSync passe par un shell, évaluant node -p 2+2 vers stdout 4.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process"
+    ]
+  },
+  {
+    "id": 1547,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cp = require(\"node:child_process\");\nconst child = cp.spawn(process.execPath, [\"-e\", \"setTimeout(()=>{}, 1000)\"], { detached: true });\nconsole.log(typeof child.unref);\nchild.unref();\n```",
+    "options": [
+      "function",
+      "undefined",
+      "Lève une erreur unref sur detached",
+      "object uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les handles ChildProcess exposent unref() pour que les parents n'aient pas à attendre les enfants detached.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1548,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cp = require(\"node:child_process\");\nconst r = cp.spawnSync(\"node\", [\"-p\", \"process.version.startsWith('v')\"], { encoding: \"utf8\" });\nconsole.log(r.stdout.trim());\n```",
+    "options": [
+      "false",
+      "true",
+      "Vide sur les systèmes sans node dans PATH",
+      "Lève une erreur shell spawnSync"
+    ],
+    "correctIndex": 1,
+    "explanation": "Résoudre node via PATH et afficher le booléen donne true.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "process"
+    ]
+  },
+  {
+    "id": 1549,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { fork } = require(\"node:child_process\");\nconsole.log(typeof fork);\n```",
+    "options": [
+      "undefined",
+      "object",
+      "function",
+      "Lève une erreur fork requiert un fichier script"
+    ],
+    "correctIndex": 2,
+    "explanation": "fork est une fonction ; l'appeler requiert un argument de chemin de module.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "cluster"
+    ]
+  },
+  {
+    "id": 1550,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cp = require(\"node:child_process\");\ntry { cp.execFileSync(\"/definitely/not-a-binary-xyz\"); } catch (e) { console.log(e.code === \"ENOENT\"); }\n```",
+    "options": [
+      "false",
+      "Lève une erreur synchrone non interceptable",
+      "Le processus sort silencieusement avec 127",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des exécutables manquants font lever à execFileSync une erreur codée ENOENT.",
+    "docUrl": "https://nodejs.org/api/child_process.html",
+    "topics": [
+      "child-process",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1551,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Worker, isMainThread, workerData } = require(\"node:worker_threads\");\nconsole.log(isMainThread, workerData);\n```",
+    "options": [
+      "true undefined sur le thread principal",
+      "false object",
+      "Lève une erreur workerData main",
+      "undefined true"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sur le thread principal, isMainThread vaut true et workerData vaut undefined.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1552,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Worker } = require(\"node:worker_threads\");\nconst code = \"const {parentPort}=require('node:worker_threads'); parentPort.on('message', n => parentPort.postMessage(n+1));\";\nconst w = new Worker(code, { eval: true });\nw.on(\"message\", (m) => { console.log(m); w.terminate(); });\nw.postMessage(41);\n```",
+    "options": [
+      "41",
+      "42",
+      "undefined",
+      "Lève une erreur workers eval"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le worker incrémente le message posté et répond 42.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": 1553,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Worker } = require(\"node:worker_threads\");\nconst w = new Worker(\"\", { eval: true });\nconsole.log(typeof w.postMessage, typeof w.terminate);\nw.terminate();\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "function function",
+      "Lève une erreur terminate avant le démarrage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handles Worker exposent immédiatement les fonctions postMessage et terminate.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1554,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Worker } = require(\"node:worker_threads\");\nconst code = \"const {workerData, parentPort}=require('node:worker_threads'); parentPort.postMessage(workerData);\";\nconst w = new Worker(code, { eval: true, workerData: { tag: \"cfg\" } });\nw.on(\"message\", (m) => { console.log(m.tag); w.terminate(); });\n```",
+    "options": [
+      "undefined",
+      "[object Object]",
+      "Lève une erreur clone workerData",
+      "cfg"
+    ],
+    "correctIndex": 3,
+    "explanation": "workerData est cloné structurellement dans le worker et renvoyé en écho.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1555,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst sab = new SharedArrayBuffer(4);\nconst ints = new Int32Array(sab);\nAtomics.store(ints, 0, 7);\nconsole.log(Atomics.load(ints, 0));\n```",
+    "options": [
+      "7",
+      "0",
+      "undefined",
+      "Lève une erreur Atomics sans workers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Atomics opère sur des tableaux partagés même sur le thread principal, stockant et chargeant 7.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1556,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { MessageChannel } = require(\"node:worker_threads\");\nconst { port1, port2 } = new MessageChannel();\nconsole.log(typeof port1.postMessage, typeof port2.on);\nport1.close(); port2.close();\n```",
+    "options": [
+      "undefined undefined",
+      "function function",
+      "object object",
+      "Lève une erreur MessageChannel thread principal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les MessagePorts exposent postMessage et l'enregistrement d'événements aux deux extrémités.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "events"
+    ]
+  },
+  {
+    "id": 1557,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Worker } = require(\"node:worker_threads\");\nconst code = \"throw new Error('worker-boom')\";\nconst w = new Worker(code, { eval: true });\nw.on(\"error\", (e) => console.log(e.message));\n```",
+    "options": [
+      "Aucune sortie, plantage avalé",
+      "Lève une erreur synchronement à la construction",
+      "worker-boom",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les exceptions non interceptées du worker remontent comme des événements error sur le handle Worker.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1558,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Worker } = require(\"node:worker_threads\");\nconst buf = new ArrayBuffer(8);\nconst w = new Worker(\"const {parentPort}=require('node:worker_threads'); parentPort.on('message', (b)=>parentPort.postMessage(b.byteLength));\", { eval: true });\nw.on(\"message\", (m) => { console.log(m, buf.byteLength); w.terminate(); });\nw.postMessage(buf, [buf]);\n```",
+    "options": [
+      "0 8",
+      "undefined",
+      "Lève une erreur liste de transfert",
+      "8, puis 0 sur le principal après transfert dans le timing du gestionnaire"
+    ],
+    "correctIndex": 3,
+    "explanation": "Transférer le buffer le détache chez l'expéditeur (byteLength 0 à l'arrivée de la réponse), tandis que le worker a mesuré 8 avant le transfert.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1559,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(require(\"node:worker_threads\").isMainThread);\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Lève une erreur accès isMainThread"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les extraits de niveau supérieur s'exécutent sur le thread principal.",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1560,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { Worker } = require(\"node:worker_threads\");\nconst w = new Worker(\"require('node:worker_threads').parentPort.postMessage(1+2)\", { eval: true });\nw.once(\"message\", async (m) => { console.log(m); console.log(await w.terminate()); });\n```",
+    "options": [
+      "Erreur de syntaxe worker eval",
+      "3 puis code de sortie numérique",
+      "undefined puis 0",
+      "Lève une erreur promesse terminate"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le worker poste 3, et terminate() se résout avec son code de sortie (normalement 0 mais affiché comme la valeur résolue).",
+    "docUrl": "https://nodejs.org/api/worker_threads.html",
+    "topics": [
+      "worker-threads"
+    ]
+  },
+  {
+    "id": 1561,
+    "type": "practical",
+    "question": "Qu'affiche ceci dans le processus primaire ?\n\n```\nconst cluster = require(\"node:cluster\");\nconsole.log(cluster.isPrimary, cluster.isWorker);\n```",
+    "options": [
+      "false true",
+      "true true",
+      "true false",
+      "undefined undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le processus d'entrée est le primaire ; les workers rapportent l'inverse.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1562,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cluster = require(\"node:cluster\");\nconsole.log(typeof cluster.fork, typeof cluster.setupPrimary);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur setupPrimary requiert un worker",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "fork et setupPrimary sont tous deux des fonctions du module cluster.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1563,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cluster = require(\"node:cluster\");\nconst w = cluster.fork();\nconsole.log(typeof w.send, typeof w.kill, typeof w.disconnect);\n```",
+    "options": [
+      "function function function",
+      "undefined undefined undefined",
+      "object object object",
+      "Lève une erreur fork hors garde du primaire"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les handles Worker forkés exposent les méthodes IPC send, kill et disconnect gracieux.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "child-process"
+    ]
+  },
+  {
+    "id": 1564,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cluster = require(\"node:cluster\");\nconsole.log(cluster.schedulingPolicy);\n```",
+    "options": [
+      "undefined",
+      "Valeur cluster.SCHED_RR (numérique)",
+      "Chaîne de nom SCHED_NONE toujours",
+      "Lève une erreur accès à la politique"
+    ],
+    "correctIndex": 1,
+    "explanation": "La politique de planification par défaut est le tourniquet, exposée comme une constante numérique sur le module.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1565,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cluster = require(\"node:cluster\");\nconsole.log(cluster.SCHED_RR === 0 || typeof cluster.SCHED_RR === \"number\");\n```",
+    "options": [
+      "false",
+      "undefined",
+      "true",
+      "Lève une erreur constantes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les politiques de planification sont des constantes numériques, tourniquet couramment 0, vérifié de façon dépendante de la plateforme via le type.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1566,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cluster = require(\"node:cluster\");\ncluster.setupPrimary({ silent: true });\nconsole.log(cluster.isPrimary);\n```",
+    "options": [
+      "false",
+      "Lève une erreur configuration silencieuse",
+      "undefined",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "setupPrimary configure les forks ultérieurs ; le processus reste primaire.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "logging"
+    ]
+  },
+  {
+    "id": 1567,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cluster = require(\"node:cluster\");\nconsole.log(Object.keys(cluster.workers).length);\n```",
+    "options": [
+      "0 avant tout fork",
+      "1 avant tout fork",
+      "Lève une erreur accès workers",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aucun worker n'a encore été forkée dans le primaire, donc la carte est vide.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1568,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cluster = require(\"node:cluster\");\nconsole.log(typeof cluster.Worker);\n```",
+    "options": [
+      "undefined",
+      "function",
+      "object",
+      "Lève une erreur Worker privé"
+    ],
+    "correctIndex": 1,
+    "explanation": "cluster.Worker est le constructeur/la classe des handles worker.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1569,
+    "type": "practical",
+    "question": "Qu'affiche ceci ? (le primaire forke un worker qui sort immédiatement)\n\n```\nconst cluster = require(\"node:cluster\");\nif (cluster.isPrimary) { const w = cluster.fork(); w.on(\"exit\", (code) => console.log(\"exited\", code)); } else { process.exit(0); }\n```",
+    "options": [
+      "Aucune sortie",
+      "exited 1",
+      "exited 0",
+      "Lève une erreur événement exit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le primaire observe l'événement de sortie du worker avec son code 0.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster",
+      "child-process"
+    ]
+  },
+  {
+    "id": 1570,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cluster = require(\"node:cluster\");\nconsole.log(cluster.isPrimary === !cluster.isWorker || cluster.isPrimary !== cluster.isWorker);\n```",
+    "options": [
+      "false",
+      "undefined",
+      "Lève une erreur comparaison des rôles",
+      "true (exactement un rôle vaut)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un processus est soit primaire soit worker, donc exactement un flag vaut true.",
+    "docUrl": "https://nodejs.org/api/cluster.html",
+    "topics": [
+      "cluster"
+    ]
+  },
+  {
+    "id": 1571,
+    "type": "practical",
+    "question": "Qu'affiche ceci sous node --test ?\n\n```\nconst test = require(\"node:test\");\nconst describe = test.describe;\nconsole.log(typeof describe, typeof test.it);\n```",
+    "options": [
+      "function function",
+      "undefined undefined",
+      "object object",
+      "Lève une erreur describe en CJS"
+    ],
+    "correctIndex": 0,
+    "explanation": "node:test exporte les fonctions de suite describe et it.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1572,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst test = require(\"node:test\");\nconsole.log(typeof test.mock?.fn);\n```",
+    "options": [
+      "undefined mock manquant",
+      "function",
+      "object",
+      "Lève une erreur accès mock"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'espace de noms mock fournit fn pour des fonctions stub.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1573,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { mock } = require(\"node:test\");\nconst f = mock.fn((x) => x * 2);\nconsole.log(f(21), f.mock.calls.length);\n```",
+    "options": [
+      "42 0",
+      "undefined 1",
+      "42 1",
+      "Lève une erreur mock.fn"
+    ],
+    "correctIndex": 2,
+    "explanation": "mock.fn enveloppe l'implémentation et enregistre les métadonnées d'appel.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1574,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst test = require(\"node:test\");\ntest(\"sample\", (t) => { console.log(typeof t.after, typeof t.diagnostic); });\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur argument contexte",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les contextes de test exposent l'enregistrement de nettoyage after et des helpers de journalisation diagnostic.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1575,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { mock } = require(\"node:test\");\nconst timers = mock.timers;\nconsole.log(typeof timers.enable, typeof timers.tick);\n```",
+    "options": [
+      "function function",
+      "undefined undefined",
+      "object object",
+      "Lève une erreur timers mock"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les timers mock fournissent des contrôles enable/tick pour des tests temporels déterministes.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing",
+      "timers"
+    ]
+  },
+  {
+    "id": 1576,
+    "type": "practical",
+    "question": "Qu'affiche ceci lorsque le corps du test appelle t.skip ?\n\n```\nconst test = require(\"node:test\");\ntest(\"skipped case\", (t) => { t.skip(\"needs service\"); });\n```",
+    "options": [
+      "Fait échouer la suite",
+      "Rapporte ignoré avec raison, et non échoué",
+      "Lève une erreur skip",
+      "Exécute les assertions restantes"
+    ],
+    "correctIndex": 1,
+    "explanation": "t.skip marque le test comme ignoré plutôt qu'échoué.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1577,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst test = require(\"node:test\");\nconsole.log(typeof test.before, typeof test.after, typeof test.beforeEach);\n```",
+    "options": [
+      "undefined undefined undefined",
+      "object object object",
+      "function function function",
+      "Lève une erreur hooks manquants"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les fonctions d'enregistrement des hooks du cycle de vie sont exportées.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1578,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst assert = require(\"node:assert/strict\");\nassert.deepStrictEqual({ a: [1, 2] }, { a: [1, 2] });\nconsole.log(\"deep passed\");\n```",
+    "options": [
+      "ERR_ASSERTION",
+      "undefined",
+      "Lève une erreur uniquement dans le test runner",
+      "deep passed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des structures imbriquées identiques passent deepStrictEqual.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing",
+      "assert"
+    ]
+  },
+  {
+    "id": 1579,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof require(\"node:test\").test);\n```",
+    "options": [
+      "function",
+      "undefined",
+      "object",
+      "Lève une erreur import de test"
+    ],
+    "correctIndex": 0,
+    "explanation": "La fonction principale d'enregistrement de test est exportée.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1580,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { describe, it } = require(\"node:test\");\ndescribe(\"suite\", () => { it(\"works\", () => {}); });\nconsole.log(\"registered\");\n```",
+    "options": [
+      "Rien jusqu'à ce que le runner exécute le fichier",
+      "registered (le runner rapporte ensuite la suite)",
+      "Lève une erreur describe imbriqué",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'enregistrement est synchrone ; le runner exécute ensuite la suite déclarée lorsqu'il est lancé sous node --test.",
+    "docUrl": "https://nodejs.org/api/test.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1581,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify({ level: \"info\", msg: \"started\", port: 3000 }));\n```",
+    "options": [
+      "started (msg uniquement)",
+      "Lève une erreur journal JSON",
+      "{\"level\":\"info\",\"msg\":\"started\",\"port\":3000}",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une ligne de journal structuré est un objet JSON préservant les champs pour les parseurs.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 1582,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst lines = [];\nconst orig = console.log;\nconsole.log = (m) => lines.push(\"entry:\" + m);\nconsole.log(\"saved\");\nconsole.log = orig;\nconsole.log(lines.join(\",\"));\n```",
+    "options": [
+      "saved (direct, enveloppe ignorée)",
+      "Lève une erreur affectation console",
+      "undefined",
+      "entry:saved"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un remplacement temporaire de console.log capture la ligne formatée dans un tableau, puis l'original restauré l'affiche.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "console"
+    ]
+  },
+  {
+    "id": 1583,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst util = require(\"node:util\");\nconst ts = new Date(0).toISOString();\nconsole.log(JSON.stringify({ ts, level: \"warn\", code: \"SLOW\" }));\n```",
+    "options": [
+      "{\"ts\":\"1970-01-01T00:00:00.000Z\",\"level\":\"warn\",\"code\":\"SLOW\"}",
+      "warn uniquement",
+      "Lève une erreur ISO dans les journaux",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les champs structurés horodatés se sérialisent dans l'ordre d'insertion.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 1584,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst levels = [\"debug\", \"info\", \"warn\", \"error\"];\nconsole.log(levels.indexOf(\"warn\"));\n```",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "-1"
+    ],
+    "correctIndex": 1,
+    "explanation": "warn est le troisième niveau (indice 2) dans les listes de sévérité croissante.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 1585,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof console.info, typeof console.debug);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "function function",
+      "Lève une erreur niveaux"
+    ],
+    "correctIndex": 2,
+    "explanation": "info et debug sont des méthodes console écrivant sur stdout par défaut.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "console"
+    ]
+  },
+  {
+    "id": 1586,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.env.LOG_LEVEL = \"debug\";\nconsole.log(process.env.LOG_LEVEL === \"debug\");\n```",
+    "options": [
+      "false",
+      "undefined",
+      "Lève une erreur niveau env",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sélection de niveau lit couramment une variable d'environnement chaîne comparée littéralement.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1587,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst entry = { requestId: \"r-1\", user: \"[redacted]\" };\nconsole.log(JSON.stringify(entry));\n```",
+    "options": [
+      "{\"requestId\":\"r-1\",\"user\":\"[redacted]\"}",
+      "{\"requestId\":\"r-1\"}",
+      "Lève une erreur expurgation",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les champs expurgés sont remplacés avant sérialisation pour que les secrets n'atteignent jamais les destinations de journaux.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "security"
+    ]
+  },
+  {
+    "id": 1588,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.error(JSON.stringify({ level: \"error\", err: \"boom\" }));\n```",
+    "options": [
+      "boom simple sur Stdout",
+      "Une ligne d'erreur JSON sur stderr",
+      "Lève une erreur JSON dans error",
+      "Rien"
+    ],
+    "correctIndex": 1,
+    "explanation": "console.error achemine la ligne structurée vers stderr, gardant les erreurs séparables par flux.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging",
+      "console"
+    ]
+  },
+  {
+    "id": 1589,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst child = { base: \"app\", requestId: \"9\" };\nconsole.log(Object.keys(child).length);\n```",
+    "options": [
+      "1",
+      "0",
+      "2",
+      "Lève une erreur clés du logger enfant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un contexte de logger enfant porte les champs de base plus l'identifiant de requête lié.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 1590,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"info\".toUpperCase());\n```",
+    "options": [
+      "info",
+      "undefined",
+      "Lève une erreur casse dans les journaux",
+      "INFO"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les noms de niveaux sont souvent normalisés en jetons majuscules pour le balayage.",
+    "docUrl": "https://nodejs.org/learn/command-line/output-to-the-command-line-using-nodejs",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 1591,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { timingSafeEqual } = require(\"node:crypto\");\nconsole.log(timingSafeEqual(Buffer.from(\"token\"), Buffer.from(\"token\")));\n```",
+    "options": [
+      "true",
+      "false",
+      "Lève une erreur jetons égaux",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une comparaison en temps constant confirme des buffers de jetons identiques de même longueur.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "crypto"
+    ]
+  },
+  {
+    "id": 1592,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst path = require(\"node:path\");\nconst root = path.posix.resolve(\"/srv/app\");\nconst target = path.posix.resolve(root, \"../secret.txt\");\nconsole.log(target.startsWith(root));\n```",
+    "options": [
+      "true (toujours dedans)",
+      "false (s'échappe de la racine via ..)",
+      "Lève une erreur traversée resolve",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Résoudre ../secret.txt aboutit dans /srv, hors du contrôle de racine /srv/app.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "path"
+    ]
+  },
+  {
+    "id": 1593,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst crypto = require(\"node:crypto\");\nconst stored = crypto.randomBytes(16).toString(\"hex\");\nconsole.log(stored.length);\n```",
+    "options": [
+      "16",
+      "24",
+      "32",
+      "Lève une erreur longueur hex"
+    ],
+    "correctIndex": 2,
+    "explanation": "Seize octets aléatoires se rendent en trente-deux caractères hexadécimaux.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "crypto"
+    ]
+  },
+  {
+    "id": 1594,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst qs = require(\"node:querystring\");\nconst o = qs.parse(\"__proto__Polluted=1\");\nconsole.log(Object.prototype.polluted);\n```",
+    "options": [
+      "\"1\" prototype pollué",
+      "Lève une erreur analyse de la clé proto",
+      "objet pollué",
+      "undefined (parse utilise un résultat sans prototype)"
+    ],
+    "correctIndex": 3,
+    "explanation": "querystring.parse renvoie un objet sans prototype, donc une clé de type __proto__ ne pollue pas Object.prototype.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "querystring"
+    ]
+  },
+  {
+    "id": 1595,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify({ q: \"1; DROP TABLE users\" }).includes(\"DROP\"));\n```",
+    "options": [
+      "true (contenu chaîne préservé pour inspection)",
+      "false (échappement JSON)",
+      "Lève une erreur SQL dans JSON",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON contient simplement le texte ; le danger ne survient que s'il est interpolé sans paramètres dans du SQL.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "json"
+    ]
+  },
+  {
+    "id": 1596,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { createHash, timingSafeEqual } = require(\"node:crypto\");\nconst h = (s) => createHash(\"sha256\").update(s).digest();\nconsole.log(timingSafeEqual(h(\"a\"), h(\"a\")));\n```",
+    "options": [
+      "false",
+      "true",
+      "Lève une erreur comparaison de hachages",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hacher les deux entrées égalise les longueurs pour que timingSafeEqual puisse comparer les digests en sécurité.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "crypto"
+    ]
+  },
+  {
+    "id": 1597,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.getuid === undefined || typeof process.getuid === \"function\");\n```",
+    "options": [
+      "false toujours",
+      "Lève une erreur getuid",
+      "true (Windows n'a pas d'uid, POSIX le fournit)",
+      "0"
+    ],
+    "correctIndex": 2,
+    "explanation": "getuid est POSIX uniquement ; le motif de garde fonctionne multiplateforme.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "process",
+      "os"
+    ]
+  },
+  {
+    "id": 1598,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst body = \"a\".repeat(100000);\nconsole.log(body.length > 65536);\n```",
+    "options": [
+      "false",
+      "Lève une erreur repeat",
+      "undefined",
+      "true (dépasse un plafond de corps de 64 KiB)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un contrôle de taille par rapport à un plafond signale correctement cette charge comme trop grande.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "http"
+    ]
+  },
+  {
+    "id": 1599,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst crypto = require(\"node:crypto\");\ntry { crypto.timingSafeEqual(Buffer.from(\"a\"), Buffer.from(\"ab\")); } catch (e) { console.log(e.code); }\n```",
+    "options": [
+      "ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH",
+      "Renvoie false",
+      "TypeError requiert hex",
+      "Aucune sortie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des longueurs inégales lèvent le code d'erreur de longueur timingSafeEqual documenté.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security",
+      "crypto"
+    ]
+  },
+  {
+    "id": 1600,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst escapeHtml = (s) => s.replaceAll(\"&\", \"&amp;\").replaceAll(\"<\", \"&lt;\");\nconsole.log(escapeHtml(\"<b>&\"));\n```",
+    "options": [
+      "<b>& inchangé",
+      "&lt;b&gt;&amp;",
+      "&lt;b&gt;&",
+      "Lève une erreur replaceAll"
+    ],
+    "correctIndex": 1,
+    "explanation": "Échapper d'abord & puis < neutralise l'injection de balisage dans la sortie rendue.",
+    "docUrl": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 1601,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.env.NODE_ENV ?? \"development\");\n```",
+    "options": [
+      "production toujours",
+      "undefined",
+      "development lorsqu'il n'est pas défini",
+      "Lève une erreur lecture de l'env"
+    ],
+    "correctIndex": 2,
+    "explanation": "Avec NODE_ENV non défini dans un shell simple, le repli s'applique (les déploiements le définissent explicitement).",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1602,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.exitCode = 2;\nconsole.log(\"code set\" + process.exitCode);\n```",
+    "options": [
+      "code setundefined",
+      "Processus déjà terminé",
+      "Lève une erreur affectation exitCode",
+      "code set2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Définir exitCode ne termine pas immédiatement ; le journal s'exécute toujours avec la valeur 2.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "process"
+    ]
+  },
+  {
+    "id": 1603,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Number(process.env.PORT ?? \"8080\"));\n```",
+    "options": [
+      "8080 repli numérique",
+      "NaN lorsqu'il n'est pas défini",
+      "Lève une erreur analyse PORT",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "La convention PORT de plateforme retombe sur un numéro de port local par défaut.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1604,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.argv.includes(\"--production\"));\n```",
+    "options": [
+      "true toujours",
+      "false sauf si le flag a été passé en ligne de commande",
+      "Lève une erreur balayage argv",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "argv reflète exactement les flags fournis au lancement ; Node n'en invente aucun.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "process"
+    ]
+  },
+  {
+    "id": 1605,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst prod = process.env.NODE_ENV === \"production\";\nconsole.log(prod ? \"quiet\" : \"verbose\");\n```",
+    "options": [
+      "quiet toujours dans ce shell",
+      "Lève une erreur ternaire env",
+      "verbose lorsque NODE_ENV n'est pas production",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les frameworks branchent la journalisation et les optimisations sur cette comparaison littérale.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1606,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof process.memoryUsage().rss);\n```",
+    "options": [
+      "string",
+      "undefined",
+      "Lève une erreur memoryUsage",
+      "number"
+    ],
+    "correctIndex": 3,
+    "explanation": "rss est rapporté comme un nombre d'octets.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1607,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nprocess.on(\"SIGTERM\", () => console.log(\"shutting down\"));\nconsole.log(typeof process.listeners(\"SIGTERM\")[0]);\n```",
+    "options": [
+      "function",
+      "undefined",
+      "Lève une erreur enregistrement de signal",
+      "object"
+    ],
+    "correctIndex": 0,
+    "explanation": "Enregistrer le gestionnaire le stocke dans les écouteurs du processus.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "process"
+    ]
+  },
+  {
+    "id": 1608,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(require(\"node:os\").availableParallelism() > 0 ? \"scale-out-ok\" : \"no-cores\");\n```",
+    "options": [
+      "no-cores toujours",
+      "scale-out-ok",
+      "Lève une erreur parallélisme",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dimensionner les workers depuis le parallélisme disponible donne un compte positif sur de vrais hôtes.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "os",
+      "cluster"
+    ]
+  },
+  {
+    "id": 1609,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify({ env: process.env.NODE_ENV ?? \"development\", pid: typeof process.pid }));\n```",
+    "options": [
+      "Objet production/number toujours",
+      "Lève une erreur env dans JSON",
+      "Un objet descripteur d'env avec champ chaîne du type pid",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les descripteurs de déploiement journalisent couramment le mode d'environnement résolu et le type de pid.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "logging"
+    ]
+  },
+  {
+    "id": 1610,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.title.length >= 0);\n```",
+    "options": [
+      "false",
+      "undefined",
+      "Lève une erreur longueur title",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "title est toujours une chaîne (invocation par défaut), donc une comparaison de longueur tient.",
+    "docUrl": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production",
+    "topics": [
+      "deployment",
+      "process"
+    ]
+  },
+  {
+    "id": 1611,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst m = process.memoryUsage();\nconsole.log(m.heapTotal >= m.heapUsed, typeof m.external);\n```",
+    "options": [
+      "true number",
+      "false string",
+      "true undefined",
+      "Lève une erreur forme memoryUsage"
+    ],
+    "correctIndex": 0,
+    "explanation": "heapTotal est au moins heapUsed, et external est un compte d'octets numérique.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "process"
+    ]
+  },
+  {
+    "id": 1612,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nlet target = { v: 1 };\nconst ref = new WeakRef(target);\nconsole.log(ref.deref() === target);\ntarget = null;\nconsole.log(typeof ref.deref());\n```",
+    "options": [
+      "false, puis undefined immédiatement",
+      "true, puis object (pas encore collecté synchronement)",
+      "Lève une erreur WeakRef thread principal",
+      "undefined d'abord"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tant qu'elle est fortement référencée, deref renvoie la cible ; supprimer la référence forte ne collecte pas synchronement dans cet affichage, donc le type du second deref est object à cet instant (le timing de collecte dépend de l'implémentation, le premier test d'identité est l'assertion stable).",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1613,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst wm = new WeakMap();\nconst key = {};\nwm.set(key, 42);\nconsole.log(wm.get(key));\n```",
+    "options": [
+      "undefined (WeakMap requiert des primitifs)",
+      "Lève une erreur clés objets",
+      "42",
+      "null"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clés objets sont exactement ce sous quoi WeakMap stocke les métadonnées.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1614,
+    "type": "practical",
+    "question": "Qu'affiche ceci lorsque le GC n'est pas exposé ?\n\n```\nconsole.log(typeof globalThis.gc);\n```",
+    "options": [
+      "function toujours",
+      "object",
+      "Lève une erreur accès gc",
+      "undefined sans --expose-gc"
+    ],
+    "correctIndex": 3,
+    "explanation": "Node simple n'expose pas gc() sauf si --expose-gc est passé.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "debugging"
+    ]
+  },
+  {
+    "id": 1615,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst before = process.memoryUsage().heapUsed;\nconst arr = new Array(1000).fill(0);\nconsole.log(arr.length, process.memoryUsage().heapUsed >= 0);\n```",
+    "options": [
+      "1000 true",
+      "0 false",
+      "undefined true",
+      "Lève une erreur heapUsed après allocation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le tableau contient 1000 emplacements, et heapUsed reste une mesure non négative.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1616,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(typeof FinalizationRegistry);\n```",
+    "options": [
+      "undefined",
+      "function",
+      "object",
+      "Lève une erreur registry dans Node"
+    ],
+    "correctIndex": 1,
+    "explanation": "FinalizationRegistry est un constructeur global dans Node moderne.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1617,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst big = Buffer.alloc(1024 * 1024);\nconsole.log(big.length > 0, process.memoryUsage().external >= 0);\n```",
+    "options": [
+      "false false",
+      "true string",
+      "true true",
+      "Lève une erreur alloc 1 Mio"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un Buffer de 1 Mio s'alloue avec succès et la comptabilité externe reste numérique.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1618,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cache = new Map();\nfor (let i = 0; i < 3; i++) cache.set(i, i * i);\nconsole.log(cache.size, cache.get(2));\n```",
+    "options": [
+      "2 4",
+      "3 9",
+      "Lève une erreur taille Map",
+      "3 4"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trois entrées sont stockées ; la clé 2 correspond à 4.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "javascript-fundamentals"
+    ]
+  },
+  {
+    "id": 1619,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst slice = Buffer.from(\"hello world\").subarray(0, 5);\nconsole.log(slice.toString(), slice.length);\n```",
+    "options": [
+      "hello 5",
+      "world 5",
+      "hello 11",
+      "Lève une erreur subarray"
+    ],
+    "correctIndex": 0,
+    "explanation": "subarray(0,5) voit les cinq premiers octets \"hello\" partageant le magasin du parent.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "buffers"
+    ]
+  },
+  {
+    "id": 1620,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(process.memoryUsage().rss > process.memoryUsage().heapUsed);\n```",
+    "options": [
+      "false toujours",
+      "true typiquement (le RSS inclut le heap plus d'autre mémoire résidente)",
+      "Lève une erreur comparaison de métriques",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le jeu résident dépasse normalement le sous-ensemble heapUsed de V8 car il inclut le code, les piles et les buffers externes.",
+    "docUrl": "https://nodejs.org/learn/diagnostics/memory",
+    "topics": [
+      "memory-management",
+      "process"
+    ]
+  },
+  {
+    "id": 1621,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nconst start = performance.now();\nlet s = 0; for (let i = 0; i < 10000; i++) s += i;\nconsole.log(performance.now() >= start, s > 0);\n```",
+    "options": [
+      "false false",
+      "true false",
+      "true true",
+      "undefined true"
+    ],
+    "correctIndex": 2,
+    "explanation": "now() monotone ne recule jamais et la somme de la boucle est positive.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1622,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst perf_hooks = require(\"node:perf_hooks\");\nconsole.log(typeof perf_hooks.performance.now, typeof perf_hooks.PerformanceObserver);\n```",
+    "options": [
+      "undefined undefined",
+      "object object",
+      "Lève une erreur espace de noms perf_hooks",
+      "function function"
+    ],
+    "correctIndex": 3,
+    "explanation": "La fonction d'horloge et la classe d'observateur sont toutes deux exposées.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1623,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nperformance.mark(\"start\");\nperformance.mark(\"end\");\nperformance.measure(\"span\", \"start\", \"end\");\nconst entry = performance.getEntriesByName(\"span\")[0];\nconsole.log(entry.name, entry.duration >= 0);\n```",
+    "options": [
+      "span true",
+      "start false",
+      "end true",
+      "Lève une erreur noms de measure"
+    ],
+    "correctIndex": 0,
+    "explanation": "measure enregistre un intervalle nommé entre marks avec une durée non négative.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1624,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nconsole.log(typeof performance.timeOrigin, performance.timeOrigin > 0);\n```",
+    "options": [
+      "string false",
+      "number true",
+      "undefined false",
+      "Lève une erreur timeOrigin"
+    ],
+    "correctIndex": 1,
+    "explanation": "timeOrigin est l'horodatage epoch positif du début de la chronologie.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance",
+      "process"
+    ]
+  },
+  {
+    "id": 1625,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { monitorEventLoopDelay } = require(\"node:perf_hooks\");\nconst h = monitorEventLoopDelay({ resolution: 20 });\nh.enable();\nconsole.log(typeof h.mean, typeof h.percentile);\nh.reset();\nh.disable();\n```",
+    "options": [
+      "undefined undefined",
+      "string function",
+      "number function",
+      "Lève une erreur histogramme"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les histogrammes exposent des statistiques numériques et une fonction percentile.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1626,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { performance, timerify } = require(\"node:perf_hooks\");\nconst timed = timerify((a, b) => a + b);\nconsole.log(timed(20, 22));\n```",
+    "options": [
+      "undefined l'enveloppe perd les arguments",
+      "NaN",
+      "Lève une erreur timerify",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "timerify préserve le comportement de la fonction enveloppée tout en enregistrant des entrées de timing.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1627,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nconsole.log(performance.now() - performance.now() <= 0);\n```",
+    "options": [
+      "true (plus tard moins plus tôt n'est jamais négatif)",
+      "false toujours (voyage temporel)",
+      "undefined",
+      "Lève une erreur soustraction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le second now() est au même moment ou après le premier, donc la différence est <= 0 uniquement dans l'ordre écrit : l'expression antérieure évaluée telle qu'écrite de gauche à droite donne un résultat non positif.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1628,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { eventLoopUtilization } = require(\"node:perf_hooks\");\nconst u = eventLoopUtilization();\nconsole.log(typeof u.utilization, u.utilization >= 0 && u.utilization <= 1);\n```",
+    "options": [
+      "string false",
+      "number true",
+      "undefined true",
+      "Lève une erreur ELU"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'utilisation est un ratio entre 0 et 1.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1629,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nperformance.clearMarks();\nconsole.log(performance.getEntriesByType(\"mark\").length);\n```",
+    "options": [
+      "1 (les marks ne peuvent pas s'effacer)",
+      "Lève une erreur clearMarks",
+      "0 après effacement dans cet extrait de processus si aucun ajouté",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sans marks ajoutés dans cet extrait, l'effacement laisse une liste de marks vide.",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1630,
+    "type": "practical",
+    "question": "Qu'affiche ceci ?\n\n```\nconst { performance } = require(\"node:perf_hooks\");\nconsole.log(typeof performance.getEntriesByType, Array.isArray(performance.getEntriesByType(\"measure\")));\n```",
+    "options": [
+      "undefined false",
+      "object true",
+      "Lève une erreur API entries",
+      "function true"
+    ],
+    "correctIndex": 3,
+    "explanation": "La récupération d'entrées est une fonction renvoyant un tableau (filtré par type).",
+    "docUrl": "https://nodejs.org/api/perf_hooks.html",
+    "topics": [
+      "performance"
+    ]
   }
 ];
